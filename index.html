@@ -433,10 +433,10 @@ box-shadow:0 4px 0 rgba(0,0,0,.45)}
 padding:22px 14px calc(var(--safe-b) + 16px);overflow:hidden}
 #lbOverlay h2{font-size:clamp(28px,7.5vw,40px)}
 .lb-sub{margin:4px 0 12px;font-size:12.5px;color:#cfc8ab;letter-spacing:.14em}
-.lb-card{width:min(480px,100%);flex:1;min-height:0;display:flex;flex-direction:column;
+.lb-card{width:min(600px,100%);flex:1;min-height:0;display:flex;flex-direction:column;
 background:rgba(14,18,14,.96);border:2px solid #e8b93c;box-shadow:0 0 0 4px rgba(0,0,0,.35)}
-.lb-head,.lb-row{display:grid;grid-template-columns:30px minmax(0,1fr) 46px 60px 40px 46px 44px;
-align-items:center;gap:2px;padding:8px;text-align:right}
+.lb-head,.lb-row{display:grid;grid-template-columns:32px minmax(180px,1fr) 44px 62px 40px 46px 44px;
+align-items:center;gap:2px;padding:8px 10px;text-align:right}
 .lb-head{flex:none;font-size:11.5px;font-weight:900;letter-spacing:.05em;color:#e8b93c;white-space:nowrap;
 border-bottom:2px solid rgba(232,185,60,.55);background:rgba(0,0,0,.35)}
 .lb-head span:nth-child(2),.lb-row .lb-name{text-align:left}
@@ -447,7 +447,7 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 .lb-row.top1 .lb-rank{color:#ffd94e;font-size:16px}
 .lb-row.top2 .lb-rank{color:#e8e8e8;font-size:15px}
 .lb-row.top3 .lb-rank{color:#e09a5a;font-size:15px}
-.lb-row .lb-name{font-family:"Noto Sans TC",sans-serif;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-row .lb-name{font-family:"Noto Sans TC",sans-serif;font-weight:700;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .lb-row.me{background:rgba(232,185,60,.14)}
 .lb-row.me .lb-name{color:#ffd94e}
 .lb-row .lb-clear{color:#8f977e;font-size:12px}
@@ -456,6 +456,27 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 .lb-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
 .lb-actions .fsbtn{margin:0;padding:11px 30px}
 .lb-actions .lbbtn{width:auto;padding:11px 30px}
+/* narrow screens: name gets its own full-width line so the whole
+   name (up to 12 chars) always shows; stats move to a second line */
+@media (max-width:599px){
+  #lbOverlay{padding-left:10px;padding-right:10px}
+  .lb-head{display:none}
+  .lb-row{grid-template-columns:30px 1fr 1fr 1fr auto;row-gap:3px;padding:9px 10px;text-align:left;
+  grid-template-areas:"rank name name name clear" "rank layer score kills time"}
+  .lb-row span:nth-child(1){grid-area:rank}
+  .lb-row span:nth-child(2){grid-area:name}
+  .lb-row span:nth-child(3){grid-area:layer}
+  .lb-row span:nth-child(4){grid-area:score}
+  .lb-row span:nth-child(5){grid-area:kills}
+  .lb-row span:nth-child(6){grid-area:time;text-align:right}
+  .lb-row span:nth-child(7){grid-area:clear;text-align:right}
+  .lb-row .lb-name{font-size:15px}
+  .lb-row span:nth-child(3),.lb-row span:nth-child(4),
+  .lb-row span:nth-child(5),.lb-row span:nth-child(6){font-size:12.5px;color:#cfc8ab}
+  .lb-row span:nth-child(4)::before{content:"軍功 ";color:#8f977e}
+  .lb-row span:nth-child(5)::before{content:"擊殺 ";color:#8f977e}
+  .lb-row span:nth-child(6)::before{content:"用時 ";color:#8f977e}
+}
 .end-lb-status{min-height:20px;margin:2px 0 8px;font-size:13px;font-weight:700;color:#b9d6a8;text-shadow:1px 1px 0 #000}
 .end-lb-status.fail{color:#ffb0a0}
 .end-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:10px}
