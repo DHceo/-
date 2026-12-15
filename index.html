@@ -386,6 +386,10 @@ border:2px solid #6d6a4e;color:#f2ecd9;padding:10px 13px;box-shadow:0 5px 0 rgba
 .deputy-seal{flex:none;width:46px;height:46px;display:grid;place-items:center;
 background:var(--red);border:2px solid #e8dcc0;color:#fff;
 font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;box-shadow:inset 0 0 0 3px rgba(0,0,0,.22)}
+.deputy-portrait{flex:none;width:74px;height:88px;border:2px solid #c9a94e;
+box-shadow:0 3px 0 rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35);background:#2a2c20;overflow:hidden}
+.deputy-portrait svg{display:block;width:100%;height:100%}
+@media (max-width:420px){.deputy-portrait{width:62px;height:74px}}
 .deputy-card b{display:block;font-family:"Noto Serif TC",serif;font-size:17px;letter-spacing:.08em;color:#ffd94e}
 .deputy-card b small{font-size:12px;color:#b9d6a8;letter-spacing:.04em;margin-left:6px}
 .deputy-card span{display:block;font-size:13px;line-height:1.55;color:#ddd4b8;margin-top:2px}
@@ -478,6 +482,7 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <button class="tbtn" id="btnSound" type="button">🔊 音效</button>
 <button class="tbtn fs" id="btnFullscreen" type="button">⛶ 全螢幕</button>
 <button class="tbtn" id="btnRestart" type="button">↻ 重整旗鼓</button>
+<button class="tbtn js-abandon" type="button">🏳 放棄北伐</button>
 </div>
 
 <div class="rotate-hint" id="rotateHint">
@@ -490,12 +495,13 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <div class="hud" aria-live="off">
 <span class="zone-name" id="hudZone">廣州 · 誓師北伐</span>
 <span class="meter">體力 <span class="bar" id="hpBarWrap"><i id="hpBar"></i></span><span id="hpNum">120</span></span>
-<span class="meter">士氣 <span class="bar energy" id="enBarWrap"><i id="enBar"></i></span><span id="enNum">60</span><span class="morale-state" id="moraleState">滿了自動轟炸</span></span>
+<span class="meter">士氣 <span class="bar energy" id="enBarWrap"><i id="enBar"></i></span><span id="enNum">0/20</span><span class="morale-state" id="moraleState">滿了自動轟炸</span></span>
 <span class="stat">麾下 <b id="hudAllies">0</b></span>
 <span class="stat">軍功 <b id="hudScore">0</b></span>
 <span class="stat">招降 <b id="hudRecruits">0</b></span>
 <span class="stat">副將 <b id="hudDeputies">0</b></span>
 <span class="stat">守將進度 <b id="hudKillGoal">0/40</b></span>
+<span class="stat">重生 <b id="hudLives">3</b></span>
 <span class="stat">時間 <b id="hudTime">00:00</b></span>
 </div>
 
@@ -515,6 +521,7 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <div class="stage-tools">
 <button class="toolbtn" id="btnPauseTool" type="button" aria-label="暫停">⏸</button>
 <button class="toolbtn" id="btnFsTool" type="button" aria-label="全螢幕">⛶</button>
+<button class="toolbtn js-abandon" type="button" aria-label="放棄北伐">🏳</button>
 </div>
 
 <!-- left virtual joystick -->
@@ -615,13 +622,13 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <tr><td>四面八方合圍</td><td>守軍不再只擋在前方：小隊分駐主道與左右兩翼，繞過的側翼據點還會從後方追擊；擊殺進度達 <b>1/4、1/2、3/4</b> 時更有<b>三波援軍自前、後、左、右與四個斜角同時合圍</b>，平時也有源源不絕的增援自四面八方抵達，守將決戰時還會召來四面援軍。情報會提前示警、紅圈標出合圍方向，記得收攏隊形護住委員長——士氣滿時的自動轟炸也能打後方與側翼的敵軍</td></tr>
 <tr><td>敵軍隨關卡變強</td><td>越後面的層敵人越硬：血量每層 +14%、傷害每層 +9%（守將亦然），進層卡會明示倍率。靠過關選副將、招降擴軍與收編戰車跟上強度</td></tr>
 <tr><td>敵方將軍絕技 · 狂暴</td><td>每層守將都有<b>專屬絕技</b>（進層卡會明示）：吳佩孚督戰衝鋒、張作霖奉軍鐵壁護盾、日軍毒氣榴彈與炮火覆蓋、陳毅人海戰術、彭德懷游擊閃現、粟裕迂迴包抄、葉飛登陸波次……守將<b>血量大幅增加（約為舊版三倍）</b>，是一場持久決戰；在場時還有<b>督戰光環</b>，附近敵軍移速與射速大增；血量降到 2/3 與 1/3 時更會<b>狂暴</b>，加速、加快開火並召來援軍。先拉開距離、用自動轟炸削弱，或優先集火守將</td></tr>
-<tr><td>士氣滿空軍轟炸</td><td>擊敗、招降敵軍累積士氣；士氣集滿且有敵軍在射程內時，<b>一架戰機自頭頂飛過</b>，沿途投下六枚炸彈覆蓋敵群，不必按任何鍵</td></tr>
+<tr><td>士氣滿空軍轟炸</td><td><b>只有擊敗敵人才會增加士氣</b>（每名 +1、戰車 +2）。士氣上限起始 <b>20</b>，集滿且有敵軍在射程內時，<b>一架戰機自頭頂飛過</b>投下六枚炸彈，士氣歸零重新累積；<b>每集滿 10 次，士氣上限 +1，最高 40</b></td></tr>
 <tr><td>招降（機率投降）</td><td>擊敗的敵軍不一定投降——約四成半士兵會跪地舉白旗（軍官、騎兵更頑強，戰車癱瘓後較易收編），其餘潰逃。走近俘虜即自動納入麾下；軍閥必定歸順隨軍。戰車佔 4 名名額，滿編時低階步兵自動編入後方騰位</td></tr>
 <tr><td>共產黨背刺（抗日時期）</td><td>1937 年後，後方共產黨游擊隊不時背刺：會有麾下士兵被策反、從後方襲擊，士氣大跌且全軍軍心動搖（射速下降）一段時間。情報會提前示警，選「戴笠 · 情報防諜」副將可大幅減輕（但戴笠 1946 年空難殉職，依史實還都之後便選不到他了，戡亂層的背刺更不會停）。<b>副將策反（符合史實）</b>：只有史實上確實倒向共產黨的三位副將會被策反——<b>傅作義</b>（1949 年 1 月北平和平解放）、<b>張治中</b>（1949 年 4 月國共和談破裂後留居北平）、<b>陳明仁</b>（1949 年 8 月與程潛發動長沙起義）；若選了他們，進入 1949 年第十二層後將依史實先後被策反倒戈，失去其加成並率部殺來，情報會提前示警，選將卡上也有警告。其餘副將絕不叛變：何應欽、陳誠、白崇禧、孫立人、胡璉等皆轉進台灣，張自忠、戴安瀾、黃百韜、邱清泉殉國，戴笠空難殉職，王耀武、杜聿明、廖耀湘是被俘而非投共，李宗仁、衛立煌當時亦未投共（皆在多年後才回大陸），故都不會被策反</td></tr>
-<tr><td>補給點</td><td>地圖上的醫療補給箱與士氣鼓，走近自動拾取，回復體力或大幅提升士氣</td></tr>
+<tr><td>補給點 · 續命金丹</td><td>地圖上的醫療補給箱與戰鼓，走近自動拾取，回復體力與軍功（士氣只能靠擊敗敵人累積）。每層兩翼還藏有一顆<b>續命金丹</b>（粉紅「命」字標記），拾取可<b>增加 1 次重生次數</b></td></tr>
 <tr><td>手機 / iPhone</td><td>直向遊玩最佳，搖桿置於畫面下方中央、避開 Home 指示條；不支援原生全螢幕時自動改用滿版沉浸模式</td></tr>
 </table>
-<p style="margin-top:10px">兵種各有所長：機槍手射速快、擲彈兵範圍轟炸、軍官讓身邊部隊射速提升、騎兵在最前線兩翼衝鋒、戰車是前鋒重炮（佔 4 名額、編制上限 4 輛，超編戰車繳械編入後方），收編誰是策略。麾下上限 26 名額起（陳誠、胡宗南等副將可擴編，副將本身不佔名額）；Boss 有裝甲，步兵火力減半，戰車炮與自動轟炸最有效。士兵負傷會後撤休整再回前線；<b>委員長陣亡則整層重來</b>：回到本層起點，敵軍、守將、擊殺進度、合圍波次與補給全部重置，本層招降的士兵不保留（副將與先前層的部隊保留）。士兵頭上的血條固定面向玩家，不隨模型旋轉。</p>
+<p style="margin-top:10px">兵種各有所長：機槍手射速快、擲彈兵範圍轟炸、軍官讓身邊部隊射速提升、騎兵在最前線兩翼衝鋒、戰車是前鋒重炮（佔 4 名額、編制上限 4 輛，超編戰車繳械編入後方），收編誰是策略。麾下上限 26 名額起（陳誠、胡宗南等副將可擴編，副將本身不佔名額）；Boss 有裝甲，步兵火力減半，戰車炮與自動轟炸最有效。士兵負傷會後撤休整再回前線；<b>委員長陣亡則整層重來</b>：回到本層起點，敵軍、守將、擊殺進度、合圍波次與補給全部重置，本層招降的士兵不保留（副將與先前層的部隊保留）。<b>重生上限三次</b>：整局只有 3 次重生機會（上方 HUD 顯示剩餘次數），拾取續命金丹可增加；次數用盡再陣亡，本局即結算並上傳排行榜。隨時也可按「放棄北伐」結束本局，成績同樣進排行榜。士兵頭上的血條固定面向玩家，不隨模型旋轉。</p>
 </section>
 
 <section class="card">
@@ -693,7 +700,7 @@ lines:[[16,'解說','1927 年 4 月，國民政府定都南京，北伐進入新
 [82,'委員長','打倒孫傳芳，江南就是我們的！降者不殺，編入革命軍！']]},
 { year:'1928 年 · 民國十七年', title:'第三層 · 二次北伐', place:'濟南 → 北京', zone:'北京 · 東北易幟',
 sky:0x7e8b96, fog:0xaa9a7e, ground:0x736e4e, road:0x867452, hill:0x424a54, house:0xa89a80, roof:0x5c3428, era:'beiyang',
-boss:{name:'張作霖', title:'奉系大帥 · 北洋政府', hp:980, uniform:0x3f4a3a, dark:0x2c352a, recruit:true,
+boss:{name:'張作霖', title:'奉系大帥 · 北洋政府', hp:860, uniform:0x3f4a3a, dark:0x2c352a, recruit:true,
 skill:'ironwall', skillName:'奉軍鐵壁', skillDesc:'機槍陣地掩護，本人護盾減傷',
 intro:'張作霖：北京城，誰也別想進！', down:'張作霖敗退關外，北京光復，東北易幟！'},
 narrate:'1928 年，北伐軍二次北伐，兵鋒直指北京。奉系大帥張作霖坐鎮京師，做最後抵抗。委員長深知：攻下北京只是第一步，真正的考驗——日本人的野心，正在北方蠢蠢欲動。',
@@ -783,14 +790,24 @@ lines:[[16,'解說','徐蚌會戰投入兵力逾百萬，是戡亂以來最大�
 [84,'解說','淮海平原炮火連天，戰車與步兵協同衝鋒。']]},
 { year:'1949 年 · 民國三十八年', title:'第十二層 · 古寧頭大捷', place:'金門 → 古寧頭', zone:'金門 · 守住台灣',
 sky:0x6f8296, fog:0x9aa4a8, ground:0x7d7a58, road:0x8a7a56, hill:0x4e5c58, house:0xb8a888, roof:0x5c4034, era:'pla',
-boss:{name:'葉飛', title:'第三野戰軍兵團司令', hp:3300, uniform:0x66604a, dark:0x46422f, recruit:false, final:true,
+boss:{name:'葉飛', title:'第三野戰軍兵團司令', hp:3300, uniform:0x66604a, dark:0x46422f, recruit:false,
 skill:'landing', skillName:'登陸波次', skillDesc:'登陸部隊自兩翼一波波壓上',
 intro:'葉飛：金門一破，台灣指日可下！', down:'古寧頭大捷！共軍登陸部隊全軍覆沒，台灣守住了！'},
 narrate:'大陸局勢逆轉，委員長轉進台灣，退守金門最後防線。1949 年 10 月 25 日凌晨，共軍船團夜渡金門海峽，在古寧頭搶灘登陸——這一戰若敗，台灣不保；若勝，復興基地屹立不搖。委員長騎著白馬立於後方指揮，麾下將士列陣海灘：從北伐、抗戰到戡亂，最後一戰，守住台灣！',
 objective:'目標：死守古寧頭，擊敗<b>葉飛</b>，守住台灣，保住復興基地。',
 lines:[[16,'解說','1949 年 10 月 25 日，共軍夜襲金門，古寧頭登陸戰爆發。'],
 [52,'委員長','金門不失，台灣不亡！全軍死守古寧頭！'],
-[84,'解說','國軍戰車與步兵反擊，海灘上共軍船團盡成火海。']]}
+[84,'解說','國軍戰車與步兵反擊，海灘上共軍船團盡成火海。']]},
+{ year:'隱 藏 章 節', title:'第十三層 · 反攻大陸', place:'台灣海峽 → 北京', zone:'反攻大陸 · F-16V 決戰',
+sky:0x87a6c4, fog:0xa8b8c4, ground:0x6a7256, road:0x7d6c4e, hill:0x4a5a52, house:0xb4a888, roof:0x54443a, era:'pla', urban:true,
+boss:{name:'毛澤東', title:'中共中央主席 · 北京坐鎮', hp:3400, uniform:0x5c6650, dark:0x3e4636, recruit:false, final:true,
+skill:'onslaught', skillName:'人民戰爭', skillDesc:'全軍自四面八方總攻，防空火力密集',
+intro:'毛澤東：蔣介石，你還敢回來？！', down:'毛澤東敗退，北京光復——反攻大陸成功！'},
+narrate:'古寧頭大捷，台灣守住了。但委員長沒有停下腳步——他登上 F-16V 戰機，親自駕機跨越台灣海峽，單機反攻大陸！地面部隊留守金門，委員長一人一機，飛向北京，與毛澤東決一死戰。飛彈自動鎖定，士氣滿時更有轟炸機伴飛支援——這一戰，了結兩岸恩怨！',
+objective:'目標：駕駛 <b>F-16V</b> 反攻大陸，擊敗 <b>毛澤東</b>，光復北京。單機決戰，地面部隊不隨行。',
+lines:[[16,'委員長','反攻大陸，就在此刻！F-16V，隨我出擊！'],
+[52,'解說','委員長單機突入大陸上空，共軍防空火力與地面部隊四面圍攻。'],
+[84,'委員長','毛澤東，今日你我決一死戰——北京，我回來了！']]}
 ];
 var DIFFS = [
 {name:'新兵入伍', hpMul:0.8, dmgMul:0.65, scoreMul:1},
@@ -1242,7 +1259,7 @@ function watchTower(x,z){
 function makePickup(x,z,type){
   var g=new THREE.Group(); g.position.set(x,0,z);
   var ring=new THREE.Mesh(new THREE.RingGeometry(1.25,1.55,28),
-    new THREE.MeshBasicMaterial({color:type==='heal'?0x57e389:(type==='chest'?0xff9a3c:0xffd94e),transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
+    new THREE.MeshBasicMaterial({color:type==='heal'?0x57e389:(type==='chest'?0xff9a3c:(type==='life'?0xff5a8a:0xffd94e)),transparent:true,opacity:0.9,side:THREE.DoubleSide,depthWrite:false}));
   ring.rotation.x=-Math.PI/2; ring.position.y=0.07; g.add(ring);
   if(type==='heal'){
     addBox(g,1.25,0.85,1.25,0,0.55,0,mat(0xf0ead8,0.8),true);
@@ -1254,13 +1271,21 @@ function makePickup(x,z,type){
     addBox(g,1.55,0.34,1.15,0,0.98,0,mat(0x8a5f36,0.85),true);
     addBox(g,0.34,0.5,0.12,0,0.78,0.56,mat(0xe8b93c,0.45),true);
     addBox(g,1.5,0.14,0.2,0,0.86,0,mat(0xe8b93c,0.45));
+  } else if(type==='life'){
+    /* 續命金丹: a golden gourd pill on a red cushion */
+    addBox(g,1.3,0.32,1.3,0,0.2,0,mat(0x8f0f22,0.8),true);
+    var pillLo=new THREE.Mesh(new THREE.SphereGeometry(0.52,16,12),mat(0xe8b93c,0.35));
+    pillLo.position.set(0,0.82,0); pillLo.castShadow=true; g.add(pillLo);
+    var pillHi=new THREE.Mesh(new THREE.SphereGeometry(0.34,14,10),mat(0xffd94e,0.3));
+    pillHi.position.set(0,1.42,0); pillHi.castShadow=true; g.add(pillHi);
+    addBox(g,0.12,0.34,0.12,0,1.86,0,mat(0xc8102e,0.6));
   } else {
     addCyl(g,0.62,0.7,0.85,0,0.55,0,mat(0x8f0f22,0.75),14);
     addCyl(g,0.72,0.72,0.14,0,1.02,0,mat(0xe8b93c,0.55),14);
     addBox(g,0.14,0.5,0.14,-0.5,1.25,0,mat(0x6e5636,0.9));
     addBox(g,0.14,0.5,0.14,0.5,1.25,0,mat(0x6e5636,0.9));
   }
-  var tag=makeTextSprite(type==='heal'?'+':(type==='chest'?'寶':'氣'),type==='heal'?'#8fe388':(type==='chest'?'#ffb35c':'#ffd94e'),1.15);
+  var tag=makeTextSprite(type==='heal'?'+':(type==='chest'?'寶':(type==='life'?'命':'氣')),type==='heal'?'#8fe388':(type==='chest'?'#ffb35c':(type==='life'?'#ff8ab0':'#ffd94e')),1.15);
   tag.position.set(0,2.15,0); g.add(tag);
   floorGroup.add(g);
   pickups.push({x:x,z:z,type:type,group:g,ring:ring,tag:tag,taken:false,phase:Math.random()*6,floor:currentFloor});
@@ -1598,6 +1623,8 @@ function buildFloor(ci){
   addCyl(floorGroup,0.07,0.09,4.6,campX+3.1,2.3,campZ-sd*2.9,mat(0x5c4230,0.9),7);
   addBox(floorGroup,0.08,1.5,1.05,campX+3.1,3.7,campZ-sd*2.35,mat(0xc8102e,0.85));
   makePickup(campX,campZ-sd*1.7,'chest');
+  /* one 續命金丹 hidden on a random flank each floor (+1 rebirth) */
+  makePickup(x0+rand(44,120),(Math.random()<0.5?-1:1)*rand(11,17),'life');
   /* auto-fire target ring (persistent, not part of the floor) */
   if(!targetRing){
     targetRing=new THREE.Mesh(new THREE.RingGeometry(0.95,1.22,30),
@@ -2399,9 +2426,11 @@ return mods;
 function tankCost(){ return (G&&G.mods)?G.mods.tankCost:4;}
 function tankCap(){ return (G&&G.mods)?G.mods.tankCap:4;}
 function allyCap(){ return (G&&G.mods&&G.mods.allyCap)?G.mods.allyCap:26;}
+/* morale cap starts at 20; every 10 full charges raise it by 1,
+   up to 40. Morale only grows by defeating enemies. */
 function gainMorale(n){
 var p=G.player;
-p.energy=clamp(p.energy+n*(G.mods?G.mods.moraleGain:1),0,100);
+p.energy=clamp(p.energy+n*(G.mods?G.mods.moraleGain:1),0,G.moraleCap||20);
 }
 
 /* ---------------- game state ---------------- */
@@ -2433,7 +2462,8 @@ var CHAPTER_QUOTAS=[
   {inf:60,mg:10,gren:8,officer:7,tank:4},
   {inf:60,mg:12,gren:8,officer:8,tank:4},
   {inf:60,mg:12,gren:10,officer:8,tank:5},
-  {inf:60,mg:14,gren:10,officer:9,tank:6}
+  {inf:60,mg:14,gren:10,officer:9,tank:6},
+  {inf:64,mg:16,gren:12,officer:10,tank:7}
 ];
 function ambushWaveSize(ci){ return 9+ci; } /* a full ring at each kill-progress milestone */
 function spawnFloorEnemies(ci){
@@ -2471,14 +2501,15 @@ for(var i=0;i<counts;i++){
 var t=types[i];
 var squad=Math.floor(i/5), inSquad=i%5;
 var ex=x0+34+(squadCount>1?squad/(squadCount-1)*(CH_LEN-70):0)+(inSquad-2)*1.9+(seeded(ci*97+i*13)-0.5)*3;
-var pattern=squad%5, ez;
-if(pattern===0) ez=roadCenterAt(ex)+(seeded(ci*61+i*29)-0.5)*8+(inSquad-2)*1.7;
-else if(pattern===1) ez=-13.5+(seeded(i*7+ci)-0.5)*4+(inSquad-2)*1.5;
-else if(pattern===2) ez=13.5+(seeded(i*11+ci)-0.5)*4+(inSquad-2)*1.5;
-else if(pattern===3) ez=(inSquad<3?-9:9)+(seeded(ci*41+i*19)-0.5)*3.4;
-else ez=(squad%10<5?-25:25)+(seeded(ci*53+i*23)-0.5)*6+(inSquad-2)*1.6;
-if(t==='tank') ez=(seeded(i*11+ci)-0.5)*11;
-else if(t==='cav'&&pattern===0) ez=(i%2?14:-14);
+var pattern=Math.floor(Math.random()*5), ez;
+ex+=(Math.random()-0.5)*10;
+if(pattern===0) ez=roadCenterAt(ex)+(Math.random()-0.5)*10+(inSquad-2)*1.7;
+else if(pattern===1) ez=-13.5+(Math.random()-0.5)*7+(inSquad-2)*1.5;
+else if(pattern===2) ez=13.5+(Math.random()-0.5)*7+(inSquad-2)*1.5;
+else if(pattern===3) ez=(inSquad<3?-9:9)+(Math.random()-0.5)*5;
+else ez=(Math.random()<0.5?-25:25)+(Math.random()-0.5)*9+(inSquad-2)*1.6;
+if(t==='tank') ez=(Math.random()-0.5)*13;
+else if(t==='cav'&&pattern===0) ez=(Math.random()<0.5?14:-14)+(Math.random()-0.5)*4;
 var opt=false;
 if(i%7===6&&(t==='inf'||t==='mg')){
 var bend=branchPaths(ci)[i%2][2];
@@ -2521,10 +2552,9 @@ function spawnAmbushWave(ci,waveIdx){
     types.push(t);
   }
   types.forEach(function(t,i){
-    var ang=(i/size)*Math.PI*2+waveIdx*0.4+rand(-0.14,0.14);
-    /* no boundary to clamp against: a true circle, closing from
-       front, rear, both flanks and every diagonal at once */
-    var radius=(t==='cav'?34:27)+rand(0,5);
+    var ang=Math.random()*Math.PI*2;
+    /* random spawn points all around: no fixed ring to predict */
+    var radius=(t==='cav'?rand(30,42):rand(23,37));
     var e=makeEnemy(t,p.x+Math.cos(ang)*radius,p.z+Math.sin(ang)*radius,ci);
     e.state='fight';
     resolveObstacles(e,t==='tank'?1.6:0.8);
@@ -2596,11 +2626,11 @@ function updateEndlessEnemies(dt){
   var room=cap-nearbyEnemyCount();
   if(room<=0) return;
   var batch=Math.min(room,3+Math.floor(ci/4));
-  var baseAng=Math.random()*Math.PI*2;
   for(var i=0;i<batch;i++){
     var t=pickEndlessType(ci);
-    var ang=baseAng+(i/Math.max(1,batch))*Math.PI*2+rand(-0.35,0.35);
-    var radius=36+rand(0,9)+(t==='cav'?7:(t==='tank'?4:0));
+    /* every reinforcement respawns at a fully random bearing/distance */
+    var ang=Math.random()*Math.PI*2;
+    var radius=rand(29,50)+(t==='cav'?7:(t==='tank'?4:0));
     var e=makeEnemy(t,p.x+Math.cos(ang)*radius,p.z+Math.sin(ang)*radius,ci);
     e.state='fight';
     resolveObstacles(e,t==='tank'?1.6:0.8);
@@ -2689,6 +2719,7 @@ shellPool.forEach(function(sh){ sh.active=false; sh.mesh.visible=false; sh.ring.
 }
 function newGame(diffIdx){
 if(menuGroup){ scene.remove(menuGroup); menuGroup=null;}
+if(jetGroup) jetGroup.visible=false;
 if(G){
 G.enemies.concat(G.allies).forEach(removeVis);
 if(G.boss) removeVis(G.boss);
@@ -2700,14 +2731,14 @@ G={ state:'card', diff:DIFFS[diffIdx], diffIdx:diffIdx, time:0,
 deputies:[], mods:defaultMods(), clearT:0, pendingFloor:-1,
 backstab:{t:rand(50,70),warned:false,debuffT:0,count:0}, ambT:3, ambushIdx:0, ambushPendingT:0, alertT:0, enemyOfficers:[],
  floorKills:0, killGoal:killGoalFor(0), spawnT:7, defectQueue:[], defectWarned:{}, defectDone:{}, defectedNames:[],
-score:0,kills:0,recruited:0,deaths:0,shots:0,hits:0,
+score:0,kills:0,recruited:0,deaths:0,shots:0,hits:0,lives:3,jetMode:false,gameOverPending:false,hiddenNext:false,moraleCap:20,moraleFills:0,
 chapter:0,boss:null,bossDone:[],checkpoint:5,
 enemies:[],allies:[],shake:0,bannerT:0,subQueue:[],subT:0,feedT:0,
 narrIdx:{},camX:0,winT:0,recruitHintShown:false,tankHintShown:false,tankBlockT:0,nearTankBlocked:false,autoTarget:null,nearPrisoners:0,recruitCheckT:0,autoStatusKey:'',autoStatusT:0};
 for(var ci=0;ci<CHAPTERS.length;ci++) G.bossDone.push(false);
 var pvis=makeCommander();
 scene.add(pvis.group);
-G.player={x:5,z:0,y:0,faceX:1,faceZ:0,hp:120,maxHp:120,energy:60,
+G.player={x:5,z:0,y:0,faceX:1,faceZ:0,hp:120,maxHp:120,energy:0,
 atkCd:0,bombardCd:0,recruitCd:0,
 invuln:0,deadT:0,moveSpeed:0,aimT:0,vis:pvis,vx:0,vz:0,flash:0};
 pvis.group.position.set(5,0,0);
@@ -2740,11 +2771,15 @@ p.x=ci*CH_LEN+5; p.z=0; p.vx=0; p.vz=0; p.faceX=1; p.faceZ=0;
 p.invuln=Math.max(p.invuln,1.2); p.deadT=0;
 if(ci>0){
 if(G.mods.floorHeal) p.hp=clamp(p.hp+G.mods.floorHeal,0,p.maxHp);
-p.energy=Math.max(p.energy,45);
 /* between floors the army rests and patches up */
 G.allies.forEach(function(a){ a.downT=0; a.hp=Math.min(a.maxHp,a.hp+a.maxHp*0.4);});
 }
 G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); a.faceX=1; a.faceZ=0; a.target=null;});
+/* hidden chapter 13: the commander pilots an F-16V alone — the ground
+   army stays behind, full strength for the duel with Mao */
+G.jetMode=(ci===12);
+if(G.jetMode){ p.hp=p.maxHp; p.energy=G.moraleCap; setupJet(); }
+G.allies.forEach(function(a){ if(a.vis) a.vis.group.visible=!G.jetMode; });
 snapshotFloorStart(ci);
 if(targetRing) targetRing.visible=false;
 camFocusX=null; camFocusZ=null;
@@ -2764,7 +2799,10 @@ $('chObjective').innerHTML=ch.objective+
 '<br><span style="color:#ffd94e">擊敗 '+killGoalFor(ci)+' 名士兵後，守將「'+ch.boss.name+'」在委員長附近現身（血量約舊版三倍）。</span>'+
 (ci===11&&G.deputies.some(function(id){return DEPUTY_DEFECTIONS[id];})?'<br><span style="color:#ff8a7a">⚠ 情報：麾下副將中有人與共產黨接觸頻繁——1949 年，策反倒戈恐將依史實發生！</span>':'')+
 '<br><span style="color:#ffd94e">守將絕技「'+ch.boss.skillName+'」：'+ch.boss.skillDesc+'；殘血狂暴，督戰光環強化周邊敵軍。</span>'+
-(ci===0?'<br><span style="color:#b9d6a8">共十二層，一層一戰：擊敗本層守將即過關，選擇一位副將後進入下一層。</span>'
+'<br><span style="color:#ff8ab0">重生次數剩 '+G.lives+' 次（上限三次，拾取兩翼的續命金丹可增加）；用盡再陣亡即結算。</span>'+
+(ci===12?'<br><span style="color:#b9d6a8">單機決戰：駕駛 F-16V，飛彈自動鎖定、士氣滿轟炸伴飛。地面部隊留守金門。</span>'
+:ci===11?'<br><span style="color:#b9d6a8">麾下副將 '+G.deputies.length+' 位 · 最後一層：死守古寧頭，守住台灣！</span>'
+:ci===0?'<br><span style="color:#b9d6a8">共十二層，一層一戰：擊敗本層守將即過關，選擇一位副將後進入下一層。</span>'
 :'<br><span style="color:#b9d6a8">麾下副將 '+G.deputies.length+' 位 · 擊敗本層守將，再選一位副將進入下一層。</span>');
 $('chapterOverlay').hidden=false;
 G.subQueue=[]; G.subT=0; $('subtitle').classList.remove('show');
@@ -2910,7 +2948,7 @@ function damageEnemy(e,dmg,fromPlayer,srcX,srcZ,srcKind){
     if(Math.random()>chance){
       e.state='gone'; countDefeat(e);
       addScore(e.score,e.x,e.z,'擊敗 ');
-      gainMorale(e.type==='tank'?5:3);
+      gainMorale(e.type==='tank'?2:1);
       burst(e.x,1.4,e.z,16,[0x8a7a5c,0x5c5142,0xcbb98f],3.6,0.8,3);
       if(e.type==='tank'){ explodeAt(e.x,e.z,4,0,true); floater(e.x,4.2,e.z,'戰車被擊毀','#ffb0a0'); }
       else if(e.traitor) floater(e.x,3.4,e.z,(e.name||'叛將')+' 敗退','#ffb0a0');
@@ -2929,7 +2967,7 @@ function damageEnemy(e,dmg,fromPlayer,srcX,srcZ,srcKind){
     burst(e.x,2.4,e.z,22,[0x3a3630,0x6b6257,0xff9a3c],4.2,1.1,4.5);
     ringFx(e.x,e.z,0xffd94e,3.4,0.7);
     addScore(e.score,e.x,e.z,'癱瘓戰車 ');
-    gainMorale(10);
+    gainMorale(2);
     SFX.surrender();
     if(e.vis){
       if(e.vis.flagG) e.vis.flagG.visible=true;
@@ -2948,7 +2986,7 @@ function damageEnemy(e,dmg,fromPlayer,srcX,srcZ,srcKind){
   if(fromPlayer) G.shake=Math.max(G.shake,e.kind==='boss'?0.55:0.13);
   ringFx(e.x,e.z,0xffd94e,e.kind==='boss'?4.2:2.2,0.65);
   addScore(e.score,e.x,e.z,'擊敗 ');
-  gainMorale(6);
+  gainMorale(1);
   SFX.surrender();
   if(e.vis){
     if(e.vis.flagG) e.vis.flagG.visible=true;
@@ -2975,12 +3013,24 @@ function onBossDefeated(b){
   SFX.fanfare();
   burst(b.x,2.6,b.z,50,[0xe8b93c,0xffdf6b,0xc8102e,0x123a7d,0xffffff],7,1.2,5);
   G.player.hp=clamp(G.player.hp+35,0,G.player.maxHp);
-  G.player.energy=100;
+  G.player.energy=G.moraleCap;
   updateTimeline();
   if(def.final){
     b.state='surrender'; b.surrenderT=999;
-    narrate('委員長','古寧頭大捷——金門不失，台灣不亡！',4.5);
+    narrate('委員長','北京光復——反攻大陸成功，復興中華！',4.5);
     G.winT=3.2;
+    return;
+  }
+  if(ci===11){
+    /* Taiwan is safe — but the story does not end: hidden chapter 13,
+       the commander takes an F-16V across the strait alone */
+    b.state='gone';
+    narrate('委員長','金門不失，台灣不亡！但革命尚未成功——備機，反攻大陸！',4.5);
+    feedMsg('隱藏章節開啟 · 委員長駕駛 F-16V 反攻大陸！');
+    setTimeout(function(){ removeVis(b); },400);
+    if(G.boss===b) G.boss=null;
+    G.hiddenNext=true;
+    G.clearT=3.2;
     return;
   }
   /* floor cleared: a short breather to gather prisoners, then the
@@ -3082,7 +3132,6 @@ function recruitAll(radius){
   if(joined+rear>0){
     G.recruited+=joined+(rear-rotated);
     addScore(slotsJoined*120+rear*200,p.x,p.z,'招降 ');
-    gainMorale(slotsJoined*2+rear*2);
     p.hp=clamp(p.hp+joined*1.5,0,p.maxHp);
     SFX.recruit();
     var slotsTxt='（麾下 '+allySlotsUsed()+'/'+allyCap()+'）';
@@ -3097,11 +3146,15 @@ function recruitAll(radius){
 function hurtPlayer(dmg,fromX,fromZ){
   var p=G.player;
   if(p.invuln>0||p.deadT>0||G.state!=='playing') return;
-  p.hp-=dmg*G.diff.dmgMul*(G.mods?G.mods.playerDmgTaken:1); p.invuln=0.55; p.flash=0.18; G.shake=Math.max(G.shake,0.36);
+  p.hp-=dmg*G.diff.dmgMul*(G.mods?G.mods.playerDmgTaken:1)*(G.jetMode?0.55:1); p.invuln=0.55; p.flash=0.18; G.shake=Math.max(G.shake,0.36);
   burst(p.x,2.7,p.z,9,[0xe0483e,0xa8322c],3.6,0.5,2.6);
   SFX.hurt();
   if(p.hp<=0){
-    p.hp=0; p.deadT=1.8; G.deaths++;
+    p.hp=0; G.deaths++;
+    /* rebirth cap: three respawns per run (續命金丹 adds more);
+       with none left, this death ends the run */
+    if(G.lives>0){ G.lives--; p.deadT=1.8; }
+    else { G.gameOverPending=true; p.deadT=2.4; showBanner('委員長陣亡','重生次數已用盡'); }
     burst(p.x,2.9,p.z,34,[0xe0483e,0x33513d,0xe8b88a],5.5,0.9,4);
   }
 }
@@ -3154,15 +3207,19 @@ function respawn(){
   });
   p.maxHp=120+G.mods.playerHpBonus;
   p.x=ci*CH_LEN+5; p.z=0; p.hp=p.maxHp;
-  p.energy=clamp(Math.max(snap?snap.energy:60,60),0,100);
+  p.energy=clamp(snap?snap.energy:0,0,G.moraleCap);
   p.invuln=2; p.deadT=0; p.vx=0; p.vz=0; p.faceX=1; p.faceZ=0;
   p.atkCd=0; p.bombardCd=0; p.recruitCd=0; p.flash=0; p.moveSpeed=0;
   p.vis.group.rotation.set(0,Math.PI/2,0);
   G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); });
+  if(G.jetMode){
+    setupJet();
+    G.allies.forEach(function(a){ if(a.vis) a.vis.group.visible=false; });
+  }
   if(targetRing) targetRing.visible=false;
   camFocusX=null; camFocusZ=null;
   updateTimeline(); updateHUD(true); drawMinimap();
-  showBanner('整層重來','第 '+(ci+1)+' 層');
+  showBanner('整層重來','第 '+(ci+1)+' 層 · 重生剩 '+G.lives+' 次');
 }
 function hurtAlly(a,dmg){
   if(a.downT>0) return;
@@ -3248,6 +3305,17 @@ function moveVector(){
 function tryAttack(t){
   var p=G.player;
   if(p.atkCd>0||p.deadT>0||!t) return;
+  if(G.jetMode){
+    /* F-16V air-to-ground missile: auto-locked, splash damage */
+    p.atkCd=0.55; p.aimT=0.3; G.shots++;
+    var jdx=t.x-p.x,jdz=t.z-p.z,jl=Math.hypot(jdx,jdz)||1;
+    p.faceX=jdx/jl; p.faceZ=jdz/jl;
+    lobShell(p.x+p.faceX*2.2,5.3,p.z+p.faceZ*2.2,t.x,t.z,0.42,true,
+      265*(G.mods?G.mods.playerDmg:1),4.1,0,'jet');
+    burst(p.x+p.faceX*2.4,5.3,p.z+p.faceZ*2.4,8,[0xffdf6b,0xff9a3c,0xffffff],3,0.4,1.6);
+    tone(660,0.35,'sawtooth',0.045,-420);
+    return;
+  }
   p.atkCd=0.42; p.aimT=0.3; G.shots++;
   var dx=t.x-p.x,dz=t.z-p.z,l=Math.hypot(dx,dz)||1;
   p.faceX=dx/l; p.faceZ=dz/l;
@@ -3260,6 +3328,53 @@ function tryAttack(t){
 }
 /* ---- morale-full air strike: a ROC bomber flies overhead and drops
    a short stick of bombs (6, down from the old 12-shell barrage) ---- */
+/* ---- hidden chapter 13: the commander's F-16V (nose toward +Z,
+   matching the commander's facing convention) ---- */
+var jetGroup=null, jetFlame=null;
+function makeJet(){
+  var g=new THREE.Group();
+  var grey=mat(0x9aa4ac,0.45), greyD=mat(0x6e7a84,0.5), dark=mat(0x3c4650,0.55);
+  var body=addCyl(g,0.52,0.72,5.4,0,0,-0.4,grey,14); body.rotation.x=Math.PI/2;
+  var nose=addCone(g,0.5,2.3,0,-0.04,3.4,greyD,14); nose.rotation.x=Math.PI/2;
+  var canopy=new THREE.Mesh(new THREE.SphereGeometry(0.52,16,12),mat(0x2e4a5e,0.25));
+  canopy.scale.set(0.82,0.62,1.9); canopy.position.set(0,0.52,1.35); canopy.castShadow=true; g.add(canopy);
+  addBox(g,0.9,0.55,2.2,0,-0.62,0.5,dark,true);                    /* intake */
+  [-1,1].forEach(function(sd){
+    var wing=addBox(g,3.5,0.13,1.9,sd*2.05,-0.12,-1.15,grey,true); /* cropped delta wing */
+    wing.rotation.y=sd*-0.42;
+    var stab=addBox(g,1.7,0.11,1.0,sd*1.15,0.02,-2.95,greyD,true);
+    stab.rotation.y=sd*-0.35;
+    var rail=addBox(g,0.16,0.16,1.7,sd*3.55,-0.18,-1.7,dark);     /* wingtip missile rail */
+    var msl=addCyl(g,0.13,0.13,1.5,sd*3.55,-0.34,-1.65,mat(0xe8e4da,0.4),8);
+    msl.rotation.x=Math.PI/2;
+    var mslTip=addCone(g,0.13,0.4,sd*3.55,-0.34,-0.72,mat(0xc8102e,0.5),8);
+    mslTip.rotation.x=Math.PI/2;
+    var roundel=new THREE.Mesh(new THREE.CircleGeometry(0.55,20),
+      new THREE.MeshBasicMaterial({color:0x123a7d,side:THREE.DoubleSide}));
+    roundel.rotation.x=-Math.PI/2; roundel.position.set(sd*2.3,0.02,-1.25); g.add(roundel);
+    var sun=new THREE.Mesh(new THREE.CircleGeometry(0.27,16),
+      new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+    sun.rotation.x=-Math.PI/2; sun.position.set(sd*2.3,0.03,-1.25); g.add(sun);
+  });
+  var fin=addBox(g,0.14,1.7,1.6,0,0.95,-2.7,greyD,true);           /* vertical tail */
+  fin.rotation.x=-0.18;
+  addBox(g,0.17,0.55,1.3,0,1.5,-2.85,mat(0xb30f27,0.55));         /* red tail band */
+  addBox(g,0.17,0.3,1.3,0,1.08,-2.78,mat(0x123a7d,0.55));
+  var nozzle=addCyl(g,0.42,0.5,0.7,0,0,-3.25,dark,12); nozzle.rotation.x=Math.PI/2;
+  jetFlame=new THREE.Mesh(new THREE.ConeGeometry(0.34,1.7,12),
+    new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:0.85}));
+  jetFlame.rotation.x=-Math.PI/2; jetFlame.position.set(0,0,-4.35); g.add(jetFlame);
+  var tag=makeTextSprite('F-16V','#bfe0ff',1.15); tag.position.set(0,2.1,0); g.add(tag);
+  g.visible=false;
+  scene.add(g);
+  return g;
+}
+function setupJet(){
+  if(!jetGroup) jetGroup=makeJet();
+  jetGroup.visible=true;
+  jetGroup.rotation.set(0,Math.PI/2,0);
+  if(G&&G.player) jetGroup.position.set(G.player.x,5.6,G.player.z);
+}
 var bomber=null;
 function makeBomber(){
   var g=new THREE.Group();
@@ -3357,7 +3472,13 @@ function autoBombard(){
   if(G.boss&&(G.boss.state==='fight'||G.boss.state==='idle')&&
      dist2(G.boss.x,G.boss.z,primary.x,primary.z)<15*15) targets.unshift(G.boss);
   if(!targets.length) targets=[primary];
-  p.energy=18; p.bombardCd=5;
+  p.energy=0; p.bombardCd=5;
+  G.moraleFills++;
+  if(G.moraleFills%10===0&&G.moraleCap<40){
+    G.moraleCap++;
+    floater(p.x,6.2,p.z,'士氣上限 +1（現為 '+G.moraleCap+'）','#ffd94e');
+    feedMsg('士氣集滿 '+G.moraleFills+' 次 · 士氣上限提升至 '+G.moraleCap);
+  }
   floater(p.x,5.2,p.z,'空軍轟炸','#ffd94e');
   launchBomber(primary,targets);
   return true;
@@ -3367,8 +3488,8 @@ function updateAutoStatus(dt){
      top of the field stays clear (shooting/recruiting are visible in-world) */
   var p=G.player, key='', text='', hot=false;
   if(G.backstab&&G.backstab.debuffT>0){ key='debuff'; text='軍心動搖 · 全軍射速下降'; hot=true; }
-  else if(G.clearT>0){ key='clear'; text='本層肅清 · 即將選擇副將'; hot=true; }
-  else if(p.energy>=100){ key='morale'; text='士氣滿 · 遇敵自動轟炸'; hot=true; }
+  else if(G.clearT>0){ key='clear'; text=G.hiddenNext?'隱藏章節開啟 · F-16V 出擊':'本層肅清 · 即將選擇副將'; hot=true; }
+  else if(p.energy>=G.moraleCap){ key='morale'; text='士氣滿 · 遇敵自動轟炸'; hot=true; }
   else if(G.nearTankBlocked){ key='tankfull'+allySlotsUsed()+(G.tankBlockReason||''); text=G.tankBlockReason==='cap'?'戰車編制已滿（'+tankCap()+' 輛）':'戰車佔 '+tankCost()+' 名額 · 麾下 '+allySlotsUsed()+'/'+allyCap()+' 不足'; }
   else if(G.nearPrisoners>0){ key='prisoners'; text='俘虜 '+G.nearPrisoners+' 人 · 靠近招降'; }
   var el=$('autoStatus');
@@ -3387,7 +3508,7 @@ function updateAutoSystems(dt){
   /* 1) auto-fire: threat-aware lock-on with stickiness */
   /* the commander commands from the rear: he only opens fire when the
      enemy closes on him — the vanguard does the killing */
-  var t=pickTarget(p.x,p.z,CMD_FIRE_RANGE,false,G.autoTarget);
+  var t=pickTarget(p.x,p.z,G.jetMode?31:CMD_FIRE_RANGE,false,G.autoTarget);
   G.autoTarget=t;
   if(t){
     var dx=t.x-p.x,dz=t.z-p.z,l=Math.hypot(dx,dz)||1;
@@ -3404,12 +3525,12 @@ function updateAutoSystems(dt){
   G.recruitCheckT-=dt;
   if(G.recruitCheckT<=0){
     G.recruitCheckT=0.22;
-    G.nearPrisoners=surrenderedNear(p.x,p.z,17).length;
+    G.nearPrisoners=G.jetMode?0:surrenderedNear(p.x,p.z,17).length;
     if(!G.nearPrisoners) G.nearTankBlocked=false;
     if(G.nearPrisoners) recruitAll();
   }
   /* 3) full morale -> automatic bombardment */
-  if(p.energy>=100&&p.bombardCd<=0) autoBombard();
+  if(p.energy>=G.moraleCap&&p.bombardCd<=0) autoBombard();
   /* supply pickups: walk over to collect */
   for(var i=0;i<pickups.length;i++){
     var pk=pickups[i];
@@ -3419,25 +3540,39 @@ function updateAutoSystems(dt){
     pk.ring.rotation.z+=dt*1.6;
     if(dist2(p.x,p.z,pk.x,pk.z)<5.8){
       pk.taken=true; pk.group.visible=false;
-      ringFx(pk.x,pk.z,pk.type==='heal'?0x8fe388:0xffd94e,2.8,0.65);
+      ringFx(pk.x,pk.z,pk.type==='heal'?0x8fe388:(pk.type==='life'?0xff5a8a:0xffd94e),2.8,0.65);
       if(pk.type==='heal'){
         var healAmt=Math.round(38*G.mods.pickupMul);
         p.hp=clamp(p.hp+healAmt,0,p.maxHp);
         floater(pk.x,3,pk.z,'體力 +'+healAmt,'#8fe388');
         burst(pk.x,1.6,pk.z,20,[0x57b368,0xbff0c0,0xffffff],3.2,0.8,4);
         SFX.heal();
+      } else if(pk.type==='life'){
+        if(G.lives<9){
+          G.lives++;
+          floater(pk.x,3.4,pk.z,'續命金丹！重生次數 +1（剩 '+G.lives+' 次）','#ff8ab0');
+          feedMsg('拾取續命金丹 · 重生次數增至 '+G.lives+' 次');
+        } else {
+          p.hp=clamp(p.hp+Math.round(p.maxHp*0.5),0,p.maxHp);
+          floater(pk.x,3.4,pk.z,'續命金丹！體力大回復','#ff8ab0');
+        }
+        burst(pk.x,1.8,pk.z,30,[0xff5a8a,0xe8b93c,0xffd94e,0xffffff],4.2,0.95,4.4);
+        ringFx(pk.x,pk.z,0xff5a8a,3.6,0.8);
+        SFX.fanfare();
       } else if(pk.type==='chest'){
         var chestHeal=Math.round(p.maxHp*0.45);
         p.hp=clamp(p.hp+chestHeal,0,p.maxHp);
-        gainMorale(45);
         floater(pk.x,3.4,pk.z,'軍需寶箱！體力 +'+chestHeal,'#ffb35c');
         burst(pk.x,1.8,pk.z,30,[0xe8b93c,0xffdf6b,0xff9a3c,0xffffff],4.2,0.95,4.4);
         ringFx(pk.x,pk.z,0xff9a3c,3.6,0.8);
         SFX.fanfare();
         addScore(440,pk.x,pk.z,'寶箱 ');
       } else {
-        gainMorale(38*G.mods.pickupMul);
-        floater(pk.x,3,pk.z,'士氣 +'+Math.round(38*G.mods.pickupMul),'#ffd94e');
+        /* 士氣鼓:士氣只能靠擊敗敵人累積,鼓聲改為鼓舞體力與軍功 */
+        var drumHeal=Math.round(16*G.mods.pickupMul);
+        p.hp=clamp(p.hp+drumHeal,0,p.maxHp);
+        addScore(120,pk.x,pk.z,'戰鼓 ');
+        floater(pk.x,3,pk.z,'戰鼓！體力 +'+drumHeal,'#ffd94e');
         burst(pk.x,1.8,pk.z,20,[0xe8b93c,0xffdf6b,0xc8102e],3.4,0.8,4);
         tone(392,0.14,'square',0.05); setTimeout(function(){tone(587,0.18,'square',0.05);},90);
       }
@@ -3582,7 +3717,7 @@ function grantUnits(types){
       var u=makeAllyUnit(t); u.hp=u.maxHp; joined++;
       burst(u.x,2,u.z,10,[0x57b368,0xe8b93c,0xffffff],3,0.6,3);
     } else {
-      addScore(200,G.player.x,G.player.z); gainMorale(6);
+      addScore(200,G.player.x,G.player.z);
     }
   });
   if(joined) feedMsg('援軍抵達 '+joined+' 人（麾下 '+allySlotsUsed()+'/'+allyCap()+'）');
@@ -3600,9 +3735,137 @@ function grantTank(){
     burst(u.x,2.4,u.z,16,[0xe8b93c,0xffffff],3.6,0.7,3.4);
     feedMsg('裝甲兵撥入戰車 1 輛（佔 '+tankCost()+' 名額）');
   } else {
-    addScore(700,G.player.x,G.player.z); gainMorale(15);
+    addScore(700,G.player.x,G.player.z);
     feedMsg('戰車編制已滿 · 改撥軍需（軍功 +700）');
   }
+}
+/* ---- deputy portrait art: each general gets his own painted bust —
+   cap style, moustache, glasses, uniform and backdrop vary by man,
+   with signature traits for the famous faces ---- */
+var DEPUTY_TRAITS={
+  dai:{hat:'fedora',glasses:'dark'},        /* 戴笠:墨鏡禮帽 */
+  sun:{glasses:'round'},                    /* 孫立人:圓眼鏡 */
+  zhangzizhong:{moustache:2},               /* 張自忠:濃鬍 */
+  yan:{moustache:2,hat:'field'},            /* 閻錫山 */
+  fu:{moustache:1},                         /* 傅作義 */
+  zhangzhi:{glasses:'round',moustache:1},   /* 張治中 */
+  chen:{hat:'field'},                       /* 陳誠 */
+  hulian:{moustache:1},                     /* 胡璉 */
+  qiu:{glasses:'round'},                    /* 邱清泉 */
+  du:{moustache:1},                         /* 杜聿明 */
+  bai:{hat:'peaked'},                       /* 白崇禧 */
+  zhou:{hat:'peaked',uniform:'#3d4e63'},    /* 周至柔:空軍藍 */
+  gui:{hat:'peaked',uniform:'#2e4258'},     /* 桂永清:海軍藍 */
+  hu:{moustache:1,hat:'field'},             /* 胡宗南 */
+  xue:{moustache:2}                         /* 薛岳 */
+};
+function deputyPortrait(d){
+  var seed=0; for(var i=0;i<d.id.length;i++) seed=(seed*31+d.id.charCodeAt(i))>>>0;
+  function rnd(){ seed=(seed*1664525+1013904223)>>>0; return seed/4294967296; }
+  function pick(arr){ return arr[Math.floor(rnd()*arr.length)]; }
+  var tr=DEPUTY_TRAITS[d.id]||{};
+  var bg=pick(['#274036','#3a2e3e','#24384a','#4a3428','#2e4034','#40342a','#26343e','#46303a']);
+  var bg2=pick(['#c9a94e','#b30f27','#7d9b6a','#5e7d9b','#c47b4a']);
+  var uniform=tr.uniform||pick(['#42543a','#4c5a3c','#3d4e63','#5a5240','#46523e','#3a4a44']);
+  var uniformD='#00000033';
+  var skin=pick(['#e8b88a','#dfa878','#eec39a','#d99e6e','#e2ac7c']);
+  var faceW=15.5+rnd()*3.2, jawW=faceW*(0.62+rnd()*0.16);
+  var hat=tr.hat||pick(['peaked','peaked','field','hair','peaked','field']);
+  var moustache=tr.moustache!==undefined?tr.moustache:pick([0,0,1,1,2]);
+  var glasses=tr.glasses||pick([null,null,null,'round']);
+  var browW=2.6+rnd()*1.8, eyeGap=6.4+rnd()*1.4, noseL=5+rnd()*2.4, mouthW=4.6+rnd()*2;
+  var cx=48, faceY=44;
+  var svg='';
+  svg+='<svg viewBox="0 0 96 112" role="img" aria-label="'+d.name+' 肖像" xmlns="http://www.w3.org/2000/svg">';
+  svg+='<rect width="96" height="112" fill="'+bg+'"/>';
+  /* sunburst backdrop */
+  for(var r=0;r<12;r++){
+    var a1=r/12*Math.PI*2, a2=a1+Math.PI/12;
+    svg+='<polygon points="48,46 '+(48+Math.cos(a1)*78).toFixed(1)+','+(46+Math.sin(a1)*78).toFixed(1)+' '+(48+Math.cos(a2)*78).toFixed(1)+','+(46+Math.sin(a2)*78).toFixed(1)+'" fill="'+bg2+'" opacity="0.14"/>';
+  }
+  svg+='<circle cx="48" cy="46" r="30" fill="#f2ecd9" opacity="0.10"/>';
+  /* shoulders / uniform */
+  svg+='<path d="M8,112 L14,88 Q26,76 40,73 L56,73 Q70,76 82,88 L88,112 Z" fill="'+uniform+'"/>';
+  svg+='<path d="M8,112 L14,88 Q26,76 40,73 L48,73 L48,112 Z" fill="'+uniformD+'"/>';
+  /* collar + shirt + tie */
+  svg+='<path d="M40,73 L48,86 L56,73 L52,71 L48,78 L44,71 Z" fill="#e8e0c8"/>';
+  svg+='<path d="M46.4,76 L49.6,76 L48.8,92 L47.2,92 Z" fill="#5e2430"/>';
+  svg+='<path d="M38,72 L48,88 L44,94 L34,78 Z" fill="'+uniform+'" stroke="#00000044"/>';
+  svg+='<path d="M58,72 L48,88 L52,94 L62,78 Z" fill="'+uniform+'" stroke="#00000044"/>';
+  /* collar tabs + epaulettes with stars */
+  svg+='<rect x="33" y="76" width="7" height="4.4" fill="#b30f27" transform="rotate(38 36 78)"/>';
+  svg+='<rect x="56" y="76" width="7" height="4.4" fill="#b30f27" transform="rotate(-38 60 78)"/>';
+  var stars=1+Math.floor(rnd()*3);
+  [16,80].forEach(function(ex){
+    svg+='<rect x="'+(ex-8)+'" y="84" width="16" height="5" rx="2" fill="#c9a94e"/>';
+    for(var st=0;st<stars;st++)
+      svg+='<circle cx="'+(ex-4+st*4)+'" cy="86.5" r="1.5" fill="#fff3c4"/>';
+  });
+  /* medal ribbons */
+  var medals=2+Math.floor(rnd()*3);
+  for(var m=0;m<medals;m++)
+    svg+='<rect x="'+(24+m*6)+'" y="96" width="5" height="7" fill="'+pick(['#b30f27','#123a7d','#e8b93c','#2e7d4f','#e8e0c8'])+'"/>';
+  svg+='<circle cx="70" cy="100" r="4" fill="#e8b93c" stroke="#8a6e1e"/><circle cx="70" cy="100" r="1.8" fill="#b30f27"/>';
+  /* neck + ears + face */
+  svg+='<rect x="43" y="62" width="10" height="12" fill="'+skin+'"/><rect x="43" y="62" width="10" height="5" fill="#00000022"/>';
+  svg+='<ellipse cx="'+(cx-faceW-1)+'" cy="'+(faceY+2)+'" rx="3" ry="4.6" fill="'+skin+'"/>';
+  svg+='<ellipse cx="'+(cx+faceW+1)+'" cy="'+(faceY+2)+'" rx="3" ry="4.6" fill="'+skin+'"/>';
+  svg+='<path d="M'+(cx-faceW)+','+(faceY-14)+' Q'+(cx-faceW-1)+','+(faceY+8)+' '+(cx-jawW)+','+(faceY+19)+
+       ' Q'+cx+','+(faceY+24)+' '+(cx+jawW)+','+(faceY+19)+' Q'+(cx+faceW+1)+','+(faceY+8)+' '+(cx+faceW)+','+(faceY-14)+
+       ' Q'+cx+','+(faceY-22)+' '+(cx-faceW)+','+(faceY-14)+' Z" fill="'+skin+'"/>';
+  svg+='<path d="M'+cx+','+(faceY-20)+' Q'+(cx+faceW)+','+(faceY-16)+' '+(cx+faceW)+','+(faceY-2)+
+       ' Q'+(cx+faceW)+','+(faceY+12)+' '+(cx+jawW)+','+(faceY+19)+' Q'+cx+','+(faceY+24)+' '+cx+','+(faceY+22)+' Z" fill="#00000014"/>';
+  /* brows + eyes */
+  [-1,1].forEach(function(sd){
+    var ex=cx+sd*eyeGap;
+    svg+='<path d="M'+(ex-browW)+','+(faceY-4)+' Q'+ex+','+(faceY-6.4)+' '+(ex+browW)+','+(faceY-4)+'" stroke="#2c2118" stroke-width="2.1" fill="none" stroke-linecap="round"/>';
+    svg+='<ellipse cx="'+ex+'" cy="'+(faceY+0.5)+'" rx="2.5" ry="1.7" fill="#fff"/>';
+    svg+='<circle cx="'+ex+'" cy="'+(faceY+0.5)+'" r="1.25" fill="#241a12"/>';
+  });
+  /* nose + mouth */
+  svg+='<path d="M'+cx+','+(faceY+2)+' L'+(cx-1.6)+','+(faceY+2+noseL)+' Q'+cx+','+(faceY+3.6+noseL)+' '+(cx+1.6)+','+(faceY+2+noseL)+'" stroke="#b57e52" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  var mouthY=faceY+15.5;
+  if(moustache===1)
+    svg+='<path d="M'+(cx-6)+','+(mouthY-2.6)+' Q'+cx+','+(mouthY-4.6)+' '+(cx+6)+','+(mouthY-2.6)+' Q'+cx+','+(mouthY-0.6)+' '+(cx-6)+','+(mouthY-2.6)+' Z" fill="#2c2118"/>';
+  else if(moustache===2)
+    svg+='<path d="M'+(cx-8)+','+(mouthY-2)+' Q'+cx+','+(mouthY-6)+' '+(cx+8)+','+(mouthY-2)+' Q'+(cx+5)+','+(mouthY+1.6)+' '+cx+','+(mouthY+0.4)+' Q'+(cx-5)+','+(mouthY+1.6)+' '+(cx-8)+','+(mouthY-2)+' Z" fill="#241a12"/>';
+  svg+='<path d="M'+(cx-mouthW)+','+mouthY+' Q'+cx+','+(mouthY+1.8)+' '+(cx+mouthW)+','+mouthY+'" stroke="#8a4a3a" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  /* glasses */
+  if(glasses==='round'){
+    [-1,1].forEach(function(sd){
+      svg+='<circle cx="'+(cx+sd*eyeGap)+'" cy="'+(faceY+0.5)+'" r="5" fill="#ffffff18" stroke="#3a3428" stroke-width="1.4"/>';
+    });
+    svg+='<path d="M'+(cx-eyeGap+5)+','+(faceY)+' L'+(cx+eyeGap-5)+','+(faceY)+'" stroke="#3a3428" stroke-width="1.4"/>';
+  } else if(glasses==='dark'){
+    svg+='<path d="M'+(cx-13)+','+(faceY-3)+' L'+(cx+13)+','+(faceY-3)+' L'+(cx+11)+','+(faceY+4)+' Q'+cx+','+(faceY+6)+' '+(cx-11)+','+(faceY+4)+' Z" fill="#14161a"/>';
+    svg+='<path d="M'+(cx-10)+','+(faceY-1.6)+' L'+(cx-3)+','+(faceY-1.6)+'" stroke="#5e7d9b" stroke-width="1.6" stroke-linecap="round"/>';
+  }
+  /* headgear */
+  if(hat==='peaked'){
+    svg+='<path d="M'+(cx-faceW-2)+','+(faceY-13)+' Q'+cx+','+(faceY-34)+' '+(cx+faceW+2)+','+(faceY-13)+' L'+(cx+faceW+2)+','+(faceY-9)+' L'+(cx-faceW-2)+','+(faceY-9)+' Z" fill="'+uniform+'"/>';
+    svg+='<rect x="'+(cx-faceW-2)+'" y="'+(faceY-11.5)+'" width="'+((faceW+2)*2)+'" height="3.4" fill="#b30f27"/>';
+    svg+='<ellipse cx="'+cx+'" cy="'+(faceY-8.4)+'" rx="'+(faceW+3.4)+'" ry="3.1" fill="#22241e"/>';
+    svg+='<circle cx="'+cx+'" cy="'+(faceY-19)+'" r="3.4" fill="#123a7d" stroke="#e8b93c" stroke-width="1.2"/>';
+    svg+='<circle cx="'+cx+'" cy="'+(faceY-19)+'" r="1.5" fill="#fff"/>';
+  } else if(hat==='field'){
+    svg+='<path d="M'+(cx-faceW-1)+','+(faceY-11)+' Q'+cx+','+(faceY-30)+' '+(cx+faceW+1)+','+(faceY-11)+' Z" fill="'+uniform+'"/>';
+    svg+='<ellipse cx="'+cx+'" cy="'+(faceY-10.6)+'" rx="'+(faceW+2.6)+'" ry="2.7" fill="'+uniform+'" stroke="#00000033"/>';
+    svg+='<circle cx="'+cx+'" cy="'+(faceY-17)+'" r="2.8" fill="#123a7d" stroke="#e8b93c"/>';
+    svg+='<circle cx="'+cx+'" cy="'+(faceY-17)+'" r="1.2" fill="#fff"/>';
+  } else if(hat==='fedora'){
+    svg+='<ellipse cx="'+cx+'" cy="'+(faceY-12)+'" rx="'+(faceW+8)+'" ry="4" fill="#2e2a26"/>';
+    svg+='<path d="M'+(cx-11)+','+(faceY-12)+' L'+(cx-9)+','+(faceY-26)+' Q'+cx+','+(faceY-29)+' '+(cx+9)+','+(faceY-26)+' L'+(cx+11)+','+(faceY-12)+' Z" fill="#3a352e"/>';
+    svg+='<rect x="'+(cx-10.4)+'" y="'+(faceY-16.5)+'" width="20.8" height="3.6" fill="#14161a"/>';
+  } else { /* slicked hair */
+    svg+='<path d="M'+(cx-faceW)+','+(faceY-12)+' Q'+(cx-faceW)+','+(faceY-24)+' '+cx+','+(faceY-24)+
+         ' Q'+(cx+faceW)+','+(faceY-24)+' '+(cx+faceW)+','+(faceY-12)+' Q'+(cx+faceW-4)+','+(faceY-19)+' '+cx+','+(faceY-18.6)+
+         ' Q'+(cx-faceW+4)+','+(faceY-19)+' '+(cx-faceW)+','+(faceY-12)+' Z" fill="#241a12"/>';
+  }
+  /* seal stamp corner */
+  svg+='<rect x="76" y="90" width="17" height="17" fill="#b30f27" stroke="#e8dcc0" stroke-width="1.4"/>';
+  svg+='<text x="84.5" y="102.6" text-anchor="middle" font-size="12.5" font-weight="900" fill="#fff" font-family="serif">'+d.seal+'</text>';
+  svg+='</svg>';
+  return svg;
 }
 function openDeputyChoice(nextCi){
   /* 史實篩選：only generals alive, free and in high command at the
@@ -3622,7 +3885,7 @@ function openDeputyChoice(nextCi){
     var btn=document.createElement('button');
     btn.type='button'; btn.className='deputy-card';
     btn.setAttribute('aria-label','選擇副將 '+d.name+'，'+deputyPost(d,nextCi)+'，'+d.skill+'：'+d.desc);
-    btn.innerHTML='<span class="deputy-seal">'+d.seal+'</span><span><b>'+(idx+1)+'. '+d.name+
+    btn.innerHTML='<span class="deputy-portrait">'+deputyPortrait(d)+'</span><span><b>'+(idx+1)+'. '+d.name+
       '<small>'+deputyPost(d,nextCi)+'</small></b><span><em>'+d.skill+'</em> — '+d.desc+
       '</span><span class="hist">史實：'+d.note+'</span></span>';
     btn.addEventListener('click',function(){ ensureAudio(); chooseDeputy(d); });
@@ -3656,7 +3919,7 @@ function chooseDeputy(d){
   if(d.units) grantUnits(d.units);
   if(d.tank) grantTank();
   if(d.heal) G.player.hp=clamp(G.player.hp+d.heal,0,G.player.maxHp);
-  if(d.morale) G.player.energy=100;
+  if(d.morale) G.player.energy=G.moraleCap;
   if(d.rally) G.allies.forEach(function(a){ a.downT=0; a.hp=a.maxHp; });
   feedMsg('副將 '+d.name+' · '+d.skill+'（副將 '+G.deputies.length+' 位）');
   SFX.recruit();
@@ -3686,10 +3949,39 @@ $('btnRetryUpload').addEventListener('click',function(){
 $('btnBackToMenu').addEventListener('click',function(){
   ensureAudio();
   $('endOverlay').hidden=true; $('lbOverlay').hidden=true; $('menuOverlay').hidden=false;
+  if(jetGroup) jetGroup.visible=false;
   document.body.classList.remove('playing'); document.body.classList.remove('started');
   setTimeout(resize,60);
 });
 $('btnAgain').addEventListener('click',startGame);
+/* abandon buttons (toolbar + stage tools): first tap arms, second confirms */
+var abandonArmT=0;
+document.querySelectorAll('.js-abandon').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    ensureAudio();
+    if(!G||G.state==='victory') return;
+    var now=performance.now();
+    if(now<abandonArmT){
+      abandonArmT=0;
+      document.querySelectorAll('.js-abandon').forEach(function(b){
+        b.textContent=b.classList.contains('toolbtn')?'🏳':'🏳 放棄北伐';
+      });
+      abandonRun();
+    } else {
+      abandonArmT=now+15000;
+      document.querySelectorAll('.js-abandon').forEach(function(b){
+        b.textContent=b.classList.contains('toolbtn')?'確定?':'⚠ 確定放棄？成績將上傳排行榜';
+      });
+      setTimeout(function(){
+        if(performance.now()>=abandonArmT){
+          document.querySelectorAll('.js-abandon').forEach(function(b){
+            b.textContent=b.classList.contains('toolbtn')?'🏳':'🏳 放棄北伐';
+          });
+        }
+      },15100);
+    }
+  });
+});
 $('btnRestart').addEventListener('click',function(){
   /* ending the run by hand uploads the score reached so far
      (a run with no combat yet is not uploaded, and a cleared run
@@ -3789,19 +4081,20 @@ function updateHUD(force){
   $('hpBar').style.width=clamp(p.hp/p.maxHp*100,0,100)+'%';
   $('hpBarWrap').classList.toggle('hp-low',p.hp<p.maxHp*0.3);
   $('hpNum').textContent=Math.ceil(p.hp);
-  $('enBar').style.width=clamp(p.energy,0,100)+'%';
-  $('enNum').textContent=Math.floor(p.energy);
-  $('enBarWrap').classList.toggle('full',p.energy>=100);
-  $('moraleState').classList.toggle('show',p.energy>=100);
+  $('enBar').style.width=clamp(p.energy/G.moraleCap*100,0,100)+'%';
+  $('enNum').textContent=Math.floor(p.energy)+'/'+G.moraleCap;
+  $('enBarWrap').classList.toggle('full',p.energy>=G.moraleCap);
+  $('moraleState').classList.toggle('show',p.energy>=G.moraleCap);
   $('hudAllies').textContent=allySlotsUsed()+'/'+allyCap();
   $('hudDeputies').textContent=G.deputies.length;
+  $('hudLives').textContent=G.lives;
   $('hudKillGoal').textContent=G.bossDone[G.chapter]?'肅清':(G.boss?'決戰中':G.floorKills+'/'+G.killGoal);
   $('hudScore').textContent=G.score;
   $('hudRecruits').textContent=G.recruited;
   $('hudTime').textContent=fmtTime(G.time);
   var doneFloors=G.bossDone.filter(function(x){return x;}).length;
   var localPct=G.bossDone[G.chapter]?0:clamp((p.x-G.chapter*CH_LEN)/CH_LEN,0,1);
-  var pct=clamp((doneFloors+localPct)/CHAPTERS.length*100,0,100);
+  var pct=clamp((doneFloors+localPct)/12*100,0,100); /* hidden ch.13 stays off the route */
   $('routeFill').style.width=pct+'%';
   $('routeMarker').style.left=pct+'%';
   var stops=$('routeStops').children;
@@ -3848,7 +4141,7 @@ function drawMinimap(){
     g.beginPath(); g.arc(px(z),py(x),r,0,Math.PI*2); g.fill();
   }
   pickups.forEach(function(pk){
-    if(!pk.taken) dot(pk.x,pk.z,pk.type==='heal'?'#57e389':(pk.type==='chest'?'#ff9a3c':'#ffd94e'),pk.type==='chest'?3.6:2.4);
+    if(!pk.taken) dot(pk.x,pk.z,pk.type==='heal'?'#57e389':(pk.type==='chest'?'#ff9a3c':(pk.type==='life'?'#ff5a8a':'#ffd94e')),pk.type==='chest'||pk.type==='life'?3.6:2.4);
   });
   G.enemies.forEach(function(e){ if(e.state==='idle') dot(e.x,e.z,'rgba(224,72,62,.75)',2.6); });
   G.enemies.forEach(function(e){ if(e.state==='surrender') dot(e.x,e.z,'#ffd94e',3); });
@@ -3914,6 +4207,7 @@ var ALLY_FIRE={
   boss:   {range:21,cd:0.9, dmg:30}
 };
 function updateAllies(dt){
+  if(G.jetMode) return; /* ground army stayed in Kinmen */
   var officers=G.allies.filter(function(a){ return a.type==='officer'&&a.kind!=='deputy'; });
   var p=G.player;
   G.allies.forEach(function(a,i){
@@ -4065,6 +4359,7 @@ function syncEntityVis(e,dt){
    weighted +5, so only a truly exposed commander gets shot at) */
 function friendlyVictim(e){
   var p=G.player;
+  if(G.jetMode) return {unit:p,x:p.x,z:p.z,isPlayer:true,d:Math.hypot(p.x-e.x,p.z-e.z)};
   var best={unit:p,x:p.x,z:p.z,isPlayer:true,d:Math.hypot(p.x-e.x,p.z-e.z)+5};
   for(var i=0;i<G.allies.length;i++){
     var a=G.allies[i];
@@ -4237,16 +4532,16 @@ function spawnBossMinions(b,types,mode){
   types.forEach(function(t,i){
     var x,z;
     if(mode==='ring'){
-      var a=i/types.length*Math.PI*2+rand(-0.2,0.2);
-      x=p.x+Math.cos(a)*20; z=p.z+Math.sin(a)*20;
+      var a=Math.random()*Math.PI*2, rr=rand(15,27);
+      x=p.x+Math.cos(a)*rr; z=p.z+Math.sin(a)*rr;
     } else if(mode==='flanks'){
-      x=p.x+rand(-6,10); z=p.z+(i%2?1:-1)*rand(20,26);
+      x=p.x+rand(-10,14); z=p.z+(Math.random()<0.5?-1:1)*rand(17,29);
     } else if(mode==='behind'){
-      x=p.x-rand(18,24); z=p.z+(i-(types.length-1)/2)*3.2;
+      x=p.x-rand(15,27); z=p.z+rand(-9,9);
     } else if(mode==='cavwings'){
-      x=p.x+rand(2,12); z=p.z+(i%2?1:-1)*rand(24,30);
-    } else { /* front arc before the general */
-      x=b.x-rand(4,9); z=b.z+(i-(types.length-1)/2)*3.4;
+      x=p.x+rand(-4,16); z=p.z+(Math.random()<0.5?-1:1)*rand(20,33);
+    } else { /* scattered before the general */
+      x=b.x-rand(3,12); z=b.z+rand(-9,9);
     }
     var e=makeEnemy(t,x,z,b.chapter);
     e.state='fight'; ensureVis(e);
@@ -4558,7 +4853,7 @@ function triggerBackstab(){
     for(var j=0;j<3;j++)
       lobShell(p.x-16,9,p.z+rand(-5,5),p.x+rand(-3,2),p.z+rand(-3.5,3.5),1.0,false,14,3.4,j*0.22);
   }
-  p.energy=Math.max(0,p.energy-25*mul);
+  p.energy=Math.max(0,p.energy-6*mul);
   bs.debuffT=18*mul;
   G.shake=Math.max(G.shake,0.42);
   showBanner('共產黨背刺！',n?n+' 名麾下被策反 · 軍心動搖':'後方遭襲 · 軍心動搖');
@@ -4598,7 +4893,7 @@ function defectDeputy(id){
   G.mods=computeMods(G.deputies);
   p.maxHp=120+G.mods.playerHpBonus;
   p.hp=clamp(p.hp,1,p.maxHp);
-  p.energy=Math.max(0,p.energy-20);
+  p.energy=Math.max(0,p.energy-5);
   G.backstab.debuffT=Math.max(G.backstab.debuffT,10);
   G.backstab.t=Math.max(G.backstab.t,30);
   if(!G.defectedNames) G.defectedNames=[];
@@ -4701,16 +4996,24 @@ function update(dt){
   ['atkCd','bombardCd','recruitCd'].forEach(function(k){ p[k]=Math.max(0,p[k]-dt); });
   p.invuln=Math.max(0,p.invuln-dt);
   p.aimT=Math.max(0,p.aimT-dt);
-  gainMorale(1.15*dt);
 
   if(p.deadT>0){
     p.deadT-=dt; p.moveSpeed=0; p.vx=0; p.vz=0;
     p.vis.group.rotation.x=-Math.PI/2.4;
     p.vis.group.position.y=0.35;
-    if(p.deadT<=0){ p.vis.group.rotation.x=0; p.vis.group.position.y=0; respawn(); }
+    if(G.jetMode&&jetGroup){ /* the jet spirals down */
+      jetGroup.position.set(p.x,Math.max(0.7,jetGroup.position.y-dt*3.4),p.z);
+      jetGroup.rotation.z+=dt*4.5;
+      if(Math.random()<0.6) burst(p.x,jetGroup.position.y,p.z,3,[0xff9a3c,0x3a3630],2.2,0.6,2);
+    }
+    if(p.deadT<=0){
+      p.vis.group.rotation.x=0; p.vis.group.position.y=0;
+      if(G.gameOverPending){ G.gameOverPending=false; gameOver(); }
+      else respawn();
+    }
   } else {
     var mv=moveVector();
-    var speed=7.4*G.mods.speedMul*groundSpeedFactor(p.x,p.z);
+    var speed=G.jetMode?12.6*G.mods.speedMul:7.4*G.mods.speedMul*groundSpeedFactor(p.x,p.z);
     var wantVx=mv.x*speed, wantVz=mv.z*speed;
     var accel=mv.mag>0.02?30:38;   /* brisk start, slightly firmer stop */
     p.vx+=clamp(wantVx-p.vx,-accel*dt,accel*dt);
@@ -4719,8 +5022,9 @@ function update(dt){
     p.moveSpeed=Math.hypot(p.vx,p.vz);
     if(mv.mag>0.08){ p.faceX=mv.x/mv.mag; p.faceZ=mv.z/mv.mag; }
     /* no boundary: march, flank or retreat anywhere on the field;
-       the floor ends when its general falls, not at a wall */
-    resolveObstacles(p,0.8);
+       the floor ends when its general falls, not at a wall.
+       The F-16V flies over everything. */
+    if(!G.jetMode) resolveObstacles(p,0.8);
     var lines=CHAPTERS[G.chapter].lines, idx=G.narrIdx[G.chapter];
     if(idx<lines.length&&p.x>=G.chapter*CH_LEN+lines[idx][0]*MAP_S*0.82){
       narrate(lines[idx][1],lines[idx][2]);
@@ -4734,8 +5038,19 @@ function update(dt){
   p.vis.group.position.set(p.x,p.deadT>0?0.35:Math.abs(Math.sin(p.vis.phase))*0.1*gallop,p.z);
   p.vis.group.rotation.y=Math.atan2(p.faceX,p.faceZ);
   if(p.deadT<=0) p.vis.group.rotation.x=Math.sin(p.vis.phase)*0.035*gallop;
-  p.vis.group.visible=!(p.invuln>0&&p.deadT<=0&&Math.floor(performance.now()/90)%2===0);
-  if(p.deadT<=0) animateSoldier(p.vis,dt,p.moveSpeed,p.aimT>0,false);
+  p.vis.group.visible=!G.jetMode&&!(p.invuln>0&&p.deadT<=0&&Math.floor(performance.now()/90)%2===0);
+  if(p.deadT<=0&&!G.jetMode) animateSoldier(p.vis,dt,p.moveSpeed,p.aimT>0,false);
+  if(G.jetMode&&jetGroup&&p.deadT<=0){
+    var bobY=5.6+Math.sin(performance.now()*0.0022)*0.28;
+    jetGroup.position.set(p.x,bobY,p.z);
+    jetGroup.rotation.y=Math.atan2(p.faceX,p.faceZ);
+    /* bank into lateral movement, slight pitch with forward speed */
+    var latV=p.vx*p.faceZ-p.vz*p.faceX, fwdV=p.vx*p.faceX+p.vz*p.faceZ;
+    jetGroup.rotation.z=clamp(latV*0.055,-0.72,0.72);
+    jetGroup.rotation.x=clamp(-fwdV*0.011,-0.16,0.16);
+    jetGroup.visible=!(p.invuln>0&&Math.floor(performance.now()/90)%2===0);
+    if(jetFlame) jetFlame.scale.set(1,0.75+clamp(p.moveSpeed/12.6,0,1)*0.9+Math.random()*0.25,1);
+  }
   if(p.flash>0){
     p.flash-=dt;
     if(p.vis.flashMats) p.vis.flashMats.forEach(function(m){
@@ -4755,8 +5070,7 @@ function update(dt){
       if(ae.state==='fight'&&dist2(ae.x,ae.z,p.x,p.z)<34*34){ G.alertT=5; break; }
     }
   }
-  updateBackstab(dt);
-  updateDeputyDefection(dt);
+  if(!G.jetMode){ updateBackstab(dt); updateDeputyDefection(dt); }
   updateAmbush(dt);
   updateEndlessEnemies(dt);
   updateAmbience(dt);
@@ -4774,7 +5088,8 @@ function update(dt){
     if(G.clearT<=0){
       p.recruitCd=0;
       recruitAll(999);
-      openDeputyChoice(G.chapter+1);
+      if(G.hiddenNext){ G.hiddenNext=false; enterFloor(12); }
+      else openDeputyChoice(G.chapter+1);
       return;
     }
   }
@@ -4784,21 +5099,16 @@ function update(dt){
   }
   updateHUD();
 }
-function winGame(){
-  if(!G||G.state==='victory') return;
+/* shared settlement screen: victory / out of rebirths / abandon —
+   every ending uploads the run to the global leaderboard */
+function showEndScreen(kicker,title,rank,story,cleared){
   G.state='victory';
   document.body.classList.remove('playing');
   $('bossBar').classList.remove('show');
+  $('chapterOverlay').hidden=true; $('deputyOverlay').hidden=true;
   var acc=G.shots?Math.round(G.hits/Math.max(1,G.shots)*100):0;
-  var rank,story;
-  if(G.deaths===0) rank='評級：特級上將 · 用兵如神';
-  else if(G.deaths<=2) rank='評級：一級上將 · 北伐抗戰名將';
-  else rank='評級：中將 · 屢敗屢戰';
-  var deputyNames=DEPUTIES.filter(function(d){ return G.deputies.indexOf(d.id)>=0; })
-    .map(function(d){ return d.name; }).join('、');
-  story='1949 年 10 月 25 日，古寧頭大捷，共軍登陸部隊全軍覆沒，金門守住了，台灣也守住了。委員長騎著白馬，望著麾下戰力 '+allySlotsUsed()+'／'+allyCap()+' 的將士與戰車'+(deputyNames?'，副將「'+deputyNames+'」一路相隨':'')+(G.backstab.count?'，更挺過了 '+G.backstab.count+' 次共產黨背刺':'')+(G.defectedNames&&G.defectedNames.length?'，雖有'+G.defectedNames.join('、')+'依史實被策反倒戈，仍死守不退':'')+'。十二層戰場從北伐、八年抗戰、還都戡亂打到轉進台灣，這一世，他在復興基地整軍經武，誓言反攻大陸、復興中華。';
-  $('endKicker').textContent='1949 · 古 寧 頭 大 捷';
-  $('endTitle').textContent='守 住 台 灣';
+  $('endKicker').textContent=kicker;
+  $('endTitle').textContent=title;
   $('endRank').textContent=rank+'（射擊命中 '+acc+'%）';
   $('endScore').textContent=G.score;
   $('endRecruits').textContent=G.recruited;
@@ -4807,21 +5117,55 @@ function winGame(){
   $('endDeaths').textContent=G.deaths;
   $('endStory').textContent=story;
   $('endOverlay').hidden=false;
-  /* upload the cleared run to the global leaderboard; failure only
-     shows a notice (with a retry button) and never blocks the ending */
   var lbStatus=$('endLbStatus');
   lbStatus.classList.remove('fail'); lbStatus.textContent='成績上傳中…';
   $('btnRetryUpload').hidden=true;
-  lastRunPayload=runPayload(true); lastUploadOk=false; G.lbUploaded=true;
+  lastRunPayload=runPayload(cleared); lastUploadOk=false; G.lbUploaded=true;
   uploadPayload(lastRunPayload).then(function(ok){
     lastUploadOk=ok;
     lbStatus.classList.toggle('fail',!ok);
     lbStatus.textContent=ok?'成績已上傳全球排行榜':'成績上傳失敗（網路問題），不影響遊戲';
     $('btnRetryUpload').hidden=ok;
   });
+}
+function winGame(){
+  if(!G||G.state==='victory') return;
+  var hidden=G.chapter>=12;
+  if(hidden) G.score+=5000; /* hidden chapter clear bonus */
+  var rank;
+  if(G.deaths===0) rank='評級：特級上將 · 用兵如神';
+  else if(G.deaths<=2) rank='評級：一級上將 · 北伐抗戰名將';
+  else rank='評級：中將 · 屢敗屢戰';
+  var deputyNames=DEPUTIES.filter(function(d){ return G.deputies.indexOf(d.id)>=0; })
+    .map(function(d){ return d.name; }).join('、');
+  var story=hidden
+    ? '委員長駕駛 F-16V 單機反攻大陸，於北京上空與毛澤東決一死戰——毛澤東敗退，北京光復！從 1926 年廣州誓師、八年抗戰、戡亂轉進台灣，到跨海反攻光復大陸，十三層戰場，委員長重生歸來，終於完成復興中華的大業。革命成功，同志辛苦了！'
+    : '1949 年 10 月 25 日，古寧頭大捷，共軍登陸部隊全軍覆沒，金門守住了，台灣也守住了。委員長騎著白馬，望著麾下戰力 '+allySlotsUsed()+'／'+allyCap()+' 的將士與戰車'+(deputyNames?'，副將「'+deputyNames+'」一路相隨':'')+(G.backstab.count?'，更挺過了 '+G.backstab.count+' 次共產黨背刺':'')+(G.defectedNames&&G.defectedNames.length?'，雖有'+G.defectedNames.join('、')+'依史實被策反倒戈，仍死守不退':'')+'。十二層戰場從北伐、八年抗戰、還都戡亂打到轉進台灣，這一世，他在復興基地整軍經武，誓言反攻大陸、復興中華。';
+  showEndScreen(hidden?'隱 藏 章 節 · 反 攻 大 陸':'1949 · 古 寧 頭 大 捷',
+    hidden?'光 復 大 陸':'守 住 台 灣',rank,story,true);
   SFX.fanfare();
   for(var i=0;i<5;i++)
     burst(G.player.x+rand(-6,8),rand(4,8),rand(-5,5),36,[0xe8b93c,0xc8102e,0x123a7d,0xffffff],6,1.3,3);
+}
+/* rebirths exhausted: the run ends here, score still ranked */
+function gameOver(){
+  if(!G||G.state==='victory') return;
+  var ch=CHAPTERS[G.chapter];
+  showEndScreen('第 '+(G.chapter+1)+' 層 · '+ch.zone,'壯 烈 成 仁',
+    '評級：革命烈士 · 屢敗屢戰',
+    '委員長在「'+ch.title+'」壯烈成仁，重生次數已然用盡。麾下將士含淚收攏隊形，護送委員長的旗幟退回後方——北伐未成，但軍功已載入排行榜。革命尚未成功，同志仍須努力，再戰一回！',
+    false);
+  tone(98,0.9,'sawtooth',0.07,-30);
+}
+/* 放棄北伐: end the run by choice; the score still goes on the board */
+function abandonRun(){
+  if(!G||G.state==='victory'||G.state==='menu') return;
+  var ch=CHAPTERS[G.chapter];
+  showEndScreen('第 '+(G.chapter+1)+' 層 · '+ch.zone,'放 棄 北 伐',
+    '評級：整軍再戰 · 來日方長',
+    '委員長在「'+ch.title+'」下令鳴金收兵，整軍退回後方。本局軍功已上傳全球排行榜——勝敗乃兵家常事，養精蓄銳，再戰一回，北伐必成！',
+    false);
+  tone(147,0.6,'triangle',0.06,-40);
 }
 
 /* ---------------- camera / render loop ---------------- */
