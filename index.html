@@ -84,6 +84,7 @@ linear-gradient(180deg,rgba(58,48,32,.20),transparent 26%,transparent 78%,rgba(2
 .overlay{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
 background:linear-gradient(180deg,rgba(10,14,24,.40),rgba(10,14,24,.80));color:#f2ecd9;padding:18px;line-height:1.5;overflow:auto}
 .overlay[hidden]{display:none}
+button[hidden]{display:none!important}
 .overlay .kicker{font-family:"DotGothic16",sans-serif;letter-spacing:.45em;font-size:clamp(11px,2vw,14px);color:#e8b93c;margin:0 0 4px}
 .overlay h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,6vw,56px);margin:0;line-height:1.12;text-shadow:4px 4px 0 rgba(0,0,0,.55);letter-spacing:.03em}
 .overlay h2 .hl{color:#ff5a4e}
@@ -104,7 +105,11 @@ padding:9px 26px;font-weight:900;font-size:15px;letter-spacing:.18em}
 .rank{font-family:"Noto Serif TC",serif;font-size:clamp(17px,3.2vw,25px);font-weight:900;color:#fff;margin:6px 0 2px}
 
 /* chapter narration card */
-#chapterOverlay{background:linear-gradient(180deg,rgba(8,10,16,.55),rgba(8,10,16,.86))}
+#chapterOverlay{background:linear-gradient(180deg,rgba(8,10,16,.55),rgba(8,10,16,.86));justify-content:flex-start;overflow:hidden}
+#chapterOverlay .chapter-card{display:flex;flex-direction:column;max-height:100%;overflow:hidden}
+.chapter-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding-right:4px}
+#chapterOverlay .objective{margin-bottom:12px}
+#btnChapterGo{flex:none;align-self:center;margin-top:12px}
 .chapter-card{max-width:680px;width:100%;background:rgba(16,20,16,.82);border:2px solid #e8b93c;
 box-shadow:0 0 0 4px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.5);padding:20px 26px 22px}
 .chapter-card .year{font-family:"DotGothic16",sans-serif;color:#e8b93c;letter-spacing:.4em;font-size:14px;margin:0}
@@ -467,6 +472,8 @@ background:linear-gradient(180deg,rgba(8,12,20,.52) 0%,rgba(8,12,20,.08) 34%,rgb
 .menu-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
 .menu-actions .startbtn{width:min(330px,88%);padding:17px 20px;font-size:clamp(21px,6vw,26px)}
 .menu-actions .fsbtn{width:min(330px,88%);margin:0;padding:13px 20px;font-size:16px;background:rgba(16,20,16,.72)}
+.menu-actions .testbtn{background:#123a7d;border-color:#ffd94e;box-shadow:0 5px 0 #071a3a;letter-spacing:.04em;padding:12px 10px;font-size:19px;white-space:nowrap}
+.menu-actions .testbtn:active{box-shadow:0 2px 0 #071a3a}
 /* ---------- player name + global leaderboard ---------- */
 .name-row{width:min(330px,88%);text-align:left}
 .name-row label{display:block;font-family:"Noto Serif TC",serif;font-weight:900;font-size:13px;
@@ -627,6 +634,7 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <p class="save-hint" id="saveHint" aria-live="polite"></p>
 </div>
 <button class="startbtn" id="btnContinue" type="button" hidden>接 續 進 度</button>
+<button class="startbtn testbtn" id="btnTester" type="button" hidden>直接測試第 13 章 · F-16V</button>
 <button class="startbtn" id="btnStart" type="button">誓 師 北 伐</button>
 <button class="fsbtn" id="btnNewRun" type="button" hidden>重新開始（刪除本機存檔）</button>
 <button class="fsbtn" id="btnStartFs" type="button">⛶ 全螢幕遊玩</button>
@@ -659,8 +667,10 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <p class="year" id="chYear">1926 年</p>
 <h2 id="chTitle">第一層 · 誓師北伐</h2>
 <p class="place" id="chPlace">廣州 → 湖南汀泗橋</p>
+<div class="chapter-scroll">
 <p class="narrate" id="chNarrate"></p>
 <p class="objective" id="chObjective"></p>
+</div>
 <button class="startbtn" id="btnChapterGo" type="button">繼 續 進 軍</button>
 </div>
 </div>
@@ -695,7 +705,7 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <button class="fsbtn" id="btnPauseFs" type="button">⛶ 全螢幕</button>
 </div>
 <button class="fsbtn pause-abandon js-abandon" id="btnAbandon" type="button">🏳 放棄北伐</button>
-<p class="pause-note">放棄後本局結算，成績同樣上傳排行榜。</p>
+<p class="pause-note" id="pauseNote">放棄後本局結算，成績同樣上傳排行榜。</p>
 </div>
 </div>
 
@@ -2904,7 +2914,10 @@ clearBomber();
 bulletPool.forEach(function(b){ b.active=false; b.mesh.visible=false;});
 shellPool.forEach(function(sh){ sh.active=false; sh.mesh.visible=false; sh.ring.visible=false; if(sh.ring2) sh.ring2.visible=false;});
 }
-function newGame(diffIdx){
+function newGame(diffIdx,startChapter){
+/* the tester account starts straight in hidden chapter 13; every
+   normal run still begins at chapter 1 */
+var startCi=(startChapter===12)?12:0;
 if(menuGroup){ scene.remove(menuGroup); menuGroup=null;}
 if(jetGroup) jetGroup.visible=false;
 if(G){
@@ -2913,31 +2926,35 @@ if(G.boss) removeVis(G.boss);
 if(G.player.vis) scene.remove(G.player.vis.group);
 clearProjectiles();
 }
-buildFloor(0);
+buildFloor(startCi);
 G={ state:'card', diff:DIFFS[diffIdx], diffIdx:diffIdx, time:0,
 deputies:[], mods:defaultMods(), clearT:0, pendingFloor:-1,
 backstab:{t:rand(50,70),warned:false,debuffT:0,count:0}, ambT:3, ambushIdx:0, ambushPendingT:0, alertT:0, enemyOfficers:[],
- floorKills:0, killGoal:killGoalFor(0), spawnT:7, defectQueue:[], defectWarned:{}, defectDone:{}, defectedNames:[],
-score:0,kills:0,recruited:0,deaths:0,shots:0,hits:0,lives:3,jetMode:false,gameOverPending:false,hiddenNext:false,moraleCap:20,moraleFills:0,allyCapBonus:0,
-chapter:0,boss:null,bossDone:[],checkpoint:5,
+ floorKills:0, killGoal:killGoalFor(startCi), spawnT:7, defectQueue:[], defectWarned:{}, defectDone:{}, defectedNames:[],
+score:0,kills:0,recruited:0,deaths:0,shots:0,hits:0,lives:3,jetMode:startCi===12,gameOverPending:false,hiddenNext:false,moraleCap:20,moraleFills:0,allyCapBonus:0,
+chapter:startCi,boss:null,bossDone:[],checkpoint:startCi*CH_LEN+5,
 enemies:[],allies:[],shake:0,bannerT:0,subQueue:[],subT:0,feedT:0,
-narrIdx:{},camX:0,winT:0,recruitHintShown:false,tankHintShown:false,tankBlockT:0,nearTankBlocked:false,autoTarget:null,nearPrisoners:0,recruitCheckT:0,autoStatusKey:'',autoStatusT:0};
-for(var ci=0;ci<CHAPTERS.length;ci++) G.bossDone.push(false);
+narrIdx:{},camX:startCi*CH_LEN,winT:0,recruitHintShown:false,tankHintShown:false,tankBlockT:0,nearTankBlocked:false,autoTarget:null,nearPrisoners:0,recruitCheckT:0,autoStatusKey:'',autoStatusT:0};
+for(var ci=0;ci<CHAPTERS.length;ci++) G.bossDone.push(ci<startCi);
 var pvis=makeCommander();
 if(typeof playerName!=='undefined'&&playerName){
   var nameTag=makeNameTag(playerName);
   nameTag.position.set(0,4.55,0); pvis.group.add(nameTag);
 }
 scene.add(pvis.group);
-G.player={x:5,z:0,y:0,faceX:1,faceZ:0,hp:120,maxHp:120,energy:0,
+G.player={x:startCi*CH_LEN+5,z:0,y:0,faceX:1,faceZ:0,hp:120,maxHp:120,energy:startCi===12?20:0,
 atkCd:0,bombardCd:0,recruitCd:0,
 invuln:0,deadT:0,moveSpeed:0,aimT:0,vis:pvis,vx:0,vz:0,flash:0};
-pvis.group.position.set(5,0,0);
+pvis.group.position.set(startCi*CH_LEN+5,0,0);
 /* the vanguard: Huangpu cadets march in FRONT of the commander */
 ['inf','inf','inf','inf','mg','officer'].forEach(function(t){ makeAllyUnit(t);});
 G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); a.faceX=1; a.faceZ=0;});
-G.enemies=spawnFloorEnemies(0);
-snapshotFloorStart(0);
+G.enemies=spawnFloorEnemies(startCi);
+if(G.jetMode){
+  setupJet();
+  G.allies.forEach(function(a){ if(a.vis) a.vis.group.visible=false; });
+}
+snapshotFloorStart(startCi);
 if(targetRing) targetRing.visible=false;
 clearFx();
 camFocusX=null; camFocusZ=null;
@@ -2945,7 +2962,7 @@ document.body.classList.add('playing');
 updateTimeline(); updateHUD(true); drawMinimap();
 autosave();
 syncPauseUI();
-showFloorCard(0);
+showFloorCard(startCi);
 }
 /* step through the exit gate: throw the cleared floor away, build the
 next layer fresh, and march the whole army (deputies included) in */
@@ -2994,7 +3011,8 @@ $('chObjective').innerHTML=ch.objective+
 (ci===11&&G.deputies.some(function(id){return DEPUTY_DEFECTIONS[id];})?'<br><span style="color:#ff8a7a">⚠ 情報：麾下副將中有人與共產黨接觸頻繁——1949 年，策反倒戈恐將依史實發生！</span>':'')+
 '<br><span style="color:#ffd94e">守將絕技「'+ch.boss.skillName+'」：'+ch.boss.skillDesc+'；殘血狂暴，督戰光環強化周邊敵軍。</span>'+
 '<br><span style="color:#ff8ab0">重生次數剩 '+G.lives+' 次（上限三次，拾取兩翼的續命金丹可增加）；用盡再陣亡即結算。</span>'+
-(ci===12?'<br><span style="color:#b9d6a8">單機決戰：駕駛 F-16V 高空飛行，搖桿控制航向（持續前飛、弧線轉彎、不能原地掉頭），機頭對準目標才發射飛彈；士氣滿轟炸伴飛。地面部隊留守金門。</span>'
+(ci===12?'<br><span style="color:#b9d6a8">單機決戰：駕駛 F-16V 高空飛行，搖桿控制航向（持續前飛、弧線轉彎、不能原地掉頭），機頭對準目標才發射飛彈；士氣滿轟炸伴飛。地面部隊留守金門。</span>'+
+(typeof playerName!=='undefined'&&isTesterName(playerName)?'<br><span style="color:#9fc7ff">測試者帳號：本次直接測試第 13 章，成績不計入全球排行榜。</span>':'')
 :ci===11?'<br><span style="color:#b9d6a8">麾下副將 '+G.deputies.length+' 位 · 最後一層：死守古寧頭，守住台灣！</span>'
 :ci===0?'<br><span style="color:#b9d6a8">共十二層，一層一戰：擊敗本層守將即過關，選擇一位副將後進入下一層。</span>'
 :'<br><span style="color:#b9d6a8">麾下副將 '+G.deputies.length+' 位 · 擊敗本層守將，再選一位副將進入下一層。</span>');
@@ -3862,6 +3880,11 @@ document.querySelectorAll('.diff').forEach(function(btn){
 var SB_URL='https://kqvunpdlrlmudbbrnbmi.supabase.co';
 var SB_KEY='sb_publishable_EeDK9LwGZUyeZMLbsc77Fw_jYD1l5up';
 var playerName='', lastRunPayload=null, lastUploadOk=false;
+/* dedicated tester account: entering this exact player name opens a
+   direct chapter-13 test entry on the menu. Tester runs never upload
+   to the leaderboard and never write a resumable progress save. */
+var TESTER_NAME='測試者8964';
+function isTesterName(name){ return name===TESTER_NAME; }
 function lbFetch(path,opts){
   opts=opts||{};
   var headers={ 'apikey':SB_KEY, 'Authorization':'Bearer '+SB_KEY };
@@ -3901,6 +3924,7 @@ function isBetterRun(run,best){ /* run = new payload, best = stored row */
    policy: PATCH failure retries as POST, and a failed POST (e.g.
    409 because the row just appeared) re-checks once and PATCHes. */
 function uploadPayload(payload){
+  if(payload&&isTesterName(payload.name)) return Promise.resolve({ok:true,tester:true});
   if(!payload||!window.fetch) return Promise.resolve({ok:false});
   var nameQ='name=eq.'+lbNameFilter(payload.name);
   function done(){ return {ok:true,kept:false}; }
@@ -3937,6 +3961,7 @@ function uploadPayload(payload){
   return attempt(false);
 }
 function lbUploadText(r){
+  if(r&&r.tester) return '測試者帳號 · 第13章測試成績不計入全球排行榜';
   if(!r||!r.ok) return '成績上傳失敗（網路問題），不影響遊戲';
   if(r.kept) return '本局未超越你的最佳成績（第'+r.bestLayer+'層 · '+
     Number(r.bestScore||0).toLocaleString('en-US')+' 軍功），排行榜保留最佳紀錄';
@@ -4018,6 +4043,15 @@ function num(v,lo,hi,def){ v=Number(v); return isFinite(v)?clamp(v,lo,hi):def; }
 function autosave(){
   var st=saveStorage();
   if(autosaveHold||!st||!G||!playerName||!G.player) return;
+  if(isTesterName(playerName)){
+    /* remember only the tester name for the next visit; each test
+       starts chapter 13 fresh instead of resuming stale progress */
+    try{
+      st.setItem(LAST_NAME_KEY,playerName);
+      st.removeItem(SAVE_PREFIX+playerName);
+    }catch(e){}
+    return;
+  }
   if(G.state==='victory'||G.state==='menu') return;
   if(G.player.deadT>0||G.gameOverPending||G.winT>0) return;
   var phase='floor', pending=-1;
@@ -4134,12 +4168,16 @@ function saveSummary(d){
 function refreshSaveUI(){
   var name=$('playerName').value.trim();
   name=Array.from(name).slice(0,12).join('');
-  var d=name?loadSave(name):null;
-  $('btnContinue').hidden=!d;
-  $('btnNewRun').hidden=!d;
-  $('btnStart').hidden=!!d;
-  document.querySelector('.menu-actions').classList.toggle('has-save',!!d);
-  if(d){
+  var tester=isTesterName(name);
+  var d=(!tester&&name)?loadSave(name):null;
+  $('btnTester').hidden=!tester;
+  $('btnContinue').hidden=tester||!d;
+  $('btnNewRun').hidden=tester||!d;
+  $('btnStart').hidden=tester||!!d;
+  document.querySelector('.menu-actions').classList.toggle('has-save',tester||!!d);
+  if(tester){
+    $('saveHint').textContent='測試者帳號已啟用：直接進入第 13 章 F-16V 隱藏章節，成績不計排行榜';
+  } else if(d){
     $('btnContinue').textContent='接續進度 · '+saveSummary(d);
     $('saveHint').textContent='本機存檔：'+saveSummary(d)+' · 軍功 '+
       Math.round(d.score||0).toLocaleString('en-US')+' · 副將 '+(d.deputies||[]).length+
@@ -4174,21 +4212,28 @@ function tryStartFromMenu(fullscreen,mode){
   $('nameHint').textContent='';
   playerName=name;
   if(fullscreen) enterFullscreen();
+  if(isTesterName(name)){
+    clearSave(name);
+    startGame(null,true);
+    return;
+  }
   var save=(mode==='new')?null:loadSave(name);
   if(mode==='new') clearSave(name);
   startGame(save);
 }
-function startGame(save){
+function startGame(save,testerDirect){
   ensureAudio();
   /* warm the deputy photo cache so draft cards render instantly */
   Object.keys(DEPUTY_PHOTOS).forEach(function(id){ var im=new Image(); im.src=DEPUTY_PHOTOS[id]; });
   document.body.classList.add('started');
   $('menuOverlay').hidden=true; $('endOverlay').hidden=true; $('deputyOverlay').hidden=true; $('lbOverlay').hidden=true;
   $('feed').innerHTML='';
+  /* 再戰一回 / 重整旗鼓 under the tester account also retest ch.13 */
+  var directTester=!!testerDirect||(!save&&isTesterName(playerName));
   if(save){
     try{ restoreSave(save); }
-    catch(e){ autosaveHold=false; if(window.console) console.error(e); newGame(chosenDiff); }
-  } else newGame(chosenDiff);
+    catch(e){ autosaveHold=false; if(window.console) console.error(e); newGame(chosenDiff,directTester?12:0); }
+  } else newGame(chosenDiff,directTester?12:0);
   syncPauseUI();
 }
 /* ---- deputy draft: clear a floor, choose 1 of 3 generals ---- */
@@ -4445,6 +4490,7 @@ function chooseDeputy(d){
   enterFloor(G.pendingFloor);
 }
 $('btnStart').addEventListener('click',function(){ tryStartFromMenu(false,'new'); });
+$('btnTester').addEventListener('click',function(){ tryStartFromMenu(false,'tester'); });
 $('btnContinue').addEventListener('click',function(){ tryStartFromMenu(false,'continue'); });
 $('btnNewRun').addEventListener('click',function(){ tryStartFromMenu(false,'new'); });
 $('btnStartFs').addEventListener('click',function(){ tryStartFromMenu(true); });
@@ -4501,7 +4547,9 @@ $('btnAbandon').addEventListener('click',function(){
     abandonRun();
   } else {
     abandonArmT=now+15000;
-    this.textContent='⚠ 確定放棄？成績將上傳排行榜';
+    this.textContent=isTesterName(playerName)
+      ? '⚠ 確定放棄？本次第13章測試將結束'
+      : '⚠ 確定放棄？成績將上傳排行榜';
     this.classList.add('armed');
     setTimeout(function(){
       if(performance.now()>=abandonArmT) resetAbandonBtn();
@@ -4512,13 +4560,13 @@ $('btnRestart').addEventListener('click',function(){
   /* ending the run by hand uploads the score reached so far
      (a run with no combat yet is not uploaded, and a cleared run
      was already uploaded on the ending screen) */
-  if(G&&G.state==='victory'&&lastRunPayload&&!lastUploadOk){
+  if(!isTesterName(playerName)&&G&&G.state==='victory'&&lastRunPayload&&!lastUploadOk){
     uploadPayload(lastRunPayload).then(function(r){
       lastUploadOk=r.ok;
       feedMsg(r.ok?(r.kept?'上一局未超越最佳成績，排行榜保留原紀錄':'上一局成績已上傳全球排行榜')
                   :'上一局成績上傳失敗（網路問題）');
     });
-  }else if(G&&G.state!=='victory'&&!G.lbUploaded&&(G.kills>0||G.score>0)){
+  }else if(!isTesterName(playerName)&&G&&G.state!=='victory'&&!G.lbUploaded&&(G.kills>0||G.score>0)){
     var payload=runPayload(false);
     G.lbUploaded=true; lastRunPayload=payload; lastUploadOk=false;
     uploadPayload(payload).then(function(r){
@@ -4536,6 +4584,9 @@ function fillPausePanel(){
   var photo=$('pausePhoto');
   if(photo&&!photo.getAttribute('src')) photo.src=CHIANG_PHOTO;
   $('pausePlayerName').textContent=playerName||'委員長';
+  $('pauseNote').textContent=isTesterName(playerName)
+    ? '測試者帳號：放棄後結束本次第13章測試，成績不計入排行榜。'
+    : '放棄後本局結算，成績同樣上傳排行榜。';
   var ci=G.chapter, ch=CHAPTERS[ci];
   var hidden=ci>=12;
   $('pauseWhere').textContent=hidden
@@ -5792,15 +5843,22 @@ function showEndScreen(kicker,title,rank,story,cleared){
   $('endStory').textContent=story;
   $('endOverlay').hidden=false;
   var lbStatus=$('endLbStatus');
-  lbStatus.classList.remove('fail'); lbStatus.textContent='成績上傳中…';
+  lbStatus.classList.remove('fail');
   $('btnRetryUpload').hidden=true;
-  lastRunPayload=runPayload(cleared); lastUploadOk=false; G.lbUploaded=true;
-  uploadPayload(lastRunPayload).then(function(r){
-    lastUploadOk=r.ok;
-    lbStatus.classList.toggle('fail',!r.ok);
-    lbStatus.textContent=lbUploadText(r);
-    $('btnRetryUpload').hidden=r.ok;
-  });
+  G.lbUploaded=true;
+  if(isTesterName(playerName)){
+    lastRunPayload=null; lastUploadOk=true;
+    lbStatus.textContent='測試者帳號 · 第13章測試成績不計入全球排行榜';
+  } else {
+    lbStatus.textContent='成績上傳中…';
+    lastRunPayload=runPayload(cleared); lastUploadOk=false;
+    uploadPayload(lastRunPayload).then(function(r){
+      lastUploadOk=r.ok;
+      lbStatus.classList.toggle('fail',!r.ok);
+      lbStatus.textContent=lbUploadText(r);
+      $('btnRetryUpload').hidden=r.ok;
+    });
+  }
 }
 function winGame(){
   if(!G||G.state==='victory') return;
@@ -5827,7 +5885,9 @@ function gameOver(){
   var ch=CHAPTERS[G.chapter];
   showEndScreen('第 '+(G.chapter+1)+' 層 · '+ch.zone,'壯 烈 成 仁',
     '評級：革命烈士 · 屢敗屢戰',
-    '委員長在「'+ch.title+'」壯烈成仁，重生次數已然用盡。麾下將士含淚收攏隊形，護送委員長的旗幟退回後方——北伐未成，但軍功已載入排行榜。革命尚未成功，同志仍須努力，再戰一回！',
+    isTesterName(playerName)
+      ? '委員長在「'+ch.title+'」壯烈成仁，重生次數已然用盡。本次第13章測試結束，成績不計入排行榜；按「再戰一回」即可直接重新測試。'
+      : '委員長在「'+ch.title+'」壯烈成仁，重生次數已然用盡。麾下將士含淚收攏隊形，護送委員長的旗幟退回後方——北伐未成，但軍功已載入排行榜。革命尚未成功，同志仍須努力，再戰一回！',
     false);
   tone(98,0.9,'sawtooth',0.07,-30);
 }
@@ -5837,7 +5897,9 @@ function abandonRun(){
   var ch=CHAPTERS[G.chapter];
   showEndScreen('第 '+(G.chapter+1)+' 層 · '+ch.zone,'放 棄 北 伐',
     '評級：整軍再戰 · 來日方長',
-    '委員長在「'+ch.title+'」下令鳴金收兵，整軍退回後方。本局軍功已上傳全球排行榜——勝敗乃兵家常事，養精蓄銳，再戰一回，北伐必成！',
+    isTesterName(playerName)
+      ? '委員長在「'+ch.title+'」下令鳴金收兵，本次第13章測試結束，成績不計入排行榜；按「再戰一回」即可直接重新測試。'
+      : '委員長在「'+ch.title+'」下令鳴金收兵，整軍退回後方。本局軍功已上傳全球排行榜——勝敗乃兵家常事，養精蓄銳，再戰一回，北伐必成！',
     false);
   tone(147,0.6,'triangle',0.06,-40);
 }
