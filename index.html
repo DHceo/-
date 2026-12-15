@@ -425,6 +425,11 @@ box-shadow:0 4px 0 rgba(0,0,0,.45);text-align:center;letter-spacing:.08em}
 @keyframes nameShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media (prefers-reduced-motion:reduce){.name-row input.need-name{animation:none}}
 .name-hint{min-height:18px;margin:5px 0 0;font-size:12.5px;font-weight:700;color:#ffb0a0;text-shadow:1px 1px 0 #000;text-align:center}
+.save-hint{min-height:18px;margin:2px 0 0;font-size:12.5px;font-weight:700;color:#b9d6a8;text-shadow:1px 1px 0 #000;text-align:center;line-height:1.5}
+.menu-actions.has-save{gap:8px}
+.menu-actions.has-save .startbtn{padding:12px 16px;font-size:20px;letter-spacing:.08em}
+.menu-actions.has-save .fsbtn,.menu-actions.has-save .lbbtn{padding:9px 16px;font-size:15px}
+.menu-actions [hidden]{display:none!important}
 .lbbtn{width:min(330px,88%);background:rgba(18,58,125,.78);color:#f2ecd9;border:2px solid #e8b93c;
 padding:13px 20px;font-weight:900;font-size:16px;letter-spacing:.3em;font-family:"Noto Serif TC",serif;
 box-shadow:0 4px 0 rgba(0,0,0,.45)}
@@ -566,8 +571,11 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <label for="playerName">玩 家 名 稱</label>
 <input id="playerName" type="text" maxlength="12" placeholder="輸入名稱（最多 12 字）" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
 <p class="name-hint" id="nameHint" aria-live="polite"></p>
+<p class="save-hint" id="saveHint" aria-live="polite"></p>
 </div>
+<button class="startbtn" id="btnContinue" type="button" hidden>接 續 進 度</button>
 <button class="startbtn" id="btnStart" type="button">誓 師 北 伐</button>
+<button class="fsbtn" id="btnNewRun" type="button" hidden>重新開始（刪除本機存檔）</button>
 <button class="fsbtn" id="btnStartFs" type="button">⛶ 全螢幕遊玩</button>
 <button class="lbbtn" id="btnLeaderboard" type="button">全 球 排 行 榜</button>
 </div>
@@ -652,6 +660,7 @@ font-family:"DotGothic16","Noto Sans TC",sans-serif}
 <tr><td>招降（機率投降）</td><td>擊敗的敵軍不一定投降——約四成半士兵會跪地舉白旗（軍官、騎兵更頑強，戰車癱瘓後較易收編），其餘潰逃。走近俘虜即自動納入麾下；軍閥必定歸順隨軍。戰車佔 4 名名額，滿編時低階步兵自動編入後方騰位</td></tr>
 <tr><td>共產黨背刺（抗日時期）</td><td>1937 年後，後方共產黨游擊隊不時背刺：會有麾下士兵被策反、從後方襲擊，士氣大跌且全軍軍心動搖（射速下降）一段時間。情報會提前示警，選「戴笠 · 情報防諜」副將可大幅減輕（但戴笠 1946 年空難殉職，依史實還都之後便選不到他了，戡亂層的背刺更不會停）。<b>副將策反（符合史實）</b>：只有史實上確實倒向共產黨的三位副將會被策反——<b>傅作義</b>（1949 年 1 月北平和平解放）、<b>張治中</b>（1949 年 4 月國共和談破裂後留居北平）、<b>陳明仁</b>（1949 年 8 月與程潛發動長沙起義）；若選了他們，進入 1949 年第十二層後將依史實先後被策反倒戈，失去其加成並率部殺來，情報會提前示警，選將卡上也有警告。其餘副將絕不叛變：何應欽、陳誠、白崇禧、孫立人、胡璉等皆轉進台灣，張自忠、戴安瀾、黃百韜、邱清泉殉國，戴笠空難殉職，王耀武、杜聿明、廖耀湘是被俘而非投共，李宗仁、衛立煌當時亦未投共（皆在多年後才回大陸），故都不會被策反</td></tr>
 <tr><td>補給點 · 續命金丹</td><td>地圖上的醫療補給箱與戰鼓，走近自動拾取，回復體力與軍功（士氣只能靠擊敗敵人累積）。每層兩翼還藏有一顆<b>續命金丹</b>（粉紅「命」字標記），拾取可<b>增加 1 次重生次數</b></td></tr>
+<tr><td>本機自動存檔</td><td>進度會依<b>玩家名稱</b>自動存在這台裝置的瀏覽器裡（遊玩中每 3 秒、進層、選副將與切到背景時存檔）。閃退、重新整理或關掉重開後，輸入<b>同一個名稱</b>按「接續進度」，即可從上次的層數、副將、麾下編制、軍功與重生次數接續（回到該層起點，本層擊殺進度保留；守將若已現身會重新現身）。通關、放棄北伐或重生用盡結算後，該名稱的存檔會清除。存檔只在本機：換裝置或清除瀏覽器資料，進度就會消失</td></tr>
 <tr><td>手機 / iPhone</td><td>直向遊玩最佳，搖桿置於畫面下方中央、避開 Home 指示條；不支援原生全螢幕時自動改用滿版沉浸模式</td></tr>
 </table>
 <p style="margin-top:10px">兵種各有所長：機槍手射速快、擲彈兵範圍轟炸、軍官讓身邊部隊射速提升、騎兵在最前線兩翼衝鋒、戰車是前鋒重炮（佔 4 名額、編制上限 4 輛，超編戰車繳械編入後方），移動時還會<b>輾壓</b>沿途敵軍，收編誰是策略。麾下上限 <b>20</b> 名額起，士氣每集滿 3 次麾下上限 +1、最高 40（陳誠、胡宗南等副將擴編可突破 40 上限，副將本身不佔名額）；Boss 有裝甲，步兵火力減半，戰車炮與自動轟炸最有效。士兵負傷會後撤休整再回前線；<b>委員長陣亡則整層重來</b>：回到本層起點，敵軍、守將、擊殺進度、合圍波次與補給全部重置，本層招降的士兵不保留（副將與先前層的部隊保留）。<b>重生上限三次</b>：整局只有 3 次重生機會（上方 HUD 顯示剩餘次數），拾取續命金丹可增加；次數用盡再陣亡，本局即結算並上傳排行榜。隨時也可按「放棄北伐」結束本局，成績同樣進排行榜。士兵頭上的血條固定面向玩家，不隨模型旋轉。</p>
@@ -2810,6 +2819,7 @@ clearFx();
 camFocusX=null; camFocusZ=null;
 document.body.classList.add('playing');
 updateTimeline(); updateHUD(true); drawMinimap();
+autosave();
 showFloorCard(0);
 }
 /* step through the exit gate: throw the cleared floor away, build the
@@ -2842,6 +2852,7 @@ snapshotFloorStart(ci);
 if(targetRing) targetRing.visible=false;
 camFocusX=null; camFocusZ=null;
 updateTimeline(); updateHUD(true); drawMinimap();
+autosave();
 showFloorCard(ci);
 }
 function showFloorCard(ci){
@@ -3212,7 +3223,7 @@ function hurtPlayer(dmg,fromX,fromZ){
     /* rebirth cap: three respawns per run (續命金丹 adds more);
        with none left, this death ends the run */
     if(G.lives>0){ G.lives--; p.deadT=1.8; }
-    else { G.gameOverPending=true; p.deadT=2.4; showBanner('委員長陣亡','重生次數已用盡'); }
+    else { G.gameOverPending=true; p.deadT=2.4; clearSave(playerName); showBanner('委員長陣亡','重生次數已用盡'); }
     burst(p.x,2.9,p.z,34,[0xe0483e,0x33513d,0xe8b88a],5.5,0.9,4);
   }
 }
@@ -3279,6 +3290,7 @@ function respawn(){
   camFocusX=null; camFocusZ=null;
   updateTimeline(); updateHUD(true); drawMinimap();
   showBanner('整層重來','第 '+(ci+1)+' 層 · 重生剩 '+G.lives+' 次');
+autosave();
 }
 function hurtAlly(a,dmg){
   if(a.downT>0) return;
@@ -3816,13 +3828,185 @@ function loadLeaderboard(){
 }
 function openLeaderboard(){ $('lbOverlay').hidden=false; loadLeaderboard(); }
 function closeLeaderboard(){ $('lbOverlay').hidden=true; }
+/* ---------------- local autosave (per player name) ----------------
+   本機自動存檔: the run is saved into this device's browser storage
+   under the player name, so a crash / refresh / closing the tab does
+   not lose the campaign — re-enter the same name and resume from the
+   layer, deputies, army, score and rebirths reached. It is local
+   only: another device, or clearing browser data, has no save.
+   Saved every few seconds while playing, on entering a floor, on
+   opening the deputy draft, after a rebirth, and when the page is
+   hidden/closed. Settling a run (clear / abandon / rebirths spent)
+   deletes that name's save. Resume restarts at the current floor's
+   entrance with the floor's kill progress kept; enemies respawn and
+   a general already drawn out reappears at full strength. */
+var SAVE_PREFIX='chiang-reborn-save-v1:', LAST_NAME_KEY='chiang-reborn-last-name';
+var autosaveHold=false; /* held while restoring, so scaffolding cannot overwrite the save */
+function saveStorage(){ try{ return window.localStorage||null; }catch(e){ return null; } }
+function loadSave(name){
+  var st=saveStorage(); if(!st||!name) return null;
+  try{
+    var raw=st.getItem(SAVE_PREFIX+name); if(!raw) return null;
+    var d=JSON.parse(raw);
+    if(!d||d.v!==1||d.name!==name) return null;
+    d.chapter=clamp(Math.floor(d.chapter)||0,0,CHAPTERS.length-1);
+    if(!Array.isArray(d.allies)||!Array.isArray(d.deputies)) return null;
+    return d;
+  }catch(e){ return null; }
+}
+function clearSave(name){
+  var st=saveStorage(); if(!st||!name) return;
+  try{ st.removeItem(SAVE_PREFIX+name); }catch(e){}
+}
+function num(v,lo,hi,def){ v=Number(v); return isFinite(v)?clamp(v,lo,hi):def; }
+function autosave(){
+  var st=saveStorage();
+  if(autosaveHold||!st||!G||!playerName||!G.player) return;
+  if(G.state==='victory'||G.state==='menu') return;
+  if(G.player.deadT>0||G.gameOverPending||G.winT>0) return;
+  var phase='floor', pending=-1;
+  if(G.state==='deputy'){ phase='deputy'; pending=G.pendingFloor; }
+  else if(G.hiddenNext){ phase='hidden'; pending=12; }
+  else if(G.bossDone[G.chapter]&&G.clearT>0){ phase='deputy'; pending=G.chapter+1; }
+  if(phase==='deputy'&&(pending<1||pending>11)) phase='floor';
+  var d={ v:1, name:playerName, savedAt:Date.now(), phase:phase, pendingFloor:pending,
+    chapter:G.chapter, diffIdx:G.diffIdx||0,
+    deputies:G.deputies.slice(), defectedNames:(G.defectedNames||[]).slice(),
+    bossDone:G.bossDone.map(function(x){ return !!x; }),
+    floorKills:G.floorKills, score:G.score, kills:G.kills, recruited:G.recruited,
+    deaths:G.deaths, shots:G.shots, hits:G.hits, lives:G.lives, time:G.time,
+    moraleFills:G.moraleFills, allyCapBonus:G.allyCapBonus||0,
+    backstabCount:G.backstab?G.backstab.count:0,
+    playerHp:G.player.hp, energy:G.player.energy,
+    allies:G.allies.filter(function(a){ return a.state==='ally'; }).map(function(a){
+      return { type:a.type, kind:a.kind, deputyId:a.deputyId||null,
+        name:a.name||null, label:a.label||null, chapter:a.chapter||0,
+        hp:a.hp, maxHp:a.maxHp, dmg:a.dmg, range:a.range,
+        speed:a.speed, score:a.score, fireCdBase:a.fireCdBase };
+    }) };
+  try{
+    st.setItem(SAVE_PREFIX+playerName,JSON.stringify(d));
+    st.setItem(LAST_NAME_KEY,playerName);
+  }catch(e){}
+}
+function restoreSave(d){
+  autosaveHold=true;
+  chosenDiff=clamp(Math.floor(d.diffIdx)||0,0,DIFFS.length-1);
+  document.querySelectorAll('.diff').forEach(function(b){
+    b.setAttribute('aria-pressed',parseInt(b.getAttribute('data-diff'),10)===chosenDiff?'true':'false');
+  });
+  newGame(chosenDiff); /* fresh floor-0 scaffolding, overwritten below */
+  var ci=d.chapter;
+  G.allies.forEach(removeVis); G.allies=[];
+  G.chapter=ci;
+  G.deputies=d.deputies.filter(function(id){
+    return DEPUTIES.some(function(dep){ return dep.id===id; });
+  });
+  G.defectedNames=Array.isArray(d.defectedNames)?d.defectedNames.slice():[];
+  G.mods=computeMods(G.deputies);
+  G.score=num(d.score,0,10000000,0); G.kills=num(d.kills,0,100000,0);
+  G.recruited=num(d.recruited,0,100000,0); G.deaths=num(d.deaths,0,1000,0);
+  G.shots=num(d.shots,0,1000000,0); G.hits=num(d.hits,0,1000000,0);
+  G.lives=num(d.lives,0,9,3); G.time=num(d.time,0,86400,0);
+  G.moraleFills=num(d.moraleFills,0,100000,0);
+  G.allyCapBonus=num(d.allyCapBonus,0,20,0);
+  if(G.backstab) G.backstab.count=num(d.backstabCount,0,1000,0);
+  G.bossDone=CHAPTERS.map(function(_,i){
+    return i<ci||!!(Array.isArray(d.bossDone)&&d.bossDone[i]);
+  });
+  if(d.phase==='floor') G.bossDone[ci]=false;
+  /* rebuild the army exactly as saved (deputies, recruited generals,
+     tanks and rank-and-file, with their hp and era-scaled stats) */
+  d.allies.slice(0,90).forEach(function(rec){
+    if(!rec) return;
+    var u=null;
+    if(rec.kind==='deputy'&&rec.deputyId){
+      var dep=DEPUTIES.filter(function(x){ return x.id===rec.deputyId; })[0];
+      if(!dep) return;
+      u=makeAllyUnit('officer');
+      u.kind='deputy'; u.name=dep.name; u.deputyId=dep.id; u.label='副將';
+      paintAlly(u);
+      if(u.vis){ var tag=makeTextSprite(dep.seal,'#ffd94e',1.0);
+        tag.position.set(0,3.4,0); u.vis.group.add(tag); }
+    } else if(rec.type==='boss'){
+      u=makeBoss(clamp(Math.floor(rec.chapter)||0,0,11));
+      u.state='ally'; u.downT=0; u.target=null; u.painted=false;
+      ensureVis(u); paintAlly(u); G.allies.push(u);
+    } else if(ENEMY_TYPES[rec.type]){
+      u=makeAllyUnit(rec.type);
+    } else return;
+    u.maxHp=Math.max(1,num(rec.maxHp,1,100000,u.maxHp));
+    u.hp=clamp(num(rec.hp,1,u.maxHp,u.maxHp),1,u.maxHp);
+    if(rec.label) u.label=rec.label;
+    if(rec.name&&rec.kind!=='deputy') u.name=rec.name;
+    u.dmg=num(rec.dmg,0,1000,u.dmg); u.range=num(rec.range,0,60,u.range);
+    u.speed=num(rec.speed,0,30,u.speed); u.score=num(rec.score,0,100000,u.score);
+    u.fireCdBase=num(rec.fireCdBase,0.1,10,u.fireCdBase);
+    u.chapter=clamp(Math.floor(rec.chapter)||0,0,CHAPTERS.length-1);
+    u.downT=0; u.target=null;
+  });
+  var savedHp=d.playerHp, savedEnergy=d.energy;
+  var savedAllyHp=G.allies.map(function(a){ return a.hp; });
+  var target=(d.phase==='hidden')?12:ci;
+  enterFloor(target); /* builds the floor; its between-floor rest is undone next */
+  G.allies.forEach(function(a,i){ if(savedAllyHp[i]!=null) a.hp=savedAllyHp[i]; a.downT=0; });
+  G.player.maxHp=120+G.mods.playerHpBonus;
+  G.player.hp=clamp(num(savedHp,1,G.player.maxHp,G.player.maxHp),1,G.player.maxHp);
+  if(target===12){ G.player.hp=G.player.maxHp; }
+  G.player.energy=clamp(num(savedEnergy,0,G.moraleCap,0),0,G.moraleCap);
+  G.floorKills=(d.phase==='floor')?clamp(Math.floor(d.floorKills)||0,0,killGoalFor(ci)):0;
+  G.ambushIdx=AMBUSH_AT.filter(function(at){
+    return G.floorKills>=Math.ceil(G.killGoal*at);
+  }).length;
+  snapshotFloorStart(target); /* a rebirth rolls back to the resumed state */
+  updateTimeline(); updateHUD(true); drawMinimap();
+  if(d.phase==='deputy'){
+    $('chapterOverlay').hidden=true;
+    openDeputyChoice(clamp(Math.floor(d.pendingFloor)||ci+1,1,11));
+    feedMsg('已接續本機存檔 · 第 '+(ci+1)+' 層肅清，選擇副將');
+  } else {
+    feedMsg('已接續本機存檔 · 第 '+(target+1)+' 層 · 重生剩 '+G.lives+' 次');
+  }
+  autosaveHold=false;
+  autosave();
+}
+function saveSummary(d){
+  if(d.phase==='hidden') return '隱藏章節 · F-16V 反攻大陸';
+  if(d.phase==='deputy') return '第 '+(d.chapter+1)+' 層肅清 · 待選副將';
+  return '第 '+(d.chapter+1)+' 層';
+}
+function refreshSaveUI(){
+  var name=$('playerName').value.trim();
+  name=Array.from(name).slice(0,12).join('');
+  var d=name?loadSave(name):null;
+  $('btnContinue').hidden=!d;
+  $('btnNewRun').hidden=!d;
+  $('btnStart').hidden=!!d;
+  document.querySelector('.menu-actions').classList.toggle('has-save',!!d);
+  if(d){
+    $('btnContinue').textContent='接續進度 · '+saveSummary(d);
+    $('saveHint').textContent='本機存檔：'+saveSummary(d)+' · 軍功 '+
+      Math.round(d.score||0).toLocaleString('en-US')+' · 副將 '+(d.deputies||[]).length+
+      ' 位 · 重生 '+(d.lives==null?3:d.lives)+' 次';
+  } else {
+    $('saveHint').textContent=name?'此名稱尚無本機存檔，開始後將自動存檔':'進度會依玩家名稱自動存在本機，同名可接續';
+  }
+  return d;
+}
+setInterval(function(){
+  if(G&&(G.state==='playing'||G.state==='card'||G.state==='deputy'||G.state==='paused')) autosave();
+},3000);
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden') autosave();
+});
+window.addEventListener('pagehide',function(){ autosave(); });
 function readPlayerName(){
   var v=$('playerName').value.trim();
   v=Array.from(v).slice(0,12).join('');
   $('playerName').value=v;
   return v;
 }
-function tryStartFromMenu(fullscreen){
+function tryStartFromMenu(fullscreen,mode){
   var name=readPlayerName();
   if(!name){
     $('nameHint').textContent='請先輸入玩家名稱，成績才會上排行榜';
@@ -3834,16 +4018,22 @@ function tryStartFromMenu(fullscreen){
   $('nameHint').textContent='';
   playerName=name;
   if(fullscreen) enterFullscreen();
-  startGame();
+  var save=(mode==='new')?null:loadSave(name);
+  if(mode==='new') clearSave(name);
+  startGame(save);
 }
-function startGame(){
+function startGame(save){
   ensureAudio();
   /* warm the deputy photo cache so draft cards render instantly */
   Object.keys(DEPUTY_PHOTOS).forEach(function(id){ var im=new Image(); im.src=DEPUTY_PHOTOS[id]; });
   document.body.classList.add('started');
   $('menuOverlay').hidden=true; $('endOverlay').hidden=true; $('deputyOverlay').hidden=true; $('lbOverlay').hidden=true;
   $('feed').innerHTML='';
-  newGame(chosenDiff); syncPauseUI();
+  if(save){
+    try{ restoreSave(save); }
+    catch(e){ autosaveHold=false; if(window.console) console.error(e); newGame(chosenDiff); }
+  } else newGame(chosenDiff);
+  syncPauseUI();
 }
 /* ---- deputy draft: clear a floor, choose 1 of 3 generals ---- */
 var deputyChoices=[];
@@ -4063,6 +4253,7 @@ function openDeputyChoice(nextCi){
     row.appendChild(btn);
   });
   $('deputyOverlay').hidden=false;
+  autosave();
   SFX.fanfare();
 }
 function chooseDeputy(d){
@@ -4096,12 +4287,22 @@ function chooseDeputy(d){
   SFX.recruit();
   enterFloor(G.pendingFloor);
 }
-$('btnStart').addEventListener('click',function(){ tryStartFromMenu(false); });
+$('btnStart').addEventListener('click',function(){ tryStartFromMenu(false,'new'); });
+$('btnContinue').addEventListener('click',function(){ tryStartFromMenu(false,'continue'); });
+$('btnNewRun').addEventListener('click',function(){ tryStartFromMenu(false,'new'); });
 $('btnStartFs').addEventListener('click',function(){ tryStartFromMenu(true); });
 $('playerName').addEventListener('keydown',function(e){ if(e.key==='Enter') tryStartFromMenu(false); });
 $('playerName').addEventListener('input',function(){
   $('nameHint').textContent=''; $('playerName').classList.remove('need-name');
+  refreshSaveUI();
 });
+/* prefill the last player name so a refresh lands one tap from resuming */
+(function(){
+  var st=saveStorage(), last='';
+  try{ last=st?st.getItem(LAST_NAME_KEY)||'':''; }catch(e){}
+  if(last) $('playerName').value=Array.from(last).slice(0,12).join('');
+  refreshSaveUI();
+})();
 $('btnLeaderboard').addEventListener('click',function(){ ensureAudio(); openLeaderboard(); });
 $('btnEndLeaderboard').addEventListener('click',function(){ ensureAudio(); openLeaderboard(); });
 $('btnLbClose').addEventListener('click',function(){ ensureAudio(); closeLeaderboard(); });
@@ -4122,9 +4323,10 @@ $('btnBackToMenu').addEventListener('click',function(){
   $('endOverlay').hidden=true; $('lbOverlay').hidden=true; $('menuOverlay').hidden=false;
   if(jetGroup) jetGroup.visible=false;
   document.body.classList.remove('playing'); document.body.classList.remove('started');
+  refreshSaveUI();
   setTimeout(resize,60);
 });
-$('btnAgain').addEventListener('click',startGame);
+$('btnAgain').addEventListener('click',function(){ startGame(); });
 /* abandon buttons (toolbar + stage tools): first tap arms, second confirms */
 var abandonArmT=0;
 document.querySelectorAll('.js-abandon').forEach(function(btn){
@@ -5298,6 +5500,7 @@ function update(dt){
    every ending uploads the run to the global leaderboard */
 function showEndScreen(kicker,title,rank,story,cleared){
   G.state='victory';
+  clearSave(playerName); /* the run is settled: no resume from an ending */
   document.body.classList.remove('playing');
   $('bossBar').classList.remove('show');
   $('chapterOverlay').hidden=true; $('deputyOverlay').hidden=true;
