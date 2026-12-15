@@ -385,6 +385,18 @@ font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;box-shadow:inse
 .deputy-card span{display:block;font-size:13px;line-height:1.55;color:#ddd4b8;margin-top:2px}
 .deputy-card span em{font-style:normal;color:#ffb0a0;font-weight:900}
 .deputy-card span.hist{font-size:11.5px;line-height:1.45;color:#9fb08a;margin-top:3px}
+/* ---------- start screen: title + start / fullscreen only ---------- */
+body:not(.started) .toolbar,body:not(.started) .hud,body:not(.started) .route{display:none}
+body:not(.started) .game-column{width:min(540px,100%,calc((100dvh - 36px)*0.64))}
+body:not(.started) .stage{max-height:calc(100dvh - 36px)}
+#menuOverlay{justify-content:space-between;padding:34px 20px calc(var(--safe-b) + 26px);overflow:hidden;
+background:linear-gradient(180deg,rgba(8,12,20,.52) 0%,rgba(8,12,20,.08) 34%,rgba(8,12,20,.06) 58%,rgba(8,12,20,.82) 100%)}
+.menu-head{margin-top:6%}
+#menuOverlay h2{font-size:clamp(44px,13vw,68px);letter-spacing:.06em}
+.menu-sub{margin:12px 0 0;font-family:"DotGothic16","Noto Sans TC",sans-serif;font-size:clamp(11px,3.4vw,13px);letter-spacing:.16em;white-space:nowrap;color:#e8dcc0;text-shadow:1px 1px 0 #000}
+.menu-actions{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.menu-actions .startbtn{width:min(330px,88%);padding:17px 20px;font-size:clamp(21px,6vw,26px)}
+.menu-actions .fsbtn{width:min(330px,88%);margin:0;padding:13px 20px;font-size:16px;background:rgba(16,20,16,.72)}
 </style>
 </head>
 <body>
@@ -448,17 +460,15 @@ font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;box-shadow:inse
 </div>
 
 <div class="overlay" id="menuOverlay">
+<div class="menu-head">
 <p class="kicker">民 國 十 五 年 · 廣 州</p>
 <h2>蔣委員長<br><span class="hl">重生歸來</span></h2>
-<p class="story">重生回到北伐誓師前夕：士兵在前衝鋒殺敵，委員長騎白馬於後方指揮。戰場共分十二層，一層一戰——每層都是無邊界戰場，敵軍數量超大幅增加、移速與攻勢更猛，自四面八方合圍壓境，守將更有專屬絕技與狂暴階段；肅清本層、擊敗守將，過關後依史實從三位當時在世任職的名將中選擇一位副將加入麾下，再進入下一層。招降殘部、收編戰車、繞岔路打據點寶箱，先統一中國，再迎戰八年抗戰，最後轉進台灣死守金門。從 1926 打到 1949！</p>
-<div class="diffrow" role="group" aria-label="選擇難度">
-<button class="diff" type="button" data-diff="0" aria-pressed="false">新兵入伍</button>
-<button class="diff" type="button" data-diff="1" aria-pressed="true">精銳之師</button>
-<button class="diff" type="button" data-diff="2" aria-pressed="false">委員長親征</button>
+<p class="menu-sub">1926 北伐 · 八年抗戰 · 1949 轉進台灣</p>
 </div>
+<div class="menu-actions">
 <button class="startbtn" id="btnStart" type="button">誓 師 北 伐</button>
 <button class="fsbtn" id="btnStartFs" type="button">⛶ 全螢幕遊玩</button>
-<p class="keys">搖桿移動 · 士兵前鋒自動作戰 · 士氣滿自動轟炸 · 靠近俘虜自動招降（鍵盤 <kbd>WASD</kbd> · <kbd>P</kbd> 暫停 · <kbd>F</kbd> 全螢幕）</p>
+</div>
 </div>
 
 <div class="overlay" id="deputyOverlay" hidden>
@@ -488,7 +498,7 @@ font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;box-shadow:inse
 <div><b id="endRecruits">0</b><span>招降納入麾下</span></div>
 <div><b id="endKills">0</b><span>擊敗敵軍</span></div>
 <div><b id="endTime">00:00</b><span>征戰用時</span></div>
-<div><b id="endDeaths">0</b><span>撤退重整</span></div>
+<div><b id="endDeaths">0</b><span>陣亡重來</span></div>
 </div>
 <p class="story" id="endStory"></p>
 <button class="startbtn" id="btnAgain" type="button">再 戰 一 回</button>
@@ -517,13 +527,13 @@ font-family:"Noto Serif TC",serif;font-weight:900;font-size:24px;box-shadow:inse
 <tr><td>四面八方合圍</td><td>守軍不再只擋在前方：小隊分駐主道與左右兩翼，繞過的側翼據點還會從後方追擊；每層推進途中更有<b>四波援軍自前、後、左、右與四個斜角同時合圍</b>，守將決戰時也會召來四面援軍。情報會提前示警、紅圈標出合圍方向，記得收攏隊形護住委員長——士氣滿時的自動轟炸也能打後方與側翼的敵軍</td></tr>
 <tr><td>敵軍隨關卡變強</td><td>越後面的層敵人越硬：血量每層 +14%、傷害每層 +9%（守將亦然），進層卡會明示倍率。靠過關選副將、招降擴軍與收編戰車跟上強度</td></tr>
 <tr><td>敵方將軍絕技 · 狂暴</td><td>每層守將都有<b>專屬絕技</b>（進層卡會明示）：吳佩孚督戰衝鋒、張作霖奉軍鐵壁護盾、日軍毒氣榴彈與炮火覆蓋、陳毅人海戰術、彭德懷游擊閃現、粟裕迂迴包抄、葉飛登陸波次……守將在場時還有<b>督戰光環</b>，附近敵軍移速與射速大增；血量降到 2/3 與 1/3 時更會<b>狂暴</b>，加速、加快開火並召來援軍。先拉開距離、用自動轟炸削弱，或優先集火守將</td></tr>
-<tr><td>士氣滿自動轟炸</td><td>擊敗、招降敵軍累積士氣；士氣集滿且四面八方有敵軍時，炮兵自動覆蓋轟炸，不必按任何鍵</td></tr>
+<tr><td>士氣滿空軍轟炸</td><td>擊敗、招降敵軍累積士氣；士氣集滿且有敵軍在射程內時，<b>一架戰機自頭頂飛過</b>，沿途投下六枚炸彈覆蓋敵群，不必按任何鍵</td></tr>
 <tr><td>招降（機率投降）</td><td>擊敗的敵軍不一定投降——約四成半士兵會跪地舉白旗（軍官、騎兵更頑強，戰車癱瘓後較易收編），其餘潰逃。走近俘虜即自動納入麾下；軍閥必定歸順隨軍。戰車佔 4 名名額，滿編時低階步兵自動編入後方騰位</td></tr>
 <tr><td>共產黨背刺（抗日時期）</td><td>1937 年後，後方共產黨游擊隊不時背刺：會有麾下士兵被策反、從後方襲擊，士氣大跌且全軍軍心動搖（射速下降）一段時間。情報會提前示警，選「戴笠 · 情報防諜」副將可大幅減輕（但戴笠 1946 年空難殉職，依史實還都之後便選不到他了，戡亂層的背刺更不會停）</td></tr>
 <tr><td>補給點</td><td>地圖上的醫療補給箱與士氣鼓，走近自動拾取，回復體力或大幅提升士氣</td></tr>
 <tr><td>手機 / iPhone</td><td>直向遊玩最佳，搖桿置於畫面下方中央、避開 Home 指示條；不支援原生全螢幕時自動改用滿版沉浸模式</td></tr>
 </table>
-<p style="margin-top:10px">兵種各有所長：機槍手射速快、擲彈兵範圍轟炸、軍官讓身邊部隊射速提升、騎兵在最前線兩翼衝鋒、戰車是前鋒重炮（佔 4 名額、編制上限 4 輛，超編戰車繳械編入後方），收編誰是策略。麾下上限 26 名額起（陳誠、胡宗南等副將可擴編，副將本身不佔名額）；Boss 有裝甲，步兵火力減半，戰車炮與自動轟炸最有效。士兵負傷會後撤休整再回前線；委員長陣亡將在據點「撤退重整」，軍隊不會解散。</p>
+<p style="margin-top:10px">兵種各有所長：機槍手射速快、擲彈兵範圍轟炸、軍官讓身邊部隊射速提升、騎兵在最前線兩翼衝鋒、戰車是前鋒重炮（佔 4 名額、編制上限 4 輛，超編戰車繳械編入後方），收編誰是策略。麾下上限 26 名額起（陳誠、胡宗南等副將可擴編，副將本身不佔名額）；Boss 有裝甲，步兵火力減半，戰車炮與自動轟炸最有效。士兵負傷會後撤休整再回前線；<b>委員長陣亡則整層重來</b>：回到本層起點，敵軍、守將、四波合圍與補給全部重置，本層招降的士兵不保留（副將與先前層的部隊保留）。士兵頭上的血條固定面向玩家，不隨模型旋轉。</p>
 </section>
 
 <section class="card">
@@ -790,7 +800,8 @@ function initThree(){
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.8));
   renderer.shadowMap.enabled=true;
   renderer.shadowMap.type=THREE.PCFShadowMap;
-  renderer.outputEncoding=THREE.sRGBEncoding;
+  if(THREE.SRGBColorSpace) renderer.outputColorSpace=THREE.SRGBColorSpace;
+  maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy()||4);
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.0;
   glBox.appendChild(renderer.domElement);
@@ -843,32 +854,124 @@ function branchPaths(ci){
   ];
 }
 var smokePoints=[];
-var gritTex=null;
-function gritTexture(){
-  if(gritTex) return gritTex;
-  var c=document.createElement('canvas'); c.width=c.height=256;
+/* ---- procedural ground textures (512px, seamlessly tileable) ----
+   Three kinds share one neutral-bright palette so the chapter colour
+   tints them: 'field' grass/dirt, 'road' packed earth with twin wheel
+   ruts running along the strip, 'water' streaked current. Every mark
+   is drawn wrapped at the tile edges, so repeats never show seams;
+   anisotropy keeps the ground readable at the low camera angle. */
+var groundTexCache={}, maxAniso=4;
+function groundTexture(kind){
+  if(groundTexCache[kind]) return groundTexCache[kind];
+  var S=512, c=document.createElement('canvas'); c.width=c.height=S;
   var g=c.getContext('2d');
-  g.fillStyle='#c9c2b2'; g.fillRect(0,0,256,256);
-  for(var i=0;i<5200;i++){
-    var v=140+Math.floor(Math.random()*105);
-    g.fillStyle='rgb('+v+','+(v-8)+','+(v-26)+')';
-    g.fillRect(Math.random()*256,Math.random()*256,1+Math.random()*3,1+Math.random()*3);
+  var seed=kind==='road'?1234567:(kind==='water'?7654321:24681357);
+  function rnd(){ seed=(seed*1103515245+12345)&0x7fffffff; return seed/0x7fffffff; }
+  function wrapped(x,y,draw){
+    for(var ox=-S;ox<=S;ox+=S) for(var oy=-S;oy<=S;oy+=S) draw(x+ox,y+oy);
   }
-  for(var j=0;j<46;j++){ /* scorch blotches */
-    var x=Math.random()*256,y=Math.random()*256,r=8+Math.random()*30;
-    var gr=g.createRadialGradient(x,y,1,x,y,r);
-    gr.addColorStop(0,'rgba(52,44,34,.5)'); gr.addColorStop(1,'rgba(52,44,34,0)');
-    g.fillStyle=gr; g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
+  g.fillStyle=kind==='water'?'#cfe0e4':(kind==='road'?'#d9d1bf':'#d8d4c2');
+  g.fillRect(0,0,S,S);
+  var i,x,y,r;
+  /* broad soft tonal blotches: breaks up the flat colour at distance */
+  for(i=0;i<70;i++){
+    x=rnd()*S; y=rnd()*S; r=34+rnd()*110;
+    var warm=rnd()<0.55, a=0.05+rnd()*0.09;
+    var col=kind==='water'?(warm?'120,165,180':'225,240,242')
+      :(warm?'176,152,108':'128,140,104');
+    wrapped(x,y,function(px,py){
+      var gr=g.createRadialGradient(px,py,1,px,py,r);
+      gr.addColorStop(0,'rgba('+col+','+a+')');
+      gr.addColorStop(1,'rgba('+col+',0)');
+      g.fillStyle=gr; g.beginPath(); g.arc(px,py,r,0,Math.PI*2); g.fill();
+    });
   }
-  gritTex=new THREE.CanvasTexture(c);
-  gritTex.wrapS=gritTex.wrapT=THREE.RepeatWrapping;
-  return gritTex;
+  if(kind==='road'){
+    /* twin wheel ruts along the direction of travel (constant-v bands;
+       the road material repeats once across the strip width) */
+    [0.30,0.70].forEach(function(f){
+      var cy=f*S;
+      var gr2=g.createLinearGradient(0,cy-46,0,cy+46);
+      gr2.addColorStop(0,'rgba(96,78,54,0)');
+      gr2.addColorStop(0.5,'rgba(96,78,54,.34)');
+      gr2.addColorStop(1,'rgba(96,78,54,0)');
+      g.fillStyle=gr2; g.fillRect(0,cy-46,S,92);
+      var gr3=g.createLinearGradient(0,cy-13,0,cy+13);
+      gr3.addColorStop(0,'rgba(70,56,38,0)');
+      gr3.addColorStop(0.5,'rgba(70,56,38,.30)');
+      gr3.addColorStop(1,'rgba(70,56,38,0)');
+      g.fillStyle=gr3; g.fillRect(0,cy-13,S,26);
+    });
+    /* pale worn centre ridge between the ruts */
+    var gr4=g.createLinearGradient(0,S*0.44,0,S*0.56);
+    gr4.addColorStop(0,'rgba(240,234,214,0)');
+    gr4.addColorStop(0.5,'rgba(240,234,214,.20)');
+    gr4.addColorStop(1,'rgba(240,234,214,0)');
+    g.fillStyle=gr4; g.fillRect(0,S*0.44,S,S*0.12);
+  }
+  if(kind==='water'){
+    /* current streaks + sparkle, wrapped so the river tiles cleanly */
+    for(i=0;i<150;i++){
+      x=rnd()*S; y=rnd()*S; var len=22+rnd()*80, lw=1+rnd()*2.6;
+      g.strokeStyle=rnd()<0.6?'rgba(240,250,252,'+(0.10+rnd()*0.20)+')'
+        :'rgba(70,110,128,'+(0.10+rnd()*0.16)+')';
+      g.lineWidth=lw;
+      wrapped(x,y,function(px,py){
+        g.beginPath(); g.moveTo(px,py);
+        g.quadraticCurveTo(px+len/2,py+(rnd()-0.5)*7,px+len,py);
+        g.stroke();
+      });
+    }
+  }
+  /* fine grain: dirt clods / pebbles / grass flecks */
+  for(i=0;i<9000;i++){
+    x=rnd()*S; y=rnd()*S;
+    var v=118+Math.floor(rnd()*128), w=1+rnd()*2.6, h=1+rnd()*2.2;
+    if(kind==='field'&&rnd()<0.4)
+      g.fillStyle='rgba('+(86+Math.floor(rnd()*50))+','+(108+Math.floor(rnd()*52))+',62,'+(0.25+rnd()*0.4)+')';
+    else if(kind==='water')
+      g.fillStyle='rgba(255,255,255,'+(0.05+rnd()*0.16)+')';
+    else
+      g.fillStyle='rgb('+v+','+(v-9)+','+(v-30)+')';
+    wrapped(x,y,function(px,py){ g.fillRect(px,py,w,h); });
+  }
+  if(kind==='field'){
+    /* short grass strokes, leaning every way */
+    for(i=0;i<2600;i++){
+      x=rnd()*S; y=rnd()*S;
+      var ang=rnd()*Math.PI*2, gl=3+rnd()*6;
+      g.strokeStyle=rnd()<0.5?'rgba(92,118,66,.5)':'rgba(150,142,92,.45)';
+      g.lineWidth=1.1;
+      wrapped(x,y,function(px,py){
+        g.beginPath(); g.moveTo(px,py);
+        g.lineTo(px+Math.cos(ang)*gl,py+Math.sin(ang)*gl); g.stroke();
+      });
+    }
+    /* sparse scorch marks from shelling */
+    for(i=0;i<16;i++){
+      x=rnd()*S; y=rnd()*S; r=10+rnd()*30;
+      wrapped(x,y,function(px,py){
+        var gr=g.createRadialGradient(px,py,1,px,py,r);
+        gr.addColorStop(0,'rgba(58,48,36,.34)');
+        gr.addColorStop(1,'rgba(58,48,36,0)');
+        g.fillStyle=gr; g.beginPath(); g.arc(px,py,r,0,Math.PI*2); g.fill();
+      });
+    }
+  }
+  var tex=new THREE.CanvasTexture(c);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+  if(THREE.SRGBColorSpace) tex.colorSpace=THREE.SRGBColorSpace;
+  groundTexCache[kind]=tex;
+  return tex;
 }
 var groundMatCache={};
-function groundMat(color,repX,repY){
-  var k=color+'_'+repX+'_'+repY;
+function groundMat(color,repX,repY,kind){
+  kind=kind||'field';
+  repX=Math.max(1,Math.round(repX*2)/2); repY=Math.max(1,Math.round(repY*2)/2);
+  var k=kind+'_'+color+'_'+repX+'_'+repY;
   if(!groundMatCache[k]){
-    var t=gritTexture().clone(); t.needsUpdate=true; t.repeat.set(repX,repY);
+    var t=groundTexture(kind).clone(); t.needsUpdate=true;
+    t.repeat.set(repX,repY); t.anisotropy=maxAniso;
     groundMatCache[k]=new THREE.MeshStandardMaterial({color:color,map:t,roughness:1});
   }
   return groundMatCache[k];
@@ -939,7 +1042,12 @@ function addCone(parent,r,h,x,y,z,material,seg){
   parent.add(m); return m;
 }
 function flatPatch(x,z,w,d,color,y){
-  var m=addBox(floorGroup,w,0.05,d,x,y||0.03,z,mat(color,1));
+  var material;
+  if(w*d>=26){
+    var kind=(color===0x3a6a7d||color===0x4a8091)?'water':'field';
+    material=groundMat(color,w/7,d/7,kind);
+  } else material=mat(color,1);
+  var m=addBox(floorGroup,w,0.05,d,x,y||0.03,z,material);
   m.castShadow=false; return m;
 }
 /* low sandbag wall (foreground-safe cover, never tall enough to hide units) */
@@ -1012,7 +1120,7 @@ function farTree(x,z,scale,ci){
 function farHouse(x,z,ch,seedN,tall){
   var hw=4.6+seeded(seedN)*2.6, hh=tall?6.5+seeded(seedN+1)*4.5:2.9+seeded(seedN+1)*1.5;
   var hd=4.4+seeded(seedN+2)*1.6;
-  addBox(floorGroup,hw,hh,hd,x,hh/2,z,mat(ch.house,0.95),true);
+  addBox(floorGroup,hw,hh,hd,x,hh/2,z,groundMat(ch.house,2,Math.max(1,hh/3),'field'),true);
   if(tall){
     addBox(floorGroup,hw+0.4,0.5,hd+0.4,x,hh+0.25,z,mat(ch.roof,0.95),true);
     var face=z<0?1:-1;
@@ -1078,9 +1186,11 @@ function buildFloor(ci){
   var sd=ci%2?1:-1, variant=ci%4;
   scene.background=new THREE.Color(ch.sky);
   scene.fog=new THREE.Fog(ch.fog,36,124);
-  function roadStrip(ax,az,bx,bz,width,color,y){
+  function roadStrip(ax,az,bx,bz,width,color,y,shade){
     var len=Math.hypot(bx-ax,bz-az);
-    var m=addBox(floorGroup,len+0.7,0.045,width,(ax+bx)/2,y||0.03,(az+bz)/2,groundMat(color,Math.max(2,len/3),Math.max(1,width/3)));
+    var col=shade?new THREE.Color(color).multiplyScalar(shade).getHex():color;
+    /* repeat once across the width so the twin ruts span the road */
+    var m=addBox(floorGroup,len+0.7,0.045,width,(ax+bx)/2,y||0.03,(az+bz)/2,groundMat(col,Math.max(1,len/6),1,'road'));
     m.rotation.y=-Math.atan2(bz-az,bx-ax); m.castShadow=false;
     return m;
   }
@@ -1092,8 +1202,8 @@ function buildFloor(ci){
     var rx0=x0+rs, rx1=rx0+6;
     var rz0=roadCenterAt(rx0), rz1=roadCenterAt(rx1);
     var rw=(roadWidthAt(rx0)+roadWidthAt(rx1))/2;
-    roadStrip(rx0,rz0,rx1,rz1,rw,ch.road,0.025);
-    roadStrip(rx0,rz0,rx1,rz1,rw-1.1,ch.road,0.04);
+    roadStrip(rx0,rz0,rx1,rz1,rw+1.6,ch.road,0.02,0.72);
+    roadStrip(rx0,rz0,rx1,rz1,rw,ch.road,0.04);
     addPathSeg(rx0,rz0,rx1,rz1,rw/2);
   }
   for(var i=0;i<18;i++){
@@ -1107,8 +1217,8 @@ function buildFloor(ci){
   /* two fork lanes, alternating flanks: supplies + ambushes, then rejoin */
   branchPaths(ci).forEach(function(pts){
     for(var bi=0;bi<pts.length-1;bi++){
-      roadStrip(pts[bi][0],pts[bi][1],pts[bi+1][0],pts[bi+1][1],4.4,0x8f7a54,0.045);
-      roadStrip(pts[bi][0],pts[bi][1],pts[bi+1][0],pts[bi+1][1],3.2,0x9c865e,0.055);
+      roadStrip(pts[bi][0],pts[bi][1],pts[bi+1][0],pts[bi+1][1],5.0,0x8f7a54,0.04,0.74);
+      roadStrip(pts[bi][0],pts[bi][1],pts[bi+1][0],pts[bi+1][1],3.6,0x9c865e,0.055);
       addPathSeg(pts[bi][0],pts[bi][1],pts[bi+1][0],pts[bi+1][1],2.3);
     }
     var sgn=pts[1][1]>pts[0][1]?1:-1;
@@ -1134,7 +1244,7 @@ function buildFloor(ci){
   });
   /* parade-ground plaza mid-floor */
   var plazaX=x0+(variant===1?40:66)*MAP_S;
-  var plaza=addCyl(floorGroup,7.2,7.2,0.09,plazaX,0.045,0,mat(0xa79a7e,1),26);
+  var plaza=addCyl(floorGroup,7.2,7.2,0.09,plazaX,0.045,0,groundMat(0xa79a7e,3,3,'road'),26);
   plaza.castShadow=false;
   var plazaRing=new THREE.Mesh(new THREE.RingGeometry(5.6,6.05,34),
     new THREE.MeshBasicMaterial({color:0x9c4a3a,transparent:true,opacity:0.5,side:THREE.DoubleSide,depthWrite:false}));
@@ -1490,8 +1600,8 @@ function makeSoldier(opts){
   }
   /* hp bar */
   var hpG=new THREE.Group(); hpG.position.set(0,2.62,0); g.add(hpG);
-  addBox(hpG,1.05,0.13,0.04,0,0,0,new THREE.MeshBasicMaterial({color:0x14161a}));
-  var hpFill=addBox(hpG,1.0,0.09,0.05,0,0,0.01,new THREE.MeshBasicMaterial({color:0xe0483e}));
+  addBox(hpG,1.08,0.17,0.04,0,0,0,new THREE.MeshBasicMaterial({color:0x14161a}));
+  var hpFill=addBox(hpG,1.0,0.115,0.05,0,0,0.01,new THREE.MeshBasicMaterial({color:0xe0483e}));
   if(opts.player) hpG.visible=false;
   if(opts.scale) g.scale.setScalar(opts.scale);
   return {group:g,legL:legL,legR:legR,armL:armL,armR:armR,torso:torso,head:head,
@@ -1529,8 +1639,8 @@ function makeHorse(uniform,dark){
     new THREE.MeshBasicMaterial({color:0xffd94e,transparent:true,opacity:0.95,side:THREE.DoubleSide,depthWrite:false}));
   surrenderRing.rotation.x=-Math.PI/2; surrenderRing.position.y=0.08; surrenderRing.visible=false; g.add(surrenderRing);
   var hpG=new THREE.Group(); hpG.position.set(0,3.9,0); g.add(hpG);
-  addBox(hpG,1.15,0.13,0.04,0,0,0,new THREE.MeshBasicMaterial({color:0x14161a}));
-  var hpFill=addBox(hpG,1.1,0.09,0.05,0,0,0.01,new THREE.MeshBasicMaterial({color:0xe0483e}));
+  addBox(hpG,1.18,0.17,0.04,0,0,0,new THREE.MeshBasicMaterial({color:0x14161a}));
+  var hpFill=addBox(hpG,1.1,0.115,0.05,0,0,0.01,new THREE.MeshBasicMaterial({color:0xe0483e}));
   return {group:g,legL:legs[0],legR:legs[1],horseLegs:legs,armL:rider.armL,armR:rider.armR,
           rifle:rider.rifle,flagG:flagG,whiteFlag:whiteFlag,jiang:jiangSprite,surrenderRing:surrenderRing,hpG:hpG,hpFill:hpFill,
           uniformMat:rider.uniformMat,darkMat:rider.darkMat,flashMats:rider.flashMats,phase:Math.random()*6,isHorse:true};
@@ -1706,8 +1816,8 @@ function makeTank(){
   var barrel=addCyl(turret,0.09,0.11,2.3,0,0.42,1.55,mat(0x33363a,0.4),9); barrel.rotation.x=Math.PI/2;
   addBox(turret,0.5,0.4,0.5,0,0.78,-0.3,darkM,true);
   var hpG=new THREE.Group(); hpG.position.set(0,3.0,0); g.add(hpG);
-  addBox(hpG,1.7,0.15,0.04,0,0,0,new THREE.MeshBasicMaterial({color:0x14161a}));
-  var hpFill=addBox(hpG,1.64,0.11,0.05,0,0,0.01,new THREE.MeshBasicMaterial({color:0xe0483e}));
+  addBox(hpG,1.72,0.19,0.04,0,0,0,new THREE.MeshBasicMaterial({color:0x14161a}));
+  var hpFill=addBox(hpG,1.64,0.13,0.05,0,0,0.01,new THREE.MeshBasicMaterial({color:0xe0483e}));
   /* surrender gear (hidden until disabled): white flag, 降 marker, gold ring.
      After capture the flag turns red and stays up as the ally marking. */
   var flagG=new THREE.Group(); flagG.position.set(0.75,2.0,-0.7); flagG.visible=false; g.add(flagG);
@@ -2350,7 +2460,8 @@ function makeBoss(ci){
   var ch=CHAPTERS[ci], def=ch.boss, x0=ci*CH_LEN;
   var hp=Math.round(def.hp*(1+ci*0.04)*G.diff.hpMul);
   return {kind:'boss',type:'boss',label:def.name,name:def.name,title:def.title,
-    x:x0+CH_LEN-12,z:0,y:0,faceX:-1,faceZ:0,hp:hp,maxHp:hp,speed:3.7,score:2000+ci*500,
+    x:x0+CH_LEN-12,z:0,y:0,faceX:-1,faceZ:0,hp:hp,maxHp:hp,speed:4.7,score:2000+ci*500,
+    orbitDir:ci%2?1:-1,orbitT:3,
     optional:false,
     dmg:Math.round(13*enemyDmgMul(ci)*10)/10,range:14,fireCdBase:1.3,fireT:1.2,burst:0,burstT:0,state:'idle',chapter:ci,
     vis:null,flash:0,surrenderT:0,moveSpeed:0,aimT:0,dead:false,patternT:2.2,pattern:0,skillCd:5.5,phase:0,shieldT:0,dashT:0,dashX:0,dashZ:0,dashedHit:false,skillShown:false,
@@ -2362,7 +2473,7 @@ function ensureVis(e){
   if(e.type==='tank') e.vis=makeTank();
   else if(e.type==='cav') e.vis=makeHorse(uni.uniform,uni.dark);
   else if(e.kind==='boss') e.vis=makeSoldier({uniform:e.def.uniform,dark:e.def.dark,
-      helmet:ch.era==='japan',boss:true,moustache:ch.era!=='japan',scale:1.28});
+      helmet:ch.era==='japan',boss:true,moustache:ch.era!=='japan',scale:1.65});
   else e.vis=makeSoldier({uniform:uni.uniform,dark:uni.dark,helmet:uni.helmet,
       mg:e.type==='mg',moustache:e.type==='officer',boss:e.kind==='deputy',scale:e.kind==='deputy'?1.18:(e.type==='officer'?1.1:1)});
   e.vis.group.position.set(e.x,0,e.z);
@@ -2397,7 +2508,18 @@ function makeAllyUnit(type){
   G.allies.push(e);
   return e;
 }
+/* snapshot of the army + stats as the floor was entered: if the
+   commander falls, the WHOLE layer restarts from this state — enemies,
+   boss, ambush waves and pickups reset, and anyone recruited (or
+   rotated out / backstabbed) during the failed attempt is rolled back */
+function snapshotFloorStart(ci){
+  G.floorStart={ci:ci,
+    allies:G.allies.map(function(a){ return {a:a,hp:a.hp,maxHp:a.maxHp,label:a.label,kind:a.kind}; }),
+    score:G.score,kills:G.kills,recruited:G.recruited,shots:G.shots,hits:G.hits,
+    energy:G.player.energy,backstabCount:G.backstab.count};
+}
 function clearProjectiles(){
+clearBomber();
 bulletPool.forEach(function(b){ b.active=false; b.mesh.visible=false;});
 shellPool.forEach(function(sh){ sh.active=false; sh.mesh.visible=false; sh.ring.visible=false; if(sh.ring2) sh.ring2.visible=false;});
 }
@@ -2428,6 +2550,7 @@ pvis.group.position.set(5,0,0);
 ['inf','inf','inf','inf','mg','officer'].forEach(function(t){ makeAllyUnit(t);});
 G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); a.faceX=1; a.faceZ=0;});
 G.enemies=spawnFloorEnemies(0);
+snapshotFloorStart(0);
 if(targetRing) targetRing.visible=false;
 clearFx();
 camFocusX=null; camFocusZ=null;
@@ -2456,6 +2579,7 @@ p.energy=Math.max(p.energy,45);
 G.allies.forEach(function(a){ a.downT=0; a.hp=Math.min(a.maxHp,a.hp+a.maxHp*0.4);});
 }
 G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); a.faceX=1; a.faceZ=0; a.target=null;});
+snapshotFloorStart(ci);
 if(targetRing) targetRing.visible=false;
 camFocusX=null; camFocusZ=null;
 updateTimeline(); updateHUD(true); drawMinimap();
@@ -2797,29 +2921,60 @@ function hurtPlayer(dmg,fromX,fromZ){
   SFX.hurt();
   if(p.hp<=0){
     p.hp=0; p.deadT=1.8; G.deaths++;
-    G.score=Math.max(0,G.score-500);
     burst(p.x,2.9,p.z,34,[0xe0483e,0x33513d,0xe8b88a],5.5,0.9,4);
-    narrate('解說','委員長被救回據點，撤退重整，再戰！',3.6);
+    narrate('解說','委員長陣亡——整層重來，回到本層起點再戰！',3.6);
   }
 }
 function respawn(){
-  var p=G.player;
-  p.x=G.checkpoint; p.z=0; p.hp=p.maxHp; p.energy=Math.max(p.energy,60);
-  p.invuln=2; p.deadT=0; p.vx=0; p.vz=0;
-  /* field hospitals restock this floor's heal pickups */
-  pickups.forEach(function(pk){
-    if(pk.type==='heal'&&pk.floor===G.chapter){ pk.taken=false; pk.group.visible=true; }
+  /* the commander fell: the whole layer starts over. Back to the floor
+     entrance with the army as it entered the layer; every enemy, the
+     boss, the four encirclement waves and all pickups are reset, and
+     recruits gained during the failed attempt do not carry over. */
+  var p=G.player, ci=G.chapter, snap=(G.floorStart&&G.floorStart.ci===ci)?G.floorStart:null;
+  var keep=snap?snap.allies.map(function(o){ return o.a; }):G.allies.slice();
+  var seen=[];
+  G.enemies.concat(G.allies).forEach(function(e){
+    if(seen.indexOf(e)>=0) return; seen.push(e);
+    if(keep.indexOf(e)<0) removeVis(e);
   });
-  G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); });
-  bulletPool.forEach(function(b){ if(!b.friendly){ b.active=false; b.mesh.visible=false; } });
-  shellPool.forEach(function(sh){ if(!sh.friendly){ sh.active=false; sh.mesh.visible=false; sh.ring.visible=false; if(sh.ring2) sh.ring2.visible=false; } });
-  camFocusX=null; camFocusZ=null;
-  if(G.boss && G.boss.state!=='surrender'){
-    G.boss.hp=G.boss.maxHp; G.boss.x=G.boss.chapter*CH_LEN+CH_LEN-12; G.boss.z=0; G.boss.phase=0; G.boss.skillCd=5.5; G.boss.shieldT=0; G.boss.dashT=0;
-    p.x=G.boss.chapter*CH_LEN+CH_LEN-38;
-    G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); });
+  if(G.boss&&keep.indexOf(G.boss)<0) removeVis(G.boss);
+  G.boss=null; G.bossDone[ci]=false;
+  G.clearT=0; G.winT=0; G.pendingFloor=-1;
+  G.ambushIdx=0; G.ambushPendingT=0; G.alertT=0; G.enemyOfficers=[];
+  G.autoTarget=null; G.nearPrisoners=0; G.nearTankBlocked=false;
+  G.backstab.debuffT=0; G.backstab.warned=false;
+  G.backstab.t=Math.max(G.backstab.t,40);
+  if(snap){
+    G.score=snap.score; G.kills=snap.kills; G.recruited=snap.recruited;
+    G.shots=snap.shots; G.hits=snap.hits; G.backstab.count=snap.backstabCount;
   }
-  showBanner('撤退重整','委員長：勝敗乃兵家常事，再戰！');
+  $('bossBar').classList.remove('show');
+  clearProjectiles(); clearFx();
+  buildFloor(ci);
+  G.enemies=spawnFloorEnemies(ci);
+  G.narrIdx[ci]=1;
+  /* restore the entry army exactly: hp, label, kind (undoes recruits,
+     tank rotations and backstab defections from the failed attempt) */
+  G.allies=keep;
+  keep.forEach(function(a,i){
+    var rec=snap?snap.allies[i]:null;
+    a.state='ally'; a.dead=false; a.downT=0; a.target=null;
+    a.flash=0; a.fallT=0; a.kx=0; a.kz=0; a.moveSpeed=0; a.aimT=0;
+    a.fireT=rand(0.5,1.2); a.faceX=1; a.faceZ=0;
+    if(rec){ a.hp=rec.hp; a.maxHp=rec.maxHp; a.label=rec.label; a.kind=rec.kind; }
+    ensureVis(a); paintAlly(a);
+  });
+  p.x=ci*CH_LEN+5; p.z=0; p.hp=p.maxHp;
+  p.energy=clamp(Math.max(snap?snap.energy:60,60),0,100);
+  p.invuln=2; p.deadT=0; p.vx=0; p.vz=0; p.faceX=1; p.faceZ=0;
+  p.atkCd=0; p.bombardCd=0; p.recruitCd=0; p.flash=0; p.moveSpeed=0;
+  p.vis.group.rotation.set(0,Math.PI/2,0);
+  G.allies.forEach(function(a,i){ placeAllyAtSlot(a,i,true); });
+  if(targetRing) targetRing.visible=false;
+  camFocusX=null; camFocusZ=null;
+  updateTimeline(); updateHUD(true); drawMinimap();
+  showBanner('整層重來','第 '+(ci+1)+' 層 · 回到起點，敵軍與補給全部重置');
+  feedMsg('委員長重生 · 本層重新開始');
 }
 function hurtAlly(a,dmg){
   if(a.downT>0) return;
@@ -2915,7 +3070,95 @@ function tryAttack(t){
   ejectCasing(sx,3.3,sz,p.faceX,p.faceZ);
   SFX.shoot();
 }
-/* morale full -> artillery automatically bombards enemies ahead */
+/* ---- morale-full air strike: a ROC bomber flies overhead and drops
+   a short stick of bombs (6, down from the old 12-shell barrage) ---- */
+var bomber=null;
+function makeBomber(){
+  var g=new THREE.Group();
+  var olive=mat(0x4c5a3c,0.7), oliveD=mat(0x3a4630,0.75), grey=mat(0x8a8d84,0.6);
+  /* fuselage along +X (nose first), tapering tail */
+  var body=addCyl(g,0.62,0.62,5.6,0,0,0,olive,12); body.rotation.z=Math.PI/2;
+  var nose=addCyl(g,0.66,0.5,1.1,3.1,0,0,oliveD,12); nose.rotation.z=Math.PI/2;
+  var tailCone=addCyl(g,0.18,0.58,2.2,-3.8,0.12,0,olive,10); tailCone.rotation.z=Math.PI/2;
+  addBox(g,1.7,0.5,0.95,0.9,0.62,0,mat(0x2e4048,0.35),true);        /* canopy */
+  addBox(g,2.3,0.16,10.6,0.55,-0.18,0,olive,true);                  /* main wing */
+  addBox(g,2.3,0.1,10.6,0.55,-0.3,0,grey);
+  [-4.2,4.2].forEach(function(wz){
+    var roundel=new THREE.Mesh(new THREE.CircleGeometry(0.85,20),
+      new THREE.MeshBasicMaterial({color:0x123a7d,side:THREE.DoubleSide}));
+    roundel.rotation.x=-Math.PI/2; roundel.position.set(0.55,-0.08,wz); g.add(roundel);
+    var sun=new THREE.Mesh(new THREE.CircleGeometry(0.42,16),
+      new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+    sun.rotation.x=-Math.PI/2; sun.position.set(0.55,-0.07,wz); g.add(sun);
+  });
+  addBox(g,1.15,0.13,3.6,-4.7,0.34,0,olive,true);                   /* tailplane */
+  addBox(g,1.2,1.5,0.14,-4.75,0.95,0,oliveD,true);                  /* fin */
+  addBox(g,1.22,0.5,0.16,-4.75,1.45,0,mat(0xb30f27,0.7));           /* red tail band */
+  [-1.9,1.9].forEach(function(gz){                                    /* fixed gear */
+    addBox(g,0.14,0.9,0.14,1.5,-0.85,gz,oliveD);
+    var wheel=addCyl(g,0.42,0.42,0.24,1.5,-1.35,gz,mat(0x24221e,0.9),12);
+    wheel.rotation.x=Math.PI/2;
+  });
+  var prop=new THREE.Group(); prop.position.set(3.85,0,0); g.add(prop);
+  addBox(prop,0.1,3.1,0.34,0,0,0,mat(0x3a2c1c,0.6),true);
+  addBox(prop,0.1,0.34,3.1,0,0,0,mat(0x3a2c1c,0.6),true);
+  var spinner=new THREE.Mesh(new THREE.SphereGeometry(0.3,10,8),mat(0xe8b93c,0.45));
+  spinner.position.set(0.18,0,0); prop.add(spinner);
+  g.visible=false;
+  scene.add(g);
+  return {group:g,prop:prop,active:false,x:0,y:14,z:0,dir:1,speed:42,t:0,bombs:[]};
+}
+function clearBomber(){
+  if(bomber){ bomber.active=false; bomber.bombs=[]; bomber.group.visible=false; }
+}
+function launchBomber(primary,targets){
+  if(!bomber) bomber=makeBomber();
+  var p=G.player;
+  var dir=primary.x>=p.x?1:-1;
+  /* six bombs, spread along the flight path over the target cluster;
+     the boss, if in the cluster, is always one of the aim points */
+  var sorted=targets.slice().sort(function(a,b){ return (a.x-b.x)*dir; });
+  var picks=[];
+  for(var i=0;i<6;i++) picks.push(sorted[Math.floor(i*sorted.length/6)]);
+  if(G.boss&&targets.indexOf(G.boss)>=0&&picks.indexOf(G.boss)<0) picks[2]=G.boss;
+  bomber.dir=dir; bomber.t=0; bomber.active=true;
+  bomber.x=p.x-dir*26;
+  bomber.z=clamp(primary.z,p.z-9,p.z+9);
+  bomber.y=14;
+  bomber.bombs=picks.map(function(tt){
+    return {tx:tt.x+rand(-2.4,2.4),tz:tt.z+rand(-2.4,2.4),dropped:false};
+  }).sort(function(a,b){ return (a.tx-b.tx)*dir; });
+  bomber.group.visible=true;
+  bomber.group.rotation.set(0,dir>0?0:Math.PI,0);
+  bomber.group.position.set(bomber.x,bomber.y,bomber.z);
+  /* engine drone swelling as it comes overhead */
+  tone(82,1.6,'sawtooth',0.05,46);
+  noiseBurst(1.4,0.05,520);
+}
+function updateBomber(dt){
+  if(!bomber||!bomber.active) return;
+  var b=bomber;
+  b.t+=dt;
+  b.x+=b.dir*b.speed*dt;
+  var bobY=b.y+Math.sin(b.t*2.1)*0.35;
+  b.group.position.set(b.x,bobY,b.z);
+  b.group.rotation.x=Math.sin(b.t*1.7)*0.05;   /* gentle bank */
+  b.prop.rotation.x+=dt*46;
+  /* release each bomb a little before its aim point so it falls
+     forward off the wing onto the target */
+  b.bombs.forEach(function(bomb){
+    if(bomb.dropped) return;
+    if((bomb.tx-b.dir*7-b.x)*b.dir<=0){
+      bomb.dropped=true;
+      lobShell(b.x,bobY-0.8,b.z,bomb.tx,bomb.tz,0.82,true,
+        85*(G.mods?G.mods.bombardDmg:1),5.4,0,'bombard');
+      tone(1180,0.5,'sine',0.028,-760);          /* falling-bomb whistle */
+    }
+  });
+  var allDropped=b.bombs.every(function(bomb){ return bomb.dropped; });
+  if((allDropped&&b.t>2.2)||b.t>4.5) clearBomber();
+}
+/* morale full -> a bomber flies overhead and drops six bombs */
 function autoBombard(){
   var p=G.player;
   var primary=pickTarget(p.x,p.z,42,false,null);
@@ -2927,14 +3170,8 @@ function autoBombard(){
      dist2(G.boss.x,G.boss.z,primary.x,primary.z)<15*15) targets.unshift(G.boss);
   if(!targets.length) targets=[primary];
   p.energy=18; p.bombardCd=5;
-  floater(p.x,5.2,p.z,'自動轟炸','#ffd94e');
-  for(var i=0;i<12;i++){
-    var tt=targets[i%targets.length];
-    lobShell(tt.x+rand(-2,2),26,tt.z+rand(-2,2),
-      tt.x+rand(-2.6,2.6),tt.z+rand(-2.6,2.6),
-      0.95,true,85*(G.mods?G.mods.bombardDmg:1),5.4,i*0.13,'bombard');
-  }
-  tone(196,0.32,'sawtooth',0.06,120);
+  floater(p.x,5.2,p.z,'空軍轟炸','#ffd94e');
+  launchBomber(primary,targets);
   return true;
 }
 function updateAutoStatus(dt){
@@ -3053,6 +3290,7 @@ document.querySelectorAll('.diff').forEach(function(btn){
 });
 function startGame(){
   ensureAudio();
+  document.body.classList.add('started');
   $('menuOverlay').hidden=true; $('endOverlay').hidden=true; $('deputyOverlay').hidden=true;
   $('feed').innerHTML='';
   newGame(chosenDiff); syncPauseUI();
@@ -3443,7 +3681,7 @@ function syncEntityVis(e,dt){
   var vis=e.vis; if(!vis) return;
   vis.group.position.set(e.x,0,e.z);
   vis.group.rotation.y=Math.atan2(e.faceX,e.faceZ);
-  var baseScale=e.kind==='boss'?1.28:(e.kind==='deputy'?1.18:(e.type==='officer'?1.1:1));
+  var baseScale=e.kind==='boss'?1.65:(e.kind==='deputy'?1.18:(e.type==='officer'?1.1:1));
   if(e.flash>0){
     e.flash-=dt;
     vis.group.scale.setScalar(baseScale*1.07);
@@ -3519,7 +3757,7 @@ function enemyShoot(e,burstCount,victim){
   var p=G.player;
   victim=victim||friendlyVictim(e);
   e.aimT=0.35;
-  var sy=e.type==='cav'?2.9:1.55;
+  var sy=e.kind==='boss'?2.55:(e.type==='cav'?2.9:1.55);
   for(var i=0;i<(burstCount||1);i++){
     (function(delay){
       setTimeout(function(){
@@ -3781,12 +4019,21 @@ function updateBoss(dt){
       ringFx(b.x,b.z,0xe0483e,4.6,0.6);
       explodeAt(b.x,b.z,4.2,Math.round(20*enemyDmgMul(b.chapter)),false);
     }
-  } else if(d>9.5){ spd=b.speed*phaseMul; b.x+=b.faceX*spd*dt; b.z+=b.faceZ*spd*dt; }
-  else if(d<4.5){ spd=b.speed*0.6*phaseMul; b.x-=b.faceX*spd*dt; b.z-=b.faceZ*spd*dt; }
-  else {
-    var strafe=Math.sin(performance.now()*0.0013+b.chapter*2.1);
-    b.x+=-b.faceZ*strafe*1.5*dt; b.z+=b.faceX*strafe*1.5*dt;
-    spd=Math.abs(strafe)*1.5;
+  } else {
+    /* never stands still: the general prowls around his victim while
+       firing — closing in from afar, orbiting at fighting range,
+       backing off only when the vanguard crowds him, and reversing
+       his orbit every few seconds so he cannot be kited in a circle */
+    b.orbitT=(b.orbitT===undefined?3:b.orbitT)-dt;
+    if(b.orbitT<=0){ b.orbitDir=-(b.orbitDir||1); b.orbitT=rand(2.4,4.4); }
+    var want=8.2;
+    var radial=clamp((d-want)/5.5,-0.85,1);          /* + close in, - give ground */
+    var tangent=(b.orbitDir||1)*(d>17?0.22:0.92);    /* mostly charge from afar */
+    var mx=b.faceX*radial-b.faceZ*tangent;
+    var mz=b.faceZ*radial+b.faceX*tangent;
+    var ml=Math.hypot(mx,mz)||1;
+    spd=b.speed*phaseMul*(d>17?1.18:1);
+    b.x+=mx/ml*spd*dt; b.z+=mz/ml*spd*dt;
   }
   /* no arena, no boundary: the general hunts the army wherever it goes */
   resolveObstacles(b,0.95);
@@ -4111,6 +4358,7 @@ function update(dt){
   updateSeparation();
   updateBullets(dt);
   updateShells(dt);
+  updateBomber(dt);
   /* floor cleared: gather prisoners, then draft a deputy */
   if(G.clearT>0&&p.deadT<=0){
     G.clearT-=dt;
@@ -4159,6 +4407,23 @@ function winGame(){
 var camTarget=new THREE.Vector3(8,1.2,0), skyFrom=new THREE.Color(), skyTo=new THREE.Color(),
     fogFrom=new THREE.Color(), fogTo=new THREE.Color();
 var menuT=0, minimapT=0, camFocusX=null, camFocusZ=null;
+/* hp bars always face the player: counter-rotate each bar against its
+   model's facing so it stays flat to the camera instead of spinning
+   with the soldier / horse / tank underneath it */
+var _hpParentQ=new THREE.Quaternion(), _hpLocalQ=new THREE.Quaternion();
+function billboardOne(vis){
+  if(!vis||!vis.hpG||!vis.hpG.visible||!vis.group.parent) return;
+  vis.group.getWorldQuaternion(_hpParentQ);
+  _hpLocalQ.copy(_hpParentQ).invert().multiply(camera.quaternion);
+  vis.hpG.quaternion.copy(_hpLocalQ);
+}
+function billboardHpBars(){
+  if(menuGroup&&window.__menuUnits) window.__menuUnits.forEach(billboardOne);
+  if(!G) return;
+  G.allies.forEach(function(a){ billboardOne(a.vis); });
+  G.enemies.forEach(function(e){ billboardOne(e.vis); });
+  if(G.boss) billboardOne(G.boss.vis);
+}
 function updateCamera(dt){
   var focusX,focusZ=0,leadX=0,leadZ=0,pull=0;
   if(G&&(G.state!=='menu')){
@@ -4192,6 +4457,7 @@ function updateCamera(dt){
   }
   camTarget.set(camFocusX+5.4,1.75,camFocusZ*0.96);
   camera.lookAt(camTarget);
+  billboardHpBars();
   sunLight.position.set(camFocusX-16,28,camFocusZ+18);
   sunLight.target.position.set(camFocusX+6,0,camFocusZ);
   /* sky / fog follow the current floor's theme */
@@ -4257,6 +4523,9 @@ function buildMenuScene(){
     menuGroup.add(e.group);
   }
   window.__menuHero=hero;
+  window.__menuUnits=menuGroup.children.map(function(gr){
+    return {group:gr,hpG:gr.children.filter(function(o){ return o.isGroup&&o.children.length===2&&o.position.y>2; })[0]||null};
+  }).filter(function(u){ return u.hpG; });
 }
 try{
   initThree();
