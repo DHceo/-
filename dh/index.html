@@ -177,6 +177,51 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%) translateY(20px);
   background:#fff8ec;color:#241a6e;font-weight:900;border-radius:999px;padding:12px 22px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 自訂題庫 */
+textarea{width:100%;border-radius:14px;border:2px solid var(--line);background:rgba(10,6,40,.55);color:var(--ink);padding:12px 14px;font-size:15px;line-height:1.65;outline:none;resize:vertical;min-height:150px}
+textarea:focus{border-color:var(--yellow)}
+input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:10px 0}
+.format-box{background:rgba(10,6,40,.45);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:14px;line-height:1.7;color:var(--muted)}
+.format-box pre{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.35);border-radius:10px;padding:12px;color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.6;margin:8px 0}
+.format-box summary{cursor:pointer;font-weight:900;color:var(--ink);min-height:32px}
+.custom-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.custom-actions .btn{flex:1 1 auto}
+.save-row{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:14px}
+@media(max-width:520px){.save-row{grid-template-columns:1fr}}
+.saved-list{display:grid;gap:8px;margin-top:10px}
+.saved-item{display:flex;align-items:center;gap:8px;background:rgba(10,6,40,.45);border:1px solid var(--line);border-radius:12px;padding:9px 12px;flex-wrap:wrap}
+.saved-item .nm{flex:1;min-width:120px;font-weight:700;overflow-wrap:anywhere}
+.saved-item .meta{font-size:12px;color:var(--faint);font-weight:700}
+.parse-errors{background:rgba(255,93,93,.14);border:1px solid rgba(255,93,93,.55);color:#ffd7d7;border-radius:14px;padding:12px 16px;margin-top:14px;font-size:14px;line-height:1.7}
+.parse-errors ul{margin:6px 0 0;padding-left:20px}
+.parse-ok{background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);color:#a7f3d0;border-radius:14px;padding:11px 16px;margin-top:14px;font-size:14px;font-weight:700;line-height:1.65}
+.preview-list{display:grid;gap:10px;margin-top:12px;max-height:380px;overflow-y:auto;padding-right:2px}
+.preview-item{background:rgba(10,6,40,.45);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.preview-item .stem{font-weight:900;line-height:1.55;overflow-wrap:anywhere}
+.preview-item .opts{color:var(--muted);font-size:13.5px;line-height:1.65;margin-top:5px;overflow-wrap:anywhere}
+.preview-item .ans{color:var(--green);font-weight:900}
+.preview-head{display:flex;align-items:flex-start;gap:10px}
+.preview-head .stem{flex:1}
+/* 準備畫面 */
+.ready{text-align:center;padding:18px 4px 6px}
+.ready .ready-kicker{color:var(--teal);font-weight:900;letter-spacing:.14em;font-size:14px}
+.ready h2{font-size:clamp(32px,9vw,52px);margin:10px 0 6px;font-weight:900;line-height:1.2}
+.ready .ready-progress{color:var(--muted);font-weight:700;font-size:16px}
+.ready-count{font-family:"Archivo Black",sans-serif;font-size:clamp(76px,22vw,128px);line-height:1.05;color:var(--yellow);margin:8px 0 2px}
+.ready .timerbar{max-width:460px;margin:10px auto 4px}
+.ready-board{margin-top:18px;text-align:left}
+.ready-board h3,.mini-board h3{margin:0 0 8px;font-size:16px;font-weight:900}
+/* 精簡排行榜 */
+.mini-board{background:rgba(10,6,40,.4);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+.mini-board ol{list-style:none;margin:0;padding:0}
+.mini-board li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:9px;min-height:36px}
+.mini-board li.me{outline:2px solid var(--yellow);background:rgba(255,210,63,.12)}
+.mini-board .rank{font-family:"Archivo Black",sans-serif;width:34px;text-align:center;color:var(--muted);flex:none}
+.mini-board .nm{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere;font-size:14.5px}
+.mini-board .pts{font-family:"Archivo Black",sans-serif;color:var(--yellow);flex:none}
+.mini-board .ellipsis{text-align:center;color:var(--faint);padding:2px}
+.opt.c4{background:linear-gradient(135deg,#7c3aed,#8b5cf6)}
+.opt.c5{background:linear-gradient(135deg,#be185d,#ec4899)}
 @media(prefers-reduced-motion:reduce){.bounce,.timer.urgent,.confetti i{animation:none}}
 </style>
 </head>
@@ -190,14 +235,14 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
       <h1>搶答平台</h1>
       <p>主持人開房，好友用公開連結＋房間代碼加入<br>全員同時搶答，答得越快分數越高</p>
       <div class="rules">
-        <span>👥 最多 30 人</span><span>⚡ 速度計分</span><span>📚 領導學題庫 36 題</span><span>🏆 即時排行榜</span>
+        <span>👥 最多 30 人</span><span>⚡ 速度計分</span><span>📚 內建領導學／常識＋自訂題庫</span><span>🏆 即時排行榜</span>
       </div>
     </div>
 
     <div class="entry">
       <section class="card">
         <h2>🎤 開房主持</h2>
-        <p class="desc">你是主持人：開房後把公開連結和 6 碼房間代碼傳給好友，你負責選主題、出題和控制進度（主持人不作答）。</p>
+        <p class="desc">你是主持人：開房後把公開連結和 6 碼房間代碼傳給好友，你負責選題庫、出題和控制進度（主持人不作答）。</p>
         <button class="btn btn-yellow btn-block" id="btn-host">開房主持</button>
         <p class="desc" style="margin:12px 0 0">⚠️ 遊戲進行中請保持主持人頁面開啟，關掉房間就會結束。</p>
       </section>
@@ -218,7 +263,7 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
     </div>
 
     <div class="err hidden" id="home-err"></div>
-    <p class="note">答對得 600 分起跳，越快作答速度加成越高（最高 1000 分）；答錯 0 分且本題不能再答。<br>題庫：領導學筆記（授權／工作壓力／組織衝突）。</p>
+    <p class="note">答對得 600 分起跳，越快作答速度加成越高（最高 1000 分）；答錯 0 分且本題不能再答。<br>題庫可用內建領導學 36 題、內建常識 12 題，或由主持人上傳自訂題目（不限主題）。</p>
   </div>
 
   <!-- ═══ 主持人 ═══ -->
@@ -247,6 +292,14 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
       <h2>遊戲設定</h2>
       <div class="settings">
         <div>
+          <label class="f" for="set-source">題庫來源</label>
+          <select id="set-source">
+            <option value="builtin" selected>內建領導學題庫・36 題</option>
+            <option value="common">內建常識題庫・12 題</option>
+            <option value="custom">上傳自訂題庫（不限主題）</option>
+          </select>
+        </div>
+        <div id="wrap-topic">
           <label class="f" for="set-topic">主題</label>
           <select id="set-topic">
             <option value="all">綜合・36 題</option>
@@ -257,13 +310,7 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
         </div>
         <div>
           <label class="f" for="set-count">題數</label>
-          <select id="set-count">
-            <option value="5">5 題</option>
-            <option value="10" selected>10 題</option>
-            <option value="15">15 題</option>
-            <option value="20">20 題</option>
-            <option value="99">全部題目</option>
-          </select>
+          <select id="set-count"></select>
         </div>
         <div>
           <label class="f" for="set-seconds">每題倒數</label>
@@ -275,10 +322,70 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
           </select>
         </div>
         <div>
+          <label class="f" for="set-ready-seconds">下一題準備倒數</label>
+          <select id="set-ready-seconds">
+            <option value="0">關閉（直接出題）</option>
+            <option value="3" selected>3 秒</option>
+            <option value="5">5 秒</option>
+          </select>
+        </div>
+        <div>
+          <label class="f">出題方式</label>
+          <label class="toggle"><input type="checkbox" id="set-shuffle" checked aria-label="隨機抽題洗牌"> 隨機抽題／洗牌</label>
+        </div>
+        <div>
           <label class="f">主持人選項</label>
           <label class="toggle"><input type="checkbox" id="set-show-answer" aria-label="出題時顯示正解"> 出題時顯示正解（投影時請關閉）</label>
         </div>
       </div>
+
+      <div id="custom-panel" class="hidden">
+        <details class="format-box" open>
+          <summary>📝 自訂題目格式說明（點按收合）</summary>
+          <p style="margin:8px 0 0">直接貼上文字，或上傳 <b>.txt／.csv／.json</b> 檔案。文字格式每題之間空一行，選項可 2–6 個（A–F）：</p>
+          <pre>題目：台灣最高的山是哪一座？
+A. 雪山
+B. 玉山
+C. 南湖大山
+D. 秀姑巒山
+答案：B
+
+題目：水的化學式是？
+A. CO2
+B. H2O
+答案：B</pre>
+          <p style="margin:0">CSV 格式（第一列可放標題列）：<br><code>題目,選項A,選項B,選項C,選項D,答案</code><br>答案填 A／B／C／D 或正確選項的文字都可以。JSON 格式為陣列，每題含 <code>stem</code>、<code>options</code>、<code>correct</code>（0 起算或 A/B/C/D）。</p>
+        </details>
+
+        <label class="f" for="custom-text">貼上題目文字</label>
+        <textarea id="custom-text" rows="9" placeholder="把題目貼在這裡，格式如上方範例…"></textarea>
+        <div class="custom-actions">
+          <button class="btn btn-ghost btn-sm" id="btn-custom-sample">載入範例題目</button>
+          <button class="btn btn-ghost btn-sm" id="btn-custom-clear">清除貼上內容</button>
+        </div>
+
+        <div style="margin-top:14px">
+          <label class="f" for="custom-file">或上傳題庫檔案（.txt／.csv／.json）</label>
+          <input type="file" id="custom-file" accept=".txt,.csv,.json,text/plain,text/csv,application/json">
+          <div class="note" id="custom-file-name" style="text-align:left;margin-top:2px"></div>
+        </div>
+
+        <div id="custom-parse-result"></div>
+        <div id="custom-preview"></div>
+
+        <div class="save-row">
+          <div>
+            <label class="f" for="custom-bank-name">題庫名稱（保存到這台瀏覽器）</label>
+            <input type="text" id="custom-bank-name" maxlength="30" placeholder="例如：台灣常識 20 題">
+          </div>
+          <div style="align-self:end">
+            <button class="btn btn-teal btn-sm" id="btn-save-bank" style="min-height:54px">💾 保存題庫</button>
+          </div>
+        </div>
+        <p class="note" style="text-align:left;margin-top:8px">保存的題庫只存在主持人這台裝置的瀏覽器，下次開房可直接選用。瀏覽器容量有限（約數 MB），題庫太多或太大時請刪除舊的。</p>
+        <div id="saved-banks"></div>
+      </div>
+
       <div class="controls" id="host-controls"></div>
     </section>
 
@@ -325,6 +432,21 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
 /* ═══════════ 題庫（領導學筆記，與測驗平台一致：每主題 12 題） ═══════════ */
 var QUESTIONS = [{"id": "d01", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "下列何者屬於「部屬拒絕接受授權」的原因？", "options": ["權力慾望放不開", "企業發展尚未成熟", "恐懼犯錯", "屬員能力尚不足"], "correct": 2, "exp": "筆記條目 1：部屬拒絕接受授權的原因有缺乏激勵、有名無實（有責無權）、恐懼犯錯、慣於接受命令；其餘三項是主管不願授權的原因。"}, {"id": "d02", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "王經理事必躬親，覺得把權力交出去就沒了地位，什麼事都要自己核准。這屬於哪一種阻礙授權的因素？", "options": ["缺乏激勵", "權力慾望放不開", "有名無實", "慣於接受命令"], "correct": 1, "exp": "筆記條目 1：主管不願授權的原因包括屬員能力尚不足、權力慾望放不開、企業發展尚未成熟。王經理放不下權力，屬「權力慾望放不開」。"}, {"id": "d03", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "下列何者「不屬於」主管不願授權的原因？", "options": ["屬員能力尚不足", "權力慾望放不開", "企業發展尚未成熟", "恐懼犯錯"], "correct": 3, "exp": "筆記條目 1：主管不願授權是屬員能力尚不足、權力慾望放不開、企業發展尚未成熟；「恐懼犯錯」是部屬拒絕接受授權的原因。"}, {"id": "d04", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "小林被指派負責一個專案，出了事要他扛，但預算和人事他都無權決定，於是他不願接。依筆記，這是部屬拒絕授權的哪個原因？", "options": ["有名無實（有責無權）", "缺乏激勵", "慣於接受命令", "企業發展尚未成熟"], "correct": 0, "exp": "筆記條目 1：部屬拒絕接受授權的原因之一是「有名無實」，即有責任卻沒有相對應的權力。"}, {"id": "d05", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "下列何者「不屬於」筆記所列授權的好處？", "options": ["減輕高階主管負荷", "培育人才", "讓主管有更多機會事必躬親", "加速擴展企業版圖"], "correct": 2, "exp": "筆記條目 2 列出六項好處：減輕高階主管負荷、增加思考及策略規劃時間、培育人才、鼓勵員工勇於任事、加速擴展企業版圖、員工有成就感而留住好人才。事必躬親正與授權相反。"}, {"id": "d06", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "授權之後，總經理不再被日常庶務綁住，有更多時間思考市場布局與長期方向。這呼應授權的哪一項好處？", "options": ["員工有成就感，留住好人才", "增加高階主管思考及策略規劃的時間", "鼓勵員工勇於任事", "加速擴展企業版圖"], "correct": 1, "exp": "筆記條目 2：授權對主管的好處是「減負荷、重策略」——減輕負荷，並增加思考及策略規劃的時間。"}, {"id": "d07", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "員工因為被授權而有成就感，願意留在公司發展。依筆記，這對應授權的哪一項好處？", "options": ["加速擴展企業版圖", "培育人才", "員工有成就感，留住好人才", "減輕高階主管負荷"], "correct": 2, "exp": "筆記條目 2 第六項：員工有成就感，留住好人才——對組織而言是「擴版圖、留人才」。"}, {"id": "d08", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "小陳多年來習慣等主管下令才做事，主管想讓他自己決定，他反而渾身不自在。這屬於部屬拒絕授權的哪個原因？", "options": ["恐懼犯錯", "慣於接受命令", "有名無實", "屬員能力尚不足"], "correct": 1, "exp": "筆記條目 1：部屬拒絕接受授權的原因包括「慣於接受命令」——長期依賴指令，不習慣自行決策。"}, {"id": "d09", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "依筆記的記憶重點，阻礙授權的因素來自兩端，正確的說法是？", "options": ["主管不敢接、部屬不願給", "主管不願給、部屬不敢接", "阻礙只來自主管", "阻礙只來自部屬"], "correct": 1, "exp": "筆記條目 1 記憶重點：阻礙來自兩端——主管「不願給」、部屬「不敢接」。"}, {"id": "d10", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "一家新創公司制度還沒建立、業務也未上軌道，老闆不敢把權力放出去。依筆記，這屬於主管不願授權的哪個原因？", "options": ["企業發展尚未成熟", "缺乏激勵", "恐懼犯錯", "有名無實"], "correct": 0, "exp": "筆記條目 1：主管不願授權的原因之一是「企業發展尚未成熟」。"}, {"id": "d11", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "依筆記的記憶重點，授權對「組織」的好處是？", "options": ["減負荷、重策略", "育人才、有成就", "擴版圖、留人才", "以上皆非"], "correct": 2, "exp": "筆記條目 2 記憶重點：對主管是「減負荷、重策略」；對部屬是「育人才、有成就」；對組織是「擴版圖、留人才」。"}, {"id": "d12", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "主管授權後，員工開始主動承擔有挑戰性的任務，不再事事等指示。這呼應授權的哪一項好處？", "options": ["鼓勵員工勇於任事", "減輕高階主管負荷", "加速擴展企業版圖", "增加策略規劃時間"], "correct": 0, "exp": "筆記條目 2 第四項：鼓勵員工勇於任事。"}, {"id": "s01", "topic": "stress", "entry": "條目 3・工作壓力的過程", "stem": "依筆記，工作壓力的過程依序為何？", "options": ["感受到刺激 → 刺激出現 → 刺激威脅之認知 → 行為之反應", "刺激出現 → 感受到刺激 → 刺激威脅之認知 → 行為之反應", "刺激威脅之認知 → 刺激出現 → 感受到刺激 → 行為之反應", "刺激出現 → 刺激威脅之認知 → 感受到刺激 → 行為之反應"], "correct": 1, "exp": "筆記條目 3：刺激出現 → 感受到刺激 → 刺激威脅之認知（評估威脅程度）→ 行為之反應。"}, {"id": "s02", "topic": "stress", "entry": "條目 3・工作壓力的過程", "stem": "依筆記記憶重點，壓力不只取決於刺激本身，還取決於什麼？", "options": ["個人如何認知它", "主管的年資", "公司的規模", "薪資的高低"], "correct": 0, "exp": "筆記條目 3 記憶重點：壓力不只取決於刺激本身，也取決於個人如何認知它——所以過程中有「刺激威脅之認知」這一步。"}, {"id": "s03", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "一位主管同時被要求衝業績、又被要求大幅降成本，到底該優先做什麼、權責範圍在哪裡都說不清楚，他倍感壓力。依筆記，這是哪一種壓力因子？", "options": ["角色改變", "工作角色模糊", "失敗", "期望不實際"], "correct": 1, "exp": "筆記條目 4：管理者經常面臨的壓力因子第一項是「工作角色模糊」——角色與權責不清。"}, {"id": "s04", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "下列何者「不屬於」筆記所列管理者經常面臨的工作壓力因子？", "options": ["角色改變", "制定困難決策", "工作過重", "及時回饋、獎勵與肯定"], "correct": 3, "exp": "筆記條目 4 的壓力因子有：工作角色模糊、角色改變、制定困難決策、工作過重、期望不實際、期望不明確、失敗。「及時回饋」是條目 5 的壓力管理方法。"}, {"id": "s05", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "一位主管一人要做三個人的工作，上級訂的目標又遠超過現有資源能達成的程度。依筆記，他面臨的主要壓力因子是？", "options": ["期望不明確", "工作過重與期望不實際", "工作角色模糊", "失敗"], "correct": 1, "exp": "筆記條目 4：工作量超出負荷是「工作過重」；目標超出可達成程度是「期望不實際」，兩者都是管理者的壓力因子。"}, {"id": "s06", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "下列何者「不屬於」筆記「高績效、低壓力」的管理方法？", "options": ["給予適當工作量", "明確權責與目標", "加強雙向互動溝通", "加重工作量以激發潛能"], "correct": 3, "exp": "筆記條目 5 的六項方法：適當工作量、適時調整工作、及時回饋獎勵肯定、明確權責與目標、雙向互動溝通、及時支援部屬。加重工作量與「低壓力」背道而馳。"}, {"id": "s07", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "一位主管把大量工作交給能力很好的部屬，卻從不回饋、目標也講不清楚，部屬績效雖高但壓力爆表。依筆記，他至少漏做了哪兩件事？", "options": ["及時回饋、獎勵與肯定，以及明確權責與目標", "避免衝突之產生，以及化衝突為合作", "結合共同目標，以及建立制度", "留餘地，以及站穩立場"], "correct": 0, "exp": "筆記條目 5：高績效、低壓力需要及時回饋、獎勵與肯定，並明確權責與目標；其餘選項是組織衝突的處理方法與原則。"}, {"id": "s08", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "部屬執行任務卡關，主管即時出面協助、幫他解決難題。依筆記，這屬於哪一項壓力管理方法？", "options": ["適時調整部屬工作", "及時支援部屬，為其解決難題", "評估部屬，給予適當工作量", "加強雙向互動溝通"], "correct": 1, "exp": "筆記條目 5 第六項：及時支援部屬，為其解決難題。"}, {"id": "s09", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "依筆記，要給部屬「適當工作量」，前提是主管先做什麼？", "options": ["評估部屬", "給予獎勵", "調整目標", "加強溝通"], "correct": 0, "exp": "筆記條目 5 第一項寫的是「評估部屬，給予適當工作量」——先評估部屬能力與狀態，再決定工作量。"}, {"id": "s10", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "小張剛從資深工程師升任主管，從自己動手做變成帶人做事，一時適應不良、壓力很大。依筆記，這是哪一種壓力因子？", "options": ["工作角色模糊", "期望不明確", "角色改變", "工作過重"], "correct": 2, "exp": "筆記條目 4：職位或身分轉換帶來的適應壓力屬於「角色改變」。"}, {"id": "s11", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "主管交辦任務時沒說清楚希望做到什麼程度，部屬無所適從。依筆記，這屬於哪一種壓力因子？", "options": ["期望不實際", "期望不明確", "失敗", "制定困難決策"], "correct": 1, "exp": "筆記條目 4 同時列了「期望不實際」與「期望不明確」：前者是期望超出可達成程度，後者是期望本身沒講清楚。本題屬後者。"}, {"id": "s12", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "公司經營困難，主管必須在裁員與持續虧損之間做出抉擇，夜夜難眠。依筆記，這是哪一種壓力因子？", "options": ["制定困難決策", "角色改變", "溝通不良", "本位主義"], "correct": 0, "exp": "筆記條目 4：管理者的壓力因子包括「制定困難決策」；溝通不良與本位主義是組織衝突的起因。"}, {"id": "c01", "topic": "conflict", "entry": "條目 6・組織衝突之起因", "stem": "下列何者「不屬於」筆記所列組織衝突的起因？", "options": ["溝通不良", "本位主義", "資源分配不當", "及時回饋、獎勵與肯定"], "correct": 3, "exp": "筆記條目 6 的衝突起因：溝通不良、權力與利益遭受瓜分、主觀個人的差異、本位主義、職掌權責指揮制度未明確、資源分配不當。「及時回饋」是工作壓力的管理方法。"}, {"id": "c02", "topic": "conflict", "entry": "條目 6・組織衝突之起因", "stem": "各部門只顧自己部門的績效，互相推諉、不顧公司整體利益，衝突不斷。依筆記，這是哪一種衝突起因？", "options": ["主觀個人的差異", "本位主義", "權力與利益遭受瓜分", "制度系統未明確"], "correct": 1, "exp": "筆記條目 6：只站在自己單位立場、忽略整體，屬於「本位主義」。"}, {"id": "c03", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "衝突起因是「資源分配不當」，依筆記的對照記憶，對應的處理方法是？", "options": ["建立制度以期長治久安", "結合共同目標", "公司資源應合理配置", "個人方面的努力"], "correct": 2, "exp": "筆記條目 7 對照記憶：起因「資源分配不當」對應方法「公司資源應合理配置」。"}, {"id": "c04", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "衝突起因是「組織之職掌、權責、指揮等制度系統未明確」，依筆記的對照記憶，對應的處理方法是？", "options": ["公司資源應合理配置", "建立制度以期長治久安", "避免衝突之產生", "化衝突為合作"], "correct": 1, "exp": "筆記條目 7 對照記憶：「權責制度未明確」對應「建立制度以期長治久安」。"}, {"id": "c05", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "衝突起因是「本位主義」，依筆記的對照記憶，對應的處理方法是？", "options": ["結合共同目標", "避免衝突之產生", "個人方面的努力", "公司資源應合理配置"], "correct": 0, "exp": "筆記條目 7 對照記憶：「本位主義」對應「結合共同目標」——用共同目標超越部門立場。"}, {"id": "c06", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "下列何者「不屬於」筆記的衝突管理六大原則？", "options": ["注意問題癥結", "留餘地", "對人不對事", "同理心"], "correct": 2, "exp": "筆記條目 8 六大原則：注意問題癥結、留餘地、對事不對人、同理心、考量利害、站穩立場。是「對事不對人」，不是對人不對事。"}, {"id": "c07", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "主管在會議上指出方案的缺點與數據問題，但不批評提案者的人格與能力。依筆記，這符合哪一項衝突管理原則？", "options": ["站穩立場", "對事不對人", "考量利害", "注意問題癥結"], "correct": 1, "exp": "筆記條目 8：就事論事、不做人身攻擊，屬於「對事不對人」。"}, {"id": "c08", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "協調衝突時，主管不把話說死，給雙方留台階、保留日後合作的空間。依筆記，這是哪一項原則？", "options": ["同理心", "站穩立場", "留餘地", "注意問題癥結"], "correct": 2, "exp": "筆記條目 8 第二項：「留餘地」——不把話說死，保留轉圜空間。"}, {"id": "c09", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "處理衝突前，主管先站在對方的立場，理解對方的難處與感受。依筆記，這是哪一項原則？", "options": ["同理心", "考量利害", "留餘地", "站穩立場"], "correct": 0, "exp": "筆記條目 8 第四項：「同理心」——站在對方立場理解其處境。"}, {"id": "c10", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "下列何者「不屬於」筆記所列有效處理衝突的方法？", "options": ["化衝突為合作", "避免衝突之產生", "擴大衝突以施壓對方", "個人方面的努力"], "correct": 2, "exp": "筆記條目 7 的六種方法：避免衝突之產生、化衝突為合作、資源合理配置、結合共同目標、建立制度、個人方面的努力。擴大衝突不在其中。"}, {"id": "c11", "topic": "conflict", "entry": "條目 6・組織衝突之起因", "stem": "兩位主管為了爭奪同一筆預算與人事任命權而對立。依筆記，這是哪一種衝突起因？", "options": ["溝通不良", "權力與利益遭受瓜分", "主觀個人的差異", "資源分配不當"], "correct": 1, "exp": "筆記條目 6：爭奪權力與利益的分配，屬於「權力與利益遭受瓜分」；資源分配不當指的是分配方式不合理。"}, {"id": "c12", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "處理衝突時，主管一方面評估各種做法對雙方的得失，一方面不放棄自己的原則底線。依筆記，這同時符合哪兩項原則？", "options": ["注意問題癥結與留餘地", "考量利害與站穩立場", "同理心與對事不對人", "避免衝突與化衝突為合作"], "correct": 1, "exp": "筆記條目 8：評估得失是「考量利害」，守住原則是「站穩立場」；避免衝突與化衝突為合作是條目 7 的處理方法，不是六大原則。"}];
 var TOPIC_LABELS = { delegation:"授權", stress:"工作壓力", conflict:"組織衝突" };
+/* ═══════════ 內建常識題庫（12 題，不用解析，揭曉只顯示正解） ═══════════ */
+var COMMON_QUESTIONS = [
+  {id:"g01",stem:"台灣最高的山是哪一座？",options:["雪山","玉山","南湖大山","秀姑巒山"],correct:1},
+  {id:"g02",stem:"水的化學式是什麼？",options:["CO2","O2","H2O","NaCl"],correct:2},
+  {id:"g03",stem:"台灣最長的河流是哪一條？",options:["淡水河","高屏溪","大甲溪","濁水溪"],correct:3},
+  {id:"g04",stem:"地球上最大的海洋是哪一個？",options:["太平洋","大西洋","印度洋","北冰洋"],correct:0},
+  {id:"g05",stem:"人體最大的器官是什麼？",options:["肝臟","心臟","皮膚","肺臟"],correct:2},
+  {id:"g06",stem:"一打雞蛋有幾顆？",options:["10 顆","12 顆","14 顆","16 顆"],correct:1},
+  {id:"g07",stem:"彩虹通常分為幾種顏色？",options:["5 種","6 種","7 種","8 種"],correct:2},
+  {id:"g08",stem:"奧運會每幾年舉辦一次？",options:["2 年","3 年","4 年","5 年"],correct:2},
+  {id:"g09",stem:"光在真空中的速度約為每秒多少公里？",options:["3 萬公里","10 萬公里","30 萬公里","100 萬公里"],correct:2},
+  {id:"g10",stem:"台灣的法定貨幣單位是什麼？",options:["元","圓","円","兩"],correct:1},
+  {id:"g11",stem:"一年大約有幾週？",options:["48 週","50 週","52 週","54 週"],correct:2},
+  {id:"g12",stem:"哪一個行星被稱為「紅色行星」？",options:["金星","火星","木星","土星"],correct:1}
+];
 var MAX_PLAYERS = 30;
 var PEER_PREFIX = "dh-quiz-room-";
 var AVA_COLORS = ["#ffd23f","#ff8fab","#7dd3fc","#6ee7b7","#c4b5fd","#fca5a5","#fcd34d","#5eead4"];
@@ -418,6 +540,38 @@ function sortedBoard(players){
   });
 }
 
+
+function miniBoardHTML(board,myId){
+  if(!board||!board.length) return "";
+  var medals=["🥇","🥈","🥉"], top=board.slice(0,5), myIdx=-1;
+  board.forEach(function(p,i){ if(p.id===myId) myIdx=i; });
+  function row(p,i){
+    return '<li class="'+(p.id===myId?"me":"")+'"><span class="rank">'+(medals[i]||(i+1))+'</span>'
+      +'<span class="nm">'+esc(p.name)+(p.id===myId?'（你）':'')+(p.connected?"":'（離線）')+'</span>'
+      +'<span class="pts">'+p.score+'</span></li>';
+  }
+  var h='<div class="mini-board"><h3>🏆 目前排行榜</h3><ol>'+top.map(row).join("");
+  if(myIdx>=5) h+='<li class="ellipsis">⋯</li>'+row(board[myIdx],myIdx);
+  return h+"</ol></div>";
+}
+function readyHTML(st,myId,showBoard){
+  var first=st.qIndex===0;
+  var sec=Math.max(0,Math.ceil((st.readyRemainMs||0)/1000));
+  var h='<section class="section"><div class="ready">'
+    +'<div class="ready-kicker">'+(first?"GET READY":"NEXT QUESTION")+'</div>'
+    +'<h2>'+(first?"準備開始":"下一題準備開始")+'</h2>'
+    +'<div class="ready-progress">第 '+(st.qIndex+1)+' / '+st.total+' 題'+(st.bankLabel?'・'+esc(st.bankLabel):"")+'</div>'
+    +'<div class="ready-count" id="q-timer">'+sec+'</div>'
+    +'<div class="timerbar"><i id="q-bar" style="width:100%"></i></div>'
+    +'<p style="color:var(--muted);font-weight:700;margin:8px 0 0">倒數結束自動出題，請盯緊畫面搶答！</p>'
+    +'</div>';
+  if(showBoard){
+    var gains=null;
+    h+='<div class="ready-board"><h3>🏆 目前排行榜</h3>'+boardHTML(st.board,myId,gains)+'</div>';
+  }
+  return h+"</section>";
+}
+
 /* 倒數顯示（主持人與玩家共用，依剩餘毫秒本地推算） */
 var timerInt=null;
 function startCountdown(remainMs, durationMs, onZero){
@@ -438,7 +592,7 @@ function stopCountdown(){ if(timerInt){ clearInterval(timerInt); timerInt=null; 
 
 function questionHTML(state, opts){
   /* opts: {picked, reveal, myResult, hostShowAnswer} */
-  var q=state.question, shapes=["A","B","C","D"];
+  var q=state.question, shapes=["A","B","C","D","E","F"];
   var h='<section class="section">'
     +'<div class="q-head"><span class="q-progress">第 '+(state.qIndex+1)+' / '+state.total+' 題</span>'
     +'<span class="q-topic">'+esc(q.topicLabel)+'</span>'
@@ -464,11 +618,351 @@ function questionHTML(state, opts){
   if(state.phase==="question"){
     h+='<div class="answered-line" id="answered-line">已作答 <b id="answered-count">'+state.answeredCount+'</b> / '+state.playerCount+' 人</div>';
   }
-  if(state.phase==="reveal"){
-    h+='<div class="exp"><b>解析（'+esc(q.entry)+'）</b><br>'+esc(state.reveal.exp)+'</div>';
-  }
   return h+"</section>";
 }
+/* ═══════════ 主持人自訂題庫（上傳／貼上／保存） ═══════════ */
+var customQuestions=[], customErrors=[], customBankLabel="自訂題庫";
+var LS_BANKS_KEY="dh-custom-banks-v1";
+var SAMPLE_CUSTOM="題目：台灣最高的山是哪一座？\nA. 雪山\nB. 玉山\nC. 南湖大山\nD. 秀姑巒山\n答案：B\n\n題目：水的化學式是？\nA. CO2\nB. H2O\nC. O2\n答案：B\n\n題目：下列何者是哺乳類？\nA. 鯊魚\nB. 企鵝\nC. 海豚\nD. 章魚\n答案：C";
+
+function resolveAnswer(val,options){
+  if(typeof val==="number" && isFinite(val)){
+    var n=Math.floor(val);
+    return (n>=0&&n<options.length)?n:-1;
+  }
+  var t=String(val==null?"":val).trim();
+  if(!t) return -1;
+  var m=t.match(/^[（(]?([A-Fa-f])[)）.、:：]?$/);
+  if(m){
+    var idx=m[1].toUpperCase().charCodeAt(0)-65;
+    return idx<options.length?idx:-1;
+  }
+  for(var i=0;i<options.length;i++){
+    if(String(options[i]).trim().toLowerCase()===t.toLowerCase()) return i;
+  }
+  if(/^[1-6]$/.test(t)){
+    var k=Number(t)-1;
+    return k<options.length?k:-1;
+  }
+  return -1;
+}
+function validateCustomQuestion(raw,label){
+  var stem=String(raw.stem||"").trim();
+  var options=(raw.options||[]).map(function(o){return String(o==null?"":o).trim();});
+  while(options.length&&options[options.length-1]==="") options.pop();
+  if(!stem) return {error:label+"：缺少題目文字"};
+  if(options.length<2) return {error:label+"：選項少於 2 個（目前 "+options.length+" 個），至少需要 A、B 兩個選項"};
+  if(options.length>6) return {error:label+"：選項超過 6 個（目前 "+options.length+" 個），最多 A–F"};
+  for(var i=0;i<options.length;i++){
+    if(!options[i]) return {error:label+"：選項 "+"ABCDEF"[i]+" 是空的"};
+  }
+  if(raw.correct==null||String(raw.correct).trim()==="") return {error:label+"：缺少「答案」一行"};
+  var correct=resolveAnswer(raw.correct,options);
+  if(correct<0) return {error:label+"：答案「"+String(raw.correct).trim()+"」對不上任何選項（請填 A–"+"ABCDEF"[options.length-1]+" 或正確選項的文字）"};
+  return {q:{stem:stem,options:options,correct:correct,
+    topicLabel:String(raw.topicLabel||"自訂題庫").trim()||"自訂題庫",entry:""}};
+}
+
+function parseTextQuestions(text){
+  var lines=String(text).split(/\r?\n/), questions=[], errors=[], block=null, qNo=0;
+  function newBlock(lineNo){ return {startLine:lineNo,stem:"",opts:[],answer:null,answerLine:0,topicLabel:"",extra:[]}; }
+  function flush(){
+    if(!block) return;
+    var has=block.stem||block.opts.length||block.answer!=null;
+    if(has){
+      qNo++;
+      var label="第 "+qNo+" 題（第 "+block.startLine+" 行起）";
+      block.extra.forEach(function(e){ errors.push(label+"："+e); });
+      var letters=block.opts.map(function(o){return o.letter;});
+      var dup=letters.filter(function(l,i){return letters.indexOf(l)!==i;});
+      if(dup.length){
+        errors.push(label+"：選項 "+dup[0]+" 重複出現，這題已略過");
+      }else{
+        var sorted=block.opts.slice().sort(function(a,b){return a.letter<b.letter?-1:1;});
+        var opts=sorted.map(function(o){return o.text;});
+        var ans=block.answer;
+        /* 答案填字母時，依實際出現的選項字母對應（容忍跳號） */
+        if(ans!=null){
+          var lm=String(ans).trim().match(/^[（(]?([A-Fa-f])[)）.、:：]?$/);
+          if(lm){
+            var pos=sorted.map(function(o){return o.letter;}).indexOf(lm[1].toUpperCase());
+            ans=pos>=0?pos:"__no_such_option__";
+          }
+        }
+        var r=validateCustomQuestion({stem:block.stem,options:opts,correct:ans,topicLabel:block.topicLabel},label);
+        if(r.error) errors.push(r.error+"，這題已略過"); else questions.push(r.q);
+      }
+    }
+    block=null;
+  }
+  lines.forEach(function(rawLine,i){
+    var line=rawLine.trim(), lineNo=i+1;
+    if(!line){ flush(); return; }
+    var m;
+    if(m=line.match(/^(?:題目|題|Q|Question)\s*[:：]\s*(.*)$/i)){
+      if(block&&(block.opts.length||block.answer!=null)) flush();
+      if(!block) block=newBlock(lineNo);
+      if(block.stem) block.extra.push("第 "+lineNo+" 行重複寫了題目，已用後者");
+      block.stem=m[1].trim();
+      return;
+    }
+    if(!block) block=newBlock(lineNo);
+    if(/^(?:解析|說明|Explanation)\s*[:：]/i.test(line)) return; /* 解析行容忍忽略 */
+    if(m=line.match(/^(?:答案|正解|正確答案|Answer)\s*[:：]\s*(.*)$/i)){
+      block.answer=m[1].trim(); block.answerLine=lineNo; return;
+    }
+    if(m=line.match(/^(?:分類|主題|Topic)\s*[:：]\s*(.*)$/i)){
+      block.topicLabel=m[1].trim(); return;
+    }
+    if(m=line.match(/^[（(]([A-Fa-f])[)）]\s*(.+)$/)||line.match(/^([A-Fa-f])\s*[.、)）:：]\s*(.+)$/)){
+      block.opts.push({letter:m[1].toUpperCase(),text:m[2].trim(),line:lineNo}); return;
+    }
+    if(!block.stem){ block.stem=line; return; }
+    if(!block.opts.length&&block.answer==null){ block.stem+=" "+line; return; }
+    block.extra.push("第 "+lineNo+" 行看不懂格式：「"+line.slice(0,40)+"」");
+  });
+  flush();
+  return {questions:questions,errors:errors};
+}
+
+function parseCSVRows(text){
+  var rows=[],row=[],cell="",inQ=false,line=1,rowLine=1;
+  var src=String(text).replace(/^\uFEFF/,"");
+  for(var i=0;i<src.length;i++){
+    var c=src[i];
+    if(inQ){
+      if(c==='"'){
+        if(src[i+1]==='"'){ cell+='"'; i++; } else inQ=false;
+      }else{ if(c==="\n") line++; cell+=c; }
+    }else if(c==='"'&&cell===""){ inQ=true; }
+    else if(c===","){ row.push(cell); cell=""; }
+    else if(c==="\n"||c==="\r"){
+      if(c==="\r"&&src[i+1]==="\n") i++;
+      row.push(cell); cell="";
+      rows.push({cells:row,line:rowLine}); row=[]; line++; rowLine=line;
+    }else cell+=c;
+  }
+  if(cell!==""||row.length){ row.push(cell); rows.push({cells:row,line:rowLine}); }
+  return rows.filter(function(r){ return r.cells.some(function(c){return String(c).trim()!=="";}); });
+}
+function parseCSVQuestions(text){
+  var rows=parseCSVRows(text), questions=[], errors=[];
+  if(rows.length&&/題目|stem|question/i.test(rows[0].cells[0]||"")&&/選項|option|choice/i.test(rows[0].cells[1]||"")){
+    rows=rows.slice(1);
+  }
+  rows.forEach(function(r,idx){
+    var cells=r.cells.map(function(c){return String(c).trim();});
+    var label="第 "+(idx+1)+" 題（CSV 第 "+r.line+" 列）";
+    if(cells.length<4){
+      errors.push(label+"：欄位太少，需要「題目,選項A,選項B,…,答案」至少 4 欄，這題已略過"); return;
+    }
+    var answerIdx=-1, i;
+    for(i=3;i<=Math.min(7,cells.length-1);i++){
+      if(/^[A-Fa-f]$/.test(cells[i])&&(cells[i].toUpperCase().charCodeAt(0)-65)<i-1&&i>=cells.length-2){
+        answerIdx=i; break;
+      }
+    }
+    if(answerIdx<0){
+      var last=cells.length-1;
+      if(resolveAnswer(cells[last],cells.slice(1,last))>=0) answerIdx=last;
+      else if(last>=4&&resolveAnswer(cells[last-1],cells.slice(1,last-1))>=0) answerIdx=last-1;
+    }
+    if(answerIdx<0){
+      errors.push(label+"：找不到答案欄（最後一欄應填 A/B/C/D 或正確選項文字），這題已略過"); return;
+    }
+    var res=validateCustomQuestion({stem:cells[0],options:cells.slice(1,answerIdx),correct:cells[answerIdx]},label);
+    if(res.error) errors.push(res.error+"，這題已略過"); else questions.push(res.q);
+  });
+  return {questions:questions,errors:errors};
+}
+
+function parseJSONQuestions(text){
+  var data;
+  try{ data=JSON.parse(text); }
+  catch(e){ return {questions:[],errors:["JSON 格式錯誤："+e.message]}; }
+  var arr=Array.isArray(data)?data:(data.questions||data.items||null);
+  if(!Array.isArray(arr)) return {questions:[],errors:["JSON 需要是題目陣列，或含有 questions 陣列的物件"]};
+  var questions=[],errors=[];
+  arr.forEach(function(item,idx){
+    var label="第 "+(idx+1)+" 題（JSON 第 "+(idx+1)+" 筆）";
+    if(!item||typeof item!=="object"){ errors.push(label+"：不是有效的題目物件，這題已略過"); return; }
+    var opts=item.options||item.choices||item["選項"]||[];
+    if(opts&&!Array.isArray(opts)&&typeof opts==="object"){
+      opts=Object.keys(opts).sort().map(function(k){return opts[k];});
+    }
+    var correct=item.correct!=null?item.correct:(item.answer!=null?item.answer:
+      (item["答案"]!=null?item["答案"]:item.correctIndex));
+    var res=validateCustomQuestion({
+      stem:item.stem||item.question||item["題目"]||item.title||"",
+      options:opts,correct:correct,
+      topicLabel:item.topic||item["主題"]||item["分類"]||"自訂題庫"
+    },label);
+    if(res.error) errors.push(res.error+"，這題已略過"); else questions.push(res.q);
+  });
+  return {questions:questions,errors:errors};
+}
+
+function detectCustomFormat(text,hint){
+  if(hint) return hint;
+  var t=String(text).trim();
+  if(t.charAt(0)==="["||t.charAt(0)==="{") return "json";
+  if(/(^|\n)\s*(題目|題)\s*[:：]/.test(t)||/(^|\n)\s*[A-Fa-f]\s*[.、)）:：]/.test(t)) return "text";
+  var firstLines=t.split(/\r?\n/).filter(function(l){return l.trim();}).slice(0,5);
+  var csvLike=firstLines.filter(function(l){return (l.match(/,/g)||[]).length>=3;}).length;
+  if(csvLike>=Math.max(1,Math.ceil(firstLines.length/2))) return "csv";
+  return "text";
+}
+function parseCustomInput(text,hint){
+  var t=String(text||"");
+  if(!t.trim()){
+    customQuestions=[]; customErrors=[];
+  }else{
+    var fmt=detectCustomFormat(t,hint), r;
+    if(fmt==="json") r=parseJSONQuestions(t);
+    else if(fmt==="csv") r=parseCSVQuestions(t);
+    else r=parseTextQuestions(t);
+    customQuestions=r.questions; customErrors=r.errors;
+  }
+  renderCustomPreview();
+  updateCountOptions();
+  if(host&&(host.phase==="lobby"||host.phase==="finished")) renderHost(hostPublicState());
+}
+function questionsToText(qs){
+  return qs.map(function(q){
+    var lines=["題目："+q.stem];
+    q.options.forEach(function(o,i){ lines.push("ABCDEF"[i]+". "+o); });
+    lines.push("答案："+"ABCDEF"[q.correct]);
+    return lines.join("\n");
+  }).join("\n\n");
+}
+function renderCustomPreview(){
+  var box=$("custom-parse-result"), prev=$("custom-preview"), h="";
+  if(customErrors.length){
+    h+='<div class="parse-errors"><b>⚠️ 有 '+customErrors.length+' 處格式問題</b>（有問題的題目已略過，其餘可正常使用）：<ul>'
+      +customErrors.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+"</ul></div>";
+  }
+  if(customQuestions.length){
+    h+='<div class="parse-ok">✅ 題庫預覽：共 '+customQuestions.length+' 題可用'
+      +(customErrors.length?"（另有問題題目已略過，見上方）":"")+'。確認無誤後選題數，按「開始遊戲」。</div>';
+  }else if($("custom-text").value.trim()&&!customErrors.length){
+    h+='<div class="parse-errors">⚠️ 沒有解析出任何題目，請對照上方格式範例檢查。</div>';
+  }
+  box.innerHTML=h;
+  if(!customQuestions.length){ prev.innerHTML=""; return; }
+  prev.innerHTML='<div class="preview-list">'+customQuestions.map(function(q,i){
+    return '<div class="preview-item"><div class="preview-head">'
+      +'<span class="stem">'+(i+1)+'. '+esc(q.stem)+'</span>'
+      +'<button class="kick" data-del-custom="'+i+'" title="刪除這題" aria-label="刪除第 '+(i+1)+' 題">✕</button></div>'
+      +'<div class="opts">'+q.options.map(function(o,j){
+          return '<span class="'+(j===q.correct?"ans":"")+'">'+"ABCDEF"[j]+'. '+esc(o)+(j===q.correct?" ✓":"")+'</span>';
+        }).join("　")+'</div></div>';
+  }).join("")+"</div>";
+  prev.querySelectorAll("[data-del-custom]").forEach(function(btn){
+    btn.onclick=function(){
+      customQuestions.splice(Number(btn.getAttribute("data-del-custom")),1);
+      $("custom-text").value=questionsToText(customQuestions);
+      renderCustomPreview(); updateCountOptions();
+      if(host&&(host.phase==="lobby"||host.phase==="finished")) renderHost(hostPublicState());
+      toast("已刪除該題，剩 "+customQuestions.length+" 題");
+    };
+  });
+}
+
+/* 保存的題庫（主持人瀏覽器 localStorage） */
+function loadSavedBanks(){
+  try{
+    var raw=localStorage.getItem(LS_BANKS_KEY);
+    var arr=raw?JSON.parse(raw):[];
+    return Array.isArray(arr)?arr.filter(function(b){return b&&b.name&&Array.isArray(b.questions);}):[];
+  }catch(e){ return []; }
+}
+function renderSavedBanks(){
+  var banks=loadSavedBanks(), box=$("saved-banks");
+  if(!banks.length){
+    box.innerHTML='<p class="note" style="text-align:left;margin-top:10px">尚未保存任何題庫。</p>';
+    return;
+  }
+  var kb=Math.max(1,Math.round(JSON.stringify(banks).length/1024));
+  box.innerHTML='<label class="f" style="margin-top:14px">已保存的題庫（'+banks.length+' 個，約 '+kb+' KB）</label>'
+    +'<div class="saved-list">'+banks.map(function(b){
+      return '<div class="saved-item"><span class="nm">'+esc(b.name)+'</span>'
+        +'<span class="meta">'+b.questions.length+' 題</span>'
+        +'<button class="btn btn-yellow btn-sm" data-load-bank="'+esc(b.name)+'">載入使用</button>'
+        +'<button class="btn btn-ghost btn-sm" data-del-bank="'+esc(b.name)+'">刪除</button></div>';
+    }).join("")+"</div>";
+  box.querySelectorAll("[data-load-bank]").forEach(function(btn){
+    btn.onclick=function(){ loadSavedBank(btn.getAttribute("data-load-bank")); };
+  });
+  box.querySelectorAll("[data-del-bank]").forEach(function(btn){
+    btn.onclick=function(){
+      var name=btn.getAttribute("data-del-bank");
+      var banks2=loadSavedBanks().filter(function(b){return b.name!==name;});
+      try{ localStorage.setItem(LS_BANKS_KEY,JSON.stringify(banks2)); }catch(e){}
+      renderSavedBanks(); toast("已刪除題庫「"+name+"」");
+    };
+  });
+}
+function loadSavedBank(name){
+  var bank=loadSavedBanks().filter(function(b){return b.name===name;})[0];
+  if(!bank){ toast("找不到這個題庫"); return; }
+  var qs=[],errs=[];
+  bank.questions.forEach(function(raw,i){
+    var r=validateCustomQuestion(raw,"第 "+(i+1)+" 題");
+    if(r.error) errs.push(r.error); else qs.push(r.q);
+  });
+  customQuestions=qs; customErrors=errs; customBankLabel=name;
+  $("custom-bank-name").value=name;
+  $("custom-text").value=questionsToText(qs);
+  $("custom-file-name").textContent="";
+  renderCustomPreview(); updateCountOptions();
+  if(host&&(host.phase==="lobby"||host.phase==="finished")) renderHost(hostPublicState());
+  toast("已載入題庫「"+name+"」（"+qs.length+" 題）");
+}
+function saveCurrentBank(){
+  if(!customQuestions.length){ toast("還沒有可保存的題目，請先貼上或上傳題庫"); return; }
+  var name=$("custom-bank-name").value.trim()||("自訂題庫 "+new Date().toLocaleDateString("zh-TW"));
+  var banks=loadSavedBanks().filter(function(b){return b.name!==name;});
+  banks.unshift({name:name,savedAt:Date.now(),questions:customQuestions});
+  try{
+    localStorage.setItem(LS_BANKS_KEY,JSON.stringify(banks));
+  }catch(e){
+    toast("保存失敗：瀏覽器容量不足，請刪除舊題庫後再試");
+    return;
+  }
+  customBankLabel=name;
+  $("custom-bank-name").value=name;
+  renderSavedBanks();
+  toast("題庫「"+name+"」已保存（"+customQuestions.length+" 題），下次開房可直接載入");
+}
+
+/* 題數選項依題庫大小調整 */
+function currentPoolSize(){
+  if($("set-source").value==="custom") return customQuestions.length;
+  if($("set-source").value==="common") return COMMON_QUESTIONS.length;
+  var topic=$("set-topic").value;
+  return QUESTIONS.filter(function(q){return topic==="all"||q.topic===topic;}).length;
+}
+function updateCountOptions(){
+  var sel=$("set-count"), prev=sel.value, size=currentPoolSize(), vals=[];
+  [5,10,15,20].forEach(function(n){ if(n<size) vals.push(n); });
+  if(size>0) vals.push(size);
+  if(!vals.length){
+    sel.innerHTML='<option value="0">尚無題目</option>'; sel.disabled=true; return;
+  }
+  sel.disabled=false;
+  sel.innerHTML=vals.map(function(n){
+    return '<option value="'+n+'">'+(n===size?("全部・"+n+" 題"):(n+" 題"))+"</option>";
+  }).join("");
+  sel.value=vals.indexOf(Number(prev))>=0?prev:String(vals[Math.min(1,vals.length-1)]);
+}
+function applySourceUI(){
+  var source=$("set-source").value;
+  $("custom-panel").classList.toggle("hidden",source!=="custom");
+  $("wrap-topic").classList.toggle("hidden",source!=="builtin");
+  updateCountOptions();
+  if(host&&(host.phase==="lobby"||host.phase==="finished")) renderHost(hostPublicState());
+}
+
 /* ═══════════ 主持人端（星狀拓撲中心） ═══════════ */
 var host=null;
 function newHostState(){
@@ -476,6 +970,7 @@ function newHostState(){
     peer:null, code:"", players:new Map(), /* token -> player */
     phase:"lobby", deck:[], qIndex:-1, current:null,
     qStartAt:0, durationMs:20000, answers:new Map(), revealData:null,
+    readyEndsAt:0, readyDurationMs:0, bankLabel:"", shuffleOptions:true,
     timer:null, simTimers:[], pingInt:null, seq:0
   };
 }
@@ -488,7 +983,9 @@ function hostPublicState(){
     type:"state", phase:host.phase, qIndex:host.qIndex, total:host.deck.length,
     playerCount:hostConnected().length,
     answeredCount:host.answers.size,
-    board:sortedBoard(players),
+    board:sortedBoard(players), bankLabel:host.bankLabel,
+    readyDurationMs:host.readyDurationMs,
+    readyRemainMs:host.phase==="ready"?Math.max(0,host.readyEndsAt-Date.now()):0,
     players:players.map(function(p){
       return {id:p.id,name:p.name,score:p.score,correctCount:p.correctCount,connected:p.connected,answered:host.answers.has(p.id)};
     })
@@ -496,7 +993,7 @@ function hostPublicState(){
   if(host.current && (host.phase==="question"||host.phase==="reveal")){
     st.question={
       stem:host.current.stem, options:host.current.options,
-      topicLabel:TOPIC_LABELS[host.current.topic], entry:host.current.entry
+      topicLabel:host.current.topicLabel||TOPIC_LABELS[host.current.topic]||"題目", entry:host.current.entry||"" 
     };
     st.durationMs=host.durationMs;
     st.remainMs=host.phase==="question"?Math.max(0,host.qStartAt+host.durationMs-Date.now()):0;
@@ -519,7 +1016,10 @@ function hostBroadcastProgress(){
     if(p.conn && p.conn.open){ try{ p.conn.send(msg); }catch(e){} }
   });
   var c=$("answered-count"); if(c) c.textContent=host.answers.size;
-  renderHostRoster(hostPublicState());
+  var st=hostPublicState();
+  renderHostRoster(st);
+  var mini=$("host-mini-board"); if(mini) mini.innerHTML=miniBoardHTML(st.board,null);
+  $("host-board").innerHTML=boardHTML(st.board,null,null);
 }
 
 function startHosting(){
@@ -530,6 +1030,7 @@ function startHosting(){
   }
   host=newHostState();
   showScreen("host");
+  applySourceUI(); renderSavedBanks();
   setHostConn("warn","建立房間中…");
   $("host-code").textContent="------";
   renderHost(hostPublicState());
@@ -645,7 +1146,7 @@ function applyAnswer(p,choice,qIndex){
   if(qIndex!==host.qIndex) return;
   if(host.answers.has(p.id)) return;
   choice=Number(choice);
-  if(!(choice>=0&&choice<=3)) return;
+  if(!(choice>=0&&choice<host.current.options.length)) return;
   var elapsed=Date.now()-host.qStartAt;
   if(elapsed>host.durationMs+1500) return;
   var correct=choice===host.current.correct;
@@ -667,28 +1168,67 @@ function maybeRevealEarly(){
 
 /* ── 主持流程 ── */
 function hostStartGame(){
-  var topic=$("set-topic").value;
+  var source=$("set-source").value;
   var count=Number($("set-count").value);
   host.durationMs=Number($("set-seconds").value)*1000;
-  var pool=QUESTIONS.filter(function(q){ return topic==="all"||q.topic===topic; });
-  host.deck=shuffle(pool).slice(0,Math.min(count,pool.length));
+  host.shuffleOptions=$("set-shuffle").checked;
+  var pool;
+  if(source==="custom"){
+    if(!customQuestions.length){ toast("請先貼上或上傳自訂題目，再開始遊戲"); return; }
+    host.bankLabel=customBankLabel||"自訂題庫";
+    pool=customQuestions.map(function(q){
+      return {stem:q.stem,options:q.options,correct:q.correct,
+        topicLabel:(q.topicLabel&&q.topicLabel!=="自訂題庫")?q.topicLabel:host.bankLabel,entry:""};
+    });
+  }else if(source==="common"){
+    host.bankLabel="常識題庫";
+    pool=COMMON_QUESTIONS.map(function(q){
+      return {stem:q.stem,options:q.options,correct:q.correct,topicLabel:"常識",entry:""};
+    });
+  }else{
+    var topic=$("set-topic").value;
+    pool=QUESTIONS.filter(function(q){ return topic==="all"||q.topic===topic; })
+      .map(function(q){ return {stem:q.stem,options:q.options,correct:q.correct,
+        topicLabel:TOPIC_LABELS[q.topic],entry:q.entry}; });
+    host.bankLabel=topic==="all"?"領導學・綜合":"領導學・"+TOPIC_LABELS[topic];
+  }
+  if(host.shuffleOptions) pool=shuffle(pool);
+  host.deck=pool.slice(0,Math.min(count||pool.length,pool.length));
   host.qIndex=-1;
-  hostNextQuestion();
+  hostPrepareNext();
 }
-function hostNextQuestion(){
-  clearTimeout(host.timer); clearSimTimers();
+function hostPrepareNext(){
+  clearTimeout(host.timer); clearSimTimers(); stopCountdown();
   host.qIndex++;
   if(host.qIndex>=host.deck.length){ hostFinish(); return; }
   var raw=host.deck[host.qIndex];
-  var order=shuffle([0,1,2,3]);
+  var order=host.shuffleOptions?shuffle(raw.options.map(function(_,i){return i;}))
+                               :raw.options.map(function(_,i){return i;});
   host.current={
-    stem:raw.stem, topic:raw.topic, entry:raw.entry, exp:raw.exp,
+    stem:raw.stem, topicLabel:raw.topicLabel, entry:raw.entry||"",
     options:order.map(function(i){return raw.options[i];}),
     correct:order.indexOf(raw.correct)
   };
   host.answers=new Map();
   host.revealData=null;
+  var readySec=Number($("set-ready-seconds").value)||0;
+  if(readySec>0){
+    host.phase="ready";
+    host.readyDurationMs=readySec*1000;
+    host.readyEndsAt=Date.now()+host.readyDurationMs;
+    hostBroadcast();
+    beep(660,.14,"triangle"); beep(880,.16,"triangle",.15);
+    startCountdown(host.readyDurationMs,host.readyDurationMs,null);
+    host.timer=setTimeout(function(){ if(host&&host.phase==="ready") hostBeginQuestion(); },host.readyDurationMs);
+  }else{
+    hostBeginQuestion();
+  }
+}
+function hostBeginQuestion(){
+  if(!host||!host.current) return;
+  clearTimeout(host.timer); clearSimTimers();
   host.phase="question";
+  host.readyEndsAt=0;
   host.qStartAt=Date.now();
   hostBroadcast();
   sndQuestion();
@@ -696,6 +1236,7 @@ function hostNextQuestion(){
   host.timer=setTimeout(function(){ if(host.phase==="question") hostReveal(); },host.durationMs);
   scheduleSimAnswers();
 }
+function hostNextQuestion(){ hostPrepareNext(); }
 function hostReveal(){
   if(host.phase!=="question") return;
   clearTimeout(host.timer); clearSimTimers(); stopCountdown();
@@ -706,7 +1247,7 @@ function hostReveal(){
     results[p.id]=a?{choice:a.choice,correct:a.correct,points:a.points,elapsed:a.elapsed}
                    :{choice:null,correct:false,points:0,elapsed:null};
   });
-  host.revealData={correct:host.current.correct,exp:host.current.exp,results:results};
+  host.revealData={correct:host.current.correct,results:results};
   hostBroadcast();
   beep(660,.15,"triangle"); beep(880,.2,"triangle",.14);
 }
@@ -719,7 +1260,7 @@ function hostFinish(){
 function hostResetScores(toLobby){
   hostPlayers().forEach(function(p){ p.score=0; p.correctCount=0; p.totalTime=0; });
   clearTimeout(host.timer); clearSimTimers(); stopCountdown();
-  host.phase="lobby"; host.deck=[]; host.qIndex=-1; host.current=null;
+  host.phase="lobby"; host.deck=[]; host.qIndex=-1; host.current=null; host.readyEndsAt=0;
   host.answers=new Map(); host.revealData=null;
   hostBroadcast();
   toast("分數已重置，可以再來一局");
@@ -775,7 +1316,7 @@ function scheduleSimAnswers(){
     var delay=1200+Math.random()*Math.min(9000,host.durationMs*0.55);
     var t=setTimeout(function(){
       if(!host||host.phase!=="question") return;
-      var choice=Math.random()<0.65?host.current.correct:Math.floor(Math.random()*4);
+      var choice=Math.random()<0.65?host.current.correct:Math.floor(Math.random()*host.current.options.length);
       applyAnswer(p,choice,host.qIndex);
     },delay);
     host.simTimers.push(t);
@@ -796,22 +1337,32 @@ function renderHost(st){
     gains={}; Object.keys(st.reveal.results).forEach(function(id){ gains[id]=st.reveal.results[id].points; });
   }
   $("host-board").innerHTML=boardHTML(st.board,null,gains);
-  var g=$("host-game"), settingsLocked=(st.phase==="question"||st.phase==="reveal");
-  ["set-topic","set-count","set-seconds"].forEach(function(id){ $(id).disabled=settingsLocked; });
+  var g=$("host-game"), settingsLocked=(st.phase==="question"||st.phase==="reveal"||st.phase==="ready");
+  ["set-source","set-topic","set-count","set-seconds","set-ready-seconds","set-shuffle"].forEach(function(id){ $(id).disabled=settingsLocked; });
+  ["custom-text","custom-file","custom-bank-name","btn-custom-sample","btn-custom-clear","btn-save-bank"].forEach(function(id){
+    var el=$(id); if(el) el.disabled=settingsLocked;
+  });
+  document.querySelectorAll("#saved-banks button,#custom-preview button").forEach(function(el){
+    el.disabled=settingsLocked;
+  });
 
   if(st.phase==="lobby"){
     g.innerHTML='<section class="section"><div class="waiting"><span class="big bounce">🎤</span>'
       +'<h2>'+(st.players.length?"玩家到齊就可以開始！":"等待好友加入…")+'</h2>'
-      +'<p>目前 '+st.players.length+' / 30 人。把房間代碼 <b>'+esc(host.code)+'</b> 傳給好友，<br>選好主題和題數後按「開始遊戲」。</p></div></section>';
+      +'<p>目前 '+st.players.length+' / 30 人。把房間代碼 <b>'+esc(host.code)+'</b> 傳給好友，<br>選好題庫和題數後按「開始遊戲」。</p></div></section>';
     stopCountdown();
+  } else if(st.phase==="ready"){
+    g.innerHTML=readyHTML(st,null,true);
+    startCountdown(st.readyRemainMs,st.readyDurationMs,null);
   } else if(st.phase==="question"||st.phase==="reveal"){
     var showAns=$("set-show-answer").checked && st.phase==="question";
-    g.innerHTML=questionHTML(st,{clickable:false,hostShowAnswer:showAns,hostCorrect:host.current?host.current.correct:null,picked:null});
+    g.innerHTML=questionHTML(st,{clickable:false,hostShowAnswer:showAns,hostCorrect:host.current?host.current.correct:null,picked:null})
+      +(st.phase==="question"?'<section class="section" style="padding-top:4px" id="host-mini-board">'+miniBoardHTML(st.board,null)+"</section>":"");
     if(st.phase==="reveal"){
       var correctNames=st.board.filter(function(p){return st.reveal.results[p.id]&&st.reveal.results[p.id].correct;})
         .map(function(p){return p.name;});
       g.innerHTML='<section class="section" style="padding-bottom:4px"><div class="result-banner good" style="margin:0">'
-        +'<div class="big">✅ 正確答案：'+ "ABCD"[st.reveal.correct] +'</div>'
+        +'<div class="big">✅ 正確答案：'+ "ABCDEF"[st.reveal.correct] +'. '+esc(st.question.options[st.reveal.correct])+'</div>'
         +'<div style="font-weight:700;margin-top:4px">'+(correctNames.length?("答對："+esc(correctNames.join("、"))):"這題沒有人答對")+'</div></div></section>'+g.innerHTML;
     }
   } else if(st.phase==="finished"){
@@ -826,7 +1377,13 @@ function renderHost(st){
 function renderHostControls(st){
   var c=$("host-controls"), h="";
   if(st.phase==="lobby"){
-    h='<button class="btn btn-coral" id="ctl-start" '+(st.players.length?"":"disabled")+'>▶ 開始遊戲'+(st.players.length?"（"+st.players.length+" 人）":"（等玩家加入）")+'</button>';
+    var poolSize=currentPoolSize(), canStart=st.players.length>0&&poolSize>0;
+    h='<button class="btn btn-coral" id="ctl-start" '+(canStart?"":"disabled")+'>▶ 開始遊戲'
+      +(!st.players.length?"（等玩家加入）":!poolSize?"（先上傳自訂題目）":"（"+st.players.length+" 人・"+Math.min(Number($("set-count").value)||poolSize,poolSize)+" 題）")
+      +'</button>';
+  } else if(st.phase==="ready"){
+    h='<button class="btn btn-coral" id="ctl-skip-ready">▶ 立即開始'+(st.qIndex===0?"第一題":"下一題")+'</button>'
+     +'<button class="btn btn-ghost" id="ctl-end">結束遊戲</button>';
   } else if(st.phase==="question"){
     h='<button class="btn btn-yellow" id="ctl-reveal">⏰ 立即揭曉</button>'
      +'<button class="btn btn-ghost" id="ctl-end">結束遊戲</button>';
@@ -840,6 +1397,7 @@ function renderHostControls(st){
   c.innerHTML=h;
   var b;
   if(b=$("ctl-start")) b.onclick=hostStartGame;
+  if(b=$("ctl-skip-ready")) b.onclick=hostBeginQuestion;
   if(b=$("ctl-reveal")) b.onclick=hostReveal;
   if(b=$("ctl-next")) b.onclick=hostNextQuestion;
   if(b=$("ctl-end")) b.onclick=hostFinish;
@@ -969,6 +1527,10 @@ function playerOnMessage(msg){
     var prevPhase=player.state?player.state.phase:null;
     var prevQ=player.state?player.state.qIndex:-1;
     player.state=msg;
+    if(msg.phase==="ready"&&prevPhase!=="ready"){
+      player.picked=null; player.pickedQ=-1;
+      beep(660,.14,"triangle"); beep(880,.16,"triangle",.15);
+    }
     if(msg.phase==="question"&&(prevPhase!=="question"||prevQ!==msg.qIndex)){
       player.picked=null; player.pickedQ=-1; sndQuestion();
     }
@@ -1069,12 +1631,16 @@ function renderPlayer(){
     main.innerHTML='<section class="section"><div class="waiting"><span class="big bounce">⏳</span>'
       +'<h2>已加入房間 '+esc(player.code)+'</h2>'
       +'<p>目前 '+st.players.length+' 人加入，等待主持人開始出題。<br>題目一出現就搶答，越快分數越高！</p></div></section>'+statusHTML;
+  } else if(st.phase==="ready"){
+    main.innerHTML=readyHTML(st,player.id,true);
+    startCountdown(st.readyRemainMs,st.readyDurationMs,null);
   } else if(st.phase==="question"){
     var picked=(player.pickedQ===st.qIndex)?player.picked:null;
     main.innerHTML=(picked!=null
       ?'<div class="result-banner good" style="margin-bottom:16px"><div class="big">✅ 答案已送出</div><div style="font-weight:700">等待其他人作答與揭曉…</div></div>'
       :"")
       +questionHTML(st,{clickable:picked==null,picked:picked})
+      +'<section class="section" style="padding-top:4px">'+miniBoardHTML(st.board,player.id)+"</section>"
       +statusHTML;
     main.querySelectorAll("[data-opt]").forEach(function(btn){
       btn.onclick=function(){ playerAnswer(Number(btn.getAttribute("data-opt"))); };
@@ -1085,8 +1651,8 @@ function renderPlayer(){
     var r=st.reveal.results[player.id]||{choice:null,correct:false,points:0};
     var banner;
     if(r.correct) banner='<div class="result-banner good"><div class="big">🎉 答對了！</div><div class="pts">+'+r.points+'</div></div>';
-    else if(r.choice!=null) banner='<div class="result-banner bad"><div class="big">😢 答錯了</div><div style="font-weight:700">正確答案是 '+"ABCD"[st.reveal.correct]+'，下一題加油！</div></div>';
-    else banner='<div class="result-banner bad"><div class="big">⌛ 沒作答</div><div style="font-weight:700">正確答案是 '+"ABCD"[st.reveal.correct]+'，下一題手腳快一點！</div></div>';
+    else if(r.choice!=null) banner='<div class="result-banner bad"><div class="big">😢 答錯了</div><div style="font-weight:700">正確答案是 '+"ABCDEF"[st.reveal.correct]+'. '+esc(st.question.options[st.reveal.correct])+'，下一題加油！</div></div>';
+    else banner='<div class="result-banner bad"><div class="big">⌛ 沒作答</div><div style="font-weight:700">正確答案是 '+"ABCDEF"[st.reveal.correct]+'. '+esc(st.question.options[st.reveal.correct])+'，下一題手腳快一點！</div></div>';
     main.innerHTML=banner+questionHTML(st,{clickable:false,picked:r.choice})+statusHTML;
   } else if(st.phase==="finished"){
     stopCountdown();
@@ -1116,6 +1682,54 @@ $("btn-reset-scores").addEventListener("click",function(){ if(host) hostResetSco
 $("btn-close-room").addEventListener("click",closeRoom);
 $("btn-leave").addEventListener("click",leaveRoom);
 $("set-show-answer").addEventListener("change",function(){ if(host) renderHost(hostPublicState()); });
+
+$("set-source").addEventListener("change",applySourceUI);
+$("set-topic").addEventListener("change",function(){
+  updateCountOptions();
+  if(host&&host.phase==="lobby") renderHost(hostPublicState());
+});
+$("custom-text").addEventListener("input",function(){
+  customBankLabel=$("custom-bank-name").value.trim()||"自訂題庫";
+  parseCustomInput(this.value);
+});
+$("custom-bank-name").addEventListener("input",function(){
+  customBankLabel=this.value.trim()||"自訂題庫";
+});
+$("btn-custom-sample").addEventListener("click",function(){
+  $("custom-text").value=SAMPLE_CUSTOM;
+  $("custom-file-name").textContent="";
+  parseCustomInput(SAMPLE_CUSTOM,"text");
+  toast("已載入範例題目（3 題），可直接試玩或改成你的題目");
+});
+$("btn-custom-clear").addEventListener("click",function(){
+  $("custom-text").value=""; $("custom-file").value="";
+  $("custom-file-name").textContent="";
+  parseCustomInput("");
+});
+$("custom-file").addEventListener("change",function(){
+  var file=this.files&&this.files[0];
+  if(!file) return;
+  var ext=(file.name.split(".").pop()||"").toLowerCase();
+  var hint=ext==="json"?"json":ext==="csv"?"csv":"text";
+  var reader=new FileReader();
+  reader.onload=function(){
+    var text=String(reader.result||"");
+    $("custom-text").value=text;
+    $("custom-file-name").textContent="已讀取檔案："+file.name+"（"+Math.max(1,Math.round(file.size/1024))+" KB）";
+    if(!$("custom-bank-name").value.trim()){
+      $("custom-bank-name").value=file.name.replace(/\.[^.]+$/,"").slice(0,30);
+      customBankLabel=$("custom-bank-name").value;
+    }
+    parseCustomInput(text,hint);
+    if(customQuestions.length) toast("檔案讀取完成，共 "+customQuestions.length+" 題可用");
+    else toast("檔案裡沒有解析出可用題目，請看格式錯誤提示");
+  };
+  reader.onerror=function(){ toast("檔案讀取失敗，請重新選擇檔案"); };
+  reader.readAsText(file,"UTF-8");
+});
+$("btn-save-bank").addEventListener("click",saveCurrentBank);
+applySourceUI();
+renderSavedBanks();
 
 /* 公開連結可帶 ?room=ABC123 預填代碼 */
 try{
