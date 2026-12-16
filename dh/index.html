@@ -235,7 +235,7 @@ input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:10px 0}
       <h1>搶答平台</h1>
       <p>主持人開房，好友用公開連結＋房間代碼加入<br>全員同時搶答，答得越快分數越高</p>
       <div class="rules">
-        <span>👥 最多 30 人</span><span>⚡ 速度計分</span><span>📚 內建領導學／常識＋自訂題庫</span><span>🏆 即時排行榜</span>
+        <span>👥 最多 30 人</span><span>⚡ 速度計分</span><span>📚 內建常識＋自訂題庫</span><span>🏆 即時排行榜</span>
       </div>
     </div>
 
@@ -263,7 +263,7 @@ input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:10px 0}
     </div>
 
     <div class="err hidden" id="home-err"></div>
-    <p class="note">答對得 600 分起跳，越快作答速度加成越高（最高 1000 分）；答錯 0 分且本題不能再答。<br>題庫可用內建領導學 36 題、內建常識 12 題，或由主持人上傳自訂題目（不限主題）。</p>
+    <p class="note">答對得 600 分起跳，越快作答速度加成越高（最高 1000 分）；答錯 0 分且本題不能再答。<br>題庫可用內建常識 12 題，或由主持人上傳自訂題目（不限主題）。</p>
   </div>
 
   <!-- ═══ 主持人 ═══ -->
@@ -294,18 +294,8 @@ input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:10px 0}
         <div>
           <label class="f" for="set-source">題庫來源</label>
           <select id="set-source">
-            <option value="builtin" selected>內建領導學題庫・36 題</option>
-            <option value="common">內建常識題庫・12 題</option>
+            <option value="common" selected>內建常識題庫・12 題</option>
             <option value="custom">上傳自訂題庫（不限主題）</option>
-          </select>
-        </div>
-        <div id="wrap-topic">
-          <label class="f" for="set-topic">主題</label>
-          <select id="set-topic">
-            <option value="all">綜合・36 題</option>
-            <option value="delegation">授權・12 題</option>
-            <option value="stress">工作壓力・12 題</option>
-            <option value="conflict">組織衝突・12 題</option>
           </select>
         </div>
         <div>
@@ -429,9 +419,6 @@ B. H2O
 
 <script>
 "use strict";
-/* ═══════════ 題庫（領導學筆記，與測驗平台一致：每主題 12 題） ═══════════ */
-var QUESTIONS = [{"id": "d01", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "下列何者屬於「部屬拒絕接受授權」的原因？", "options": ["權力慾望放不開", "企業發展尚未成熟", "恐懼犯錯", "屬員能力尚不足"], "correct": 2, "exp": "筆記條目 1：部屬拒絕接受授權的原因有缺乏激勵、有名無實（有責無權）、恐懼犯錯、慣於接受命令；其餘三項是主管不願授權的原因。"}, {"id": "d02", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "王經理事必躬親，覺得把權力交出去就沒了地位，什麼事都要自己核准。這屬於哪一種阻礙授權的因素？", "options": ["缺乏激勵", "權力慾望放不開", "有名無實", "慣於接受命令"], "correct": 1, "exp": "筆記條目 1：主管不願授權的原因包括屬員能力尚不足、權力慾望放不開、企業發展尚未成熟。王經理放不下權力，屬「權力慾望放不開」。"}, {"id": "d03", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "下列何者「不屬於」主管不願授權的原因？", "options": ["屬員能力尚不足", "權力慾望放不開", "企業發展尚未成熟", "恐懼犯錯"], "correct": 3, "exp": "筆記條目 1：主管不願授權是屬員能力尚不足、權力慾望放不開、企業發展尚未成熟；「恐懼犯錯」是部屬拒絕接受授權的原因。"}, {"id": "d04", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "小林被指派負責一個專案，出了事要他扛，但預算和人事他都無權決定，於是他不願接。依筆記，這是部屬拒絕授權的哪個原因？", "options": ["有名無實（有責無權）", "缺乏激勵", "慣於接受命令", "企業發展尚未成熟"], "correct": 0, "exp": "筆記條目 1：部屬拒絕接受授權的原因之一是「有名無實」，即有責任卻沒有相對應的權力。"}, {"id": "d05", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "下列何者「不屬於」筆記所列授權的好處？", "options": ["減輕高階主管負荷", "培育人才", "讓主管有更多機會事必躬親", "加速擴展企業版圖"], "correct": 2, "exp": "筆記條目 2 列出六項好處：減輕高階主管負荷、增加思考及策略規劃時間、培育人才、鼓勵員工勇於任事、加速擴展企業版圖、員工有成就感而留住好人才。事必躬親正與授權相反。"}, {"id": "d06", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "授權之後，總經理不再被日常庶務綁住，有更多時間思考市場布局與長期方向。這呼應授權的哪一項好處？", "options": ["員工有成就感，留住好人才", "增加高階主管思考及策略規劃的時間", "鼓勵員工勇於任事", "加速擴展企業版圖"], "correct": 1, "exp": "筆記條目 2：授權對主管的好處是「減負荷、重策略」——減輕負荷，並增加思考及策略規劃的時間。"}, {"id": "d07", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "員工因為被授權而有成就感，願意留在公司發展。依筆記，這對應授權的哪一項好處？", "options": ["加速擴展企業版圖", "培育人才", "員工有成就感，留住好人才", "減輕高階主管負荷"], "correct": 2, "exp": "筆記條目 2 第六項：員工有成就感，留住好人才——對組織而言是「擴版圖、留人才」。"}, {"id": "d08", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "小陳多年來習慣等主管下令才做事，主管想讓他自己決定，他反而渾身不自在。這屬於部屬拒絕授權的哪個原因？", "options": ["恐懼犯錯", "慣於接受命令", "有名無實", "屬員能力尚不足"], "correct": 1, "exp": "筆記條目 1：部屬拒絕接受授權的原因包括「慣於接受命令」——長期依賴指令，不習慣自行決策。"}, {"id": "d09", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "依筆記的記憶重點，阻礙授權的因素來自兩端，正確的說法是？", "options": ["主管不敢接、部屬不願給", "主管不願給、部屬不敢接", "阻礙只來自主管", "阻礙只來自部屬"], "correct": 1, "exp": "筆記條目 1 記憶重點：阻礙來自兩端——主管「不願給」、部屬「不敢接」。"}, {"id": "d10", "topic": "delegation", "entry": "條目 1・阻礙授權的因素", "stem": "一家新創公司制度還沒建立、業務也未上軌道，老闆不敢把權力放出去。依筆記，這屬於主管不願授權的哪個原因？", "options": ["企業發展尚未成熟", "缺乏激勵", "恐懼犯錯", "有名無實"], "correct": 0, "exp": "筆記條目 1：主管不願授權的原因之一是「企業發展尚未成熟」。"}, {"id": "d11", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "依筆記的記憶重點，授權對「組織」的好處是？", "options": ["減負荷、重策略", "育人才、有成就", "擴版圖、留人才", "以上皆非"], "correct": 2, "exp": "筆記條目 2 記憶重點：對主管是「減負荷、重策略」；對部屬是「育人才、有成就」；對組織是「擴版圖、留人才」。"}, {"id": "d12", "topic": "delegation", "entry": "條目 2・授權的好處", "stem": "主管授權後，員工開始主動承擔有挑戰性的任務，不再事事等指示。這呼應授權的哪一項好處？", "options": ["鼓勵員工勇於任事", "減輕高階主管負荷", "加速擴展企業版圖", "增加策略規劃時間"], "correct": 0, "exp": "筆記條目 2 第四項：鼓勵員工勇於任事。"}, {"id": "s01", "topic": "stress", "entry": "條目 3・工作壓力的過程", "stem": "依筆記，工作壓力的過程依序為何？", "options": ["感受到刺激 → 刺激出現 → 刺激威脅之認知 → 行為之反應", "刺激出現 → 感受到刺激 → 刺激威脅之認知 → 行為之反應", "刺激威脅之認知 → 刺激出現 → 感受到刺激 → 行為之反應", "刺激出現 → 刺激威脅之認知 → 感受到刺激 → 行為之反應"], "correct": 1, "exp": "筆記條目 3：刺激出現 → 感受到刺激 → 刺激威脅之認知（評估威脅程度）→ 行為之反應。"}, {"id": "s02", "topic": "stress", "entry": "條目 3・工作壓力的過程", "stem": "依筆記記憶重點，壓力不只取決於刺激本身，還取決於什麼？", "options": ["個人如何認知它", "主管的年資", "公司的規模", "薪資的高低"], "correct": 0, "exp": "筆記條目 3 記憶重點：壓力不只取決於刺激本身，也取決於個人如何認知它——所以過程中有「刺激威脅之認知」這一步。"}, {"id": "s03", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "一位主管同時被要求衝業績、又被要求大幅降成本，到底該優先做什麼、權責範圍在哪裡都說不清楚，他倍感壓力。依筆記，這是哪一種壓力因子？", "options": ["角色改變", "工作角色模糊", "失敗", "期望不實際"], "correct": 1, "exp": "筆記條目 4：管理者經常面臨的壓力因子第一項是「工作角色模糊」——角色與權責不清。"}, {"id": "s04", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "下列何者「不屬於」筆記所列管理者經常面臨的工作壓力因子？", "options": ["角色改變", "制定困難決策", "工作過重", "及時回饋、獎勵與肯定"], "correct": 3, "exp": "筆記條目 4 的壓力因子有：工作角色模糊、角色改變、制定困難決策、工作過重、期望不實際、期望不明確、失敗。「及時回饋」是條目 5 的壓力管理方法。"}, {"id": "s05", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "一位主管一人要做三個人的工作，上級訂的目標又遠超過現有資源能達成的程度。依筆記，他面臨的主要壓力因子是？", "options": ["期望不明確", "工作過重與期望不實際", "工作角色模糊", "失敗"], "correct": 1, "exp": "筆記條目 4：工作量超出負荷是「工作過重」；目標超出可達成程度是「期望不實際」，兩者都是管理者的壓力因子。"}, {"id": "s06", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "下列何者「不屬於」筆記「高績效、低壓力」的管理方法？", "options": ["給予適當工作量", "明確權責與目標", "加強雙向互動溝通", "加重工作量以激發潛能"], "correct": 3, "exp": "筆記條目 5 的六項方法：適當工作量、適時調整工作、及時回饋獎勵肯定、明確權責與目標、雙向互動溝通、及時支援部屬。加重工作量與「低壓力」背道而馳。"}, {"id": "s07", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "一位主管把大量工作交給能力很好的部屬，卻從不回饋、目標也講不清楚，部屬績效雖高但壓力爆表。依筆記，他至少漏做了哪兩件事？", "options": ["及時回饋、獎勵與肯定，以及明確權責與目標", "避免衝突之產生，以及化衝突為合作", "結合共同目標，以及建立制度", "留餘地，以及站穩立場"], "correct": 0, "exp": "筆記條目 5：高績效、低壓力需要及時回饋、獎勵與肯定，並明確權責與目標；其餘選項是組織衝突的處理方法與原則。"}, {"id": "s08", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "部屬執行任務卡關，主管即時出面協助、幫他解決難題。依筆記，這屬於哪一項壓力管理方法？", "options": ["適時調整部屬工作", "及時支援部屬，為其解決難題", "評估部屬，給予適當工作量", "加強雙向互動溝通"], "correct": 1, "exp": "筆記條目 5 第六項：及時支援部屬，為其解決難題。"}, {"id": "s09", "topic": "stress", "entry": "條目 5・高績效、低壓力管理", "stem": "依筆記，要給部屬「適當工作量」，前提是主管先做什麼？", "options": ["評估部屬", "給予獎勵", "調整目標", "加強溝通"], "correct": 0, "exp": "筆記條目 5 第一項寫的是「評估部屬，給予適當工作量」——先評估部屬能力與狀態，再決定工作量。"}, {"id": "s10", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "小張剛從資深工程師升任主管，從自己動手做變成帶人做事，一時適應不良、壓力很大。依筆記，這是哪一種壓力因子？", "options": ["工作角色模糊", "期望不明確", "角色改變", "工作過重"], "correct": 2, "exp": "筆記條目 4：職位或身分轉換帶來的適應壓力屬於「角色改變」。"}, {"id": "s11", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "主管交辦任務時沒說清楚希望做到什麼程度，部屬無所適從。依筆記，這屬於哪一種壓力因子？", "options": ["期望不實際", "期望不明確", "失敗", "制定困難決策"], "correct": 1, "exp": "筆記條目 4 同時列了「期望不實際」與「期望不明確」：前者是期望超出可達成程度，後者是期望本身沒講清楚。本題屬後者。"}, {"id": "s12", "topic": "stress", "entry": "條目 4・管理者的壓力因子", "stem": "公司經營困難，主管必須在裁員與持續虧損之間做出抉擇，夜夜難眠。依筆記，這是哪一種壓力因子？", "options": ["制定困難決策", "角色改變", "溝通不良", "本位主義"], "correct": 0, "exp": "筆記條目 4：管理者的壓力因子包括「制定困難決策」；溝通不良與本位主義是組織衝突的起因。"}, {"id": "c01", "topic": "conflict", "entry": "條目 6・組織衝突之起因", "stem": "下列何者「不屬於」筆記所列組織衝突的起因？", "options": ["溝通不良", "本位主義", "資源分配不當", "及時回饋、獎勵與肯定"], "correct": 3, "exp": "筆記條目 6 的衝突起因：溝通不良、權力與利益遭受瓜分、主觀個人的差異、本位主義、職掌權責指揮制度未明確、資源分配不當。「及時回饋」是工作壓力的管理方法。"}, {"id": "c02", "topic": "conflict", "entry": "條目 6・組織衝突之起因", "stem": "各部門只顧自己部門的績效，互相推諉、不顧公司整體利益，衝突不斷。依筆記，這是哪一種衝突起因？", "options": ["主觀個人的差異", "本位主義", "權力與利益遭受瓜分", "制度系統未明確"], "correct": 1, "exp": "筆記條目 6：只站在自己單位立場、忽略整體，屬於「本位主義」。"}, {"id": "c03", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "衝突起因是「資源分配不當」，依筆記的對照記憶，對應的處理方法是？", "options": ["建立制度以期長治久安", "結合共同目標", "公司資源應合理配置", "個人方面的努力"], "correct": 2, "exp": "筆記條目 7 對照記憶：起因「資源分配不當」對應方法「公司資源應合理配置」。"}, {"id": "c04", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "衝突起因是「組織之職掌、權責、指揮等制度系統未明確」，依筆記的對照記憶，對應的處理方法是？", "options": ["公司資源應合理配置", "建立制度以期長治久安", "避免衝突之產生", "化衝突為合作"], "correct": 1, "exp": "筆記條目 7 對照記憶：「權責制度未明確」對應「建立制度以期長治久安」。"}, {"id": "c05", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "衝突起因是「本位主義」，依筆記的對照記憶，對應的處理方法是？", "options": ["結合共同目標", "避免衝突之產生", "個人方面的努力", "公司資源應合理配置"], "correct": 0, "exp": "筆記條目 7 對照記憶：「本位主義」對應「結合共同目標」——用共同目標超越部門立場。"}, {"id": "c06", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "下列何者「不屬於」筆記的衝突管理六大原則？", "options": ["注意問題癥結", "留餘地", "對人不對事", "同理心"], "correct": 2, "exp": "筆記條目 8 六大原則：注意問題癥結、留餘地、對事不對人、同理心、考量利害、站穩立場。是「對事不對人」，不是對人不對事。"}, {"id": "c07", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "主管在會議上指出方案的缺點與數據問題，但不批評提案者的人格與能力。依筆記，這符合哪一項衝突管理原則？", "options": ["站穩立場", "對事不對人", "考量利害", "注意問題癥結"], "correct": 1, "exp": "筆記條目 8：就事論事、不做人身攻擊，屬於「對事不對人」。"}, {"id": "c08", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "協調衝突時，主管不把話說死，給雙方留台階、保留日後合作的空間。依筆記，這是哪一項原則？", "options": ["同理心", "站穩立場", "留餘地", "注意問題癥結"], "correct": 2, "exp": "筆記條目 8 第二項：「留餘地」——不把話說死，保留轉圜空間。"}, {"id": "c09", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "處理衝突前，主管先站在對方的立場，理解對方的難處與感受。依筆記，這是哪一項原則？", "options": ["同理心", "考量利害", "留餘地", "站穩立場"], "correct": 0, "exp": "筆記條目 8 第四項：「同理心」——站在對方立場理解其處境。"}, {"id": "c10", "topic": "conflict", "entry": "條目 7・有效處理衝突的方法", "stem": "下列何者「不屬於」筆記所列有效處理衝突的方法？", "options": ["化衝突為合作", "避免衝突之產生", "擴大衝突以施壓對方", "個人方面的努力"], "correct": 2, "exp": "筆記條目 7 的六種方法：避免衝突之產生、化衝突為合作、資源合理配置、結合共同目標、建立制度、個人方面的努力。擴大衝突不在其中。"}, {"id": "c11", "topic": "conflict", "entry": "條目 6・組織衝突之起因", "stem": "兩位主管為了爭奪同一筆預算與人事任命權而對立。依筆記，這是哪一種衝突起因？", "options": ["溝通不良", "權力與利益遭受瓜分", "主觀個人的差異", "資源分配不當"], "correct": 1, "exp": "筆記條目 6：爭奪權力與利益的分配，屬於「權力與利益遭受瓜分」；資源分配不當指的是分配方式不合理。"}, {"id": "c12", "topic": "conflict", "entry": "條目 8・衝突管理六大原則", "stem": "處理衝突時，主管一方面評估各種做法對雙方的得失，一方面不放棄自己的原則底線。依筆記，這同時符合哪兩項原則？", "options": ["注意問題癥結與留餘地", "考量利害與站穩立場", "同理心與對事不對人", "避免衝突與化衝突為合作"], "correct": 1, "exp": "筆記條目 8：評估得失是「考量利害」，守住原則是「站穩立場」；避免衝突與化衝突為合作是條目 7 的處理方法，不是六大原則。"}];
-var TOPIC_LABELS = { delegation:"授權", stress:"工作壓力", conflict:"組織衝突" };
 /* ═══════════ 內建常識題庫（12 題，不用解析，揭曉只顯示正解） ═══════════ */
 var COMMON_QUESTIONS = [
   {id:"g01",stem:"台灣最高的山是哪一座？",options:["雪山","玉山","南湖大山","秀姑巒山"],correct:1},
@@ -938,9 +925,7 @@ function saveCurrentBank(){
 /* 題數選項依題庫大小調整 */
 function currentPoolSize(){
   if($("set-source").value==="custom") return customQuestions.length;
-  if($("set-source").value==="common") return COMMON_QUESTIONS.length;
-  var topic=$("set-topic").value;
-  return QUESTIONS.filter(function(q){return topic==="all"||q.topic===topic;}).length;
+  return COMMON_QUESTIONS.length;
 }
 function updateCountOptions(){
   var sel=$("set-count"), prev=sel.value, size=currentPoolSize(), vals=[];
@@ -958,7 +943,6 @@ function updateCountOptions(){
 function applySourceUI(){
   var source=$("set-source").value;
   $("custom-panel").classList.toggle("hidden",source!=="custom");
-  $("wrap-topic").classList.toggle("hidden",source!=="builtin");
   updateCountOptions();
   if(host&&(host.phase==="lobby"||host.phase==="finished")) renderHost(hostPublicState());
 }
@@ -993,7 +977,7 @@ function hostPublicState(){
   if(host.current && (host.phase==="question"||host.phase==="reveal")){
     st.question={
       stem:host.current.stem, options:host.current.options,
-      topicLabel:host.current.topicLabel||TOPIC_LABELS[host.current.topic]||"題目", entry:host.current.entry||"" 
+      topicLabel:host.current.topicLabel||"題目", entry:host.current.entry||"" 
     };
     st.durationMs=host.durationMs;
     st.remainMs=host.phase==="question"?Math.max(0,host.qStartAt+host.durationMs-Date.now()):0;
@@ -1180,17 +1164,11 @@ function hostStartGame(){
       return {stem:q.stem,options:q.options,correct:q.correct,
         topicLabel:(q.topicLabel&&q.topicLabel!=="自訂題庫")?q.topicLabel:host.bankLabel,entry:""};
     });
-  }else if(source==="common"){
+  }else{
     host.bankLabel="常識題庫";
     pool=COMMON_QUESTIONS.map(function(q){
       return {stem:q.stem,options:q.options,correct:q.correct,topicLabel:"常識",entry:""};
     });
-  }else{
-    var topic=$("set-topic").value;
-    pool=QUESTIONS.filter(function(q){ return topic==="all"||q.topic===topic; })
-      .map(function(q){ return {stem:q.stem,options:q.options,correct:q.correct,
-        topicLabel:TOPIC_LABELS[q.topic],entry:q.entry}; });
-    host.bankLabel=topic==="all"?"領導學・綜合":"領導學・"+TOPIC_LABELS[topic];
   }
   if(host.shuffleOptions) pool=shuffle(pool);
   host.deck=pool.slice(0,Math.min(count||pool.length,pool.length));
@@ -1338,7 +1316,7 @@ function renderHost(st){
   }
   $("host-board").innerHTML=boardHTML(st.board,null,gains);
   var g=$("host-game"), settingsLocked=(st.phase==="question"||st.phase==="reveal"||st.phase==="ready");
-  ["set-source","set-topic","set-count","set-seconds","set-ready-seconds","set-shuffle"].forEach(function(id){ $(id).disabled=settingsLocked; });
+  ["set-source","set-count","set-seconds","set-ready-seconds","set-shuffle"].forEach(function(id){ $(id).disabled=settingsLocked; });
   ["custom-text","custom-file","custom-bank-name","btn-custom-sample","btn-custom-clear","btn-save-bank"].forEach(function(id){
     var el=$(id); if(el) el.disabled=settingsLocked;
   });
@@ -1684,10 +1662,6 @@ $("btn-leave").addEventListener("click",leaveRoom);
 $("set-show-answer").addEventListener("change",function(){ if(host) renderHost(hostPublicState()); });
 
 $("set-source").addEventListener("change",applySourceUI);
-$("set-topic").addEventListener("change",function(){
-  updateCountOptions();
-  if(host&&host.phase==="lobby") renderHost(hostPublicState());
-});
 $("custom-text").addEventListener("input",function(){
   customBankLabel=$("custom-bank-name").value.trim()||"自訂題庫";
   parseCustomInput(this.value);
