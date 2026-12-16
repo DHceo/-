@@ -61,7 +61,13 @@ input[type=text],select{width:100%;min-height:54px;border-radius:14px;border:2px
   background:rgba(10,6,40,.55);color:var(--ink);padding:10px 16px;font-size:17px;outline:none}
 input[type=text]:focus,select:focus{border-color:var(--yellow)}
 input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spacing:.35em;text-align:center;text-transform:uppercase}
+input.room-in{font-size:22px;letter-spacing:.18em}
 .field{margin-bottom:14px}
+.field-hint{color:var(--faint);font-size:12.5px;line-height:1.6;margin:8px 0 0}
+.retry-room{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.retry-room input{flex:1 1 180px;min-width:0}
+.retry-room .btn{min-height:54px}
+.retry-room-msg{margin:10px 0 0;font-weight:700}
 .err{background:rgba(255,93,93,.16);border:1px solid rgba(255,93,93,.55);color:#ffd7d7;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.65;margin-top:16px}
 .err .btn{margin-top:10px}
 .note{color:var(--faint);font-size:13px;line-height:1.7;text-align:center;margin-top:22px}
@@ -83,7 +89,8 @@ input.code-in{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spaci
 .section h2 .sub{font-size:13px;color:var(--faint);font-weight:700;margin-left:8px}
 
 /* 房間代碼 */
-.room-code{font-family:"Archivo Black",sans-serif;font-size:clamp(46px,14vw,72px);letter-spacing:.18em;text-align:center;color:var(--yellow);line-height:1.1;margin:6px 0 2px}
+.room-code{font-family:"Archivo Black",sans-serif;font-size:clamp(46px,14vw,72px);letter-spacing:.18em;text-align:center;color:var(--yellow);line-height:1.1;margin:6px 0 2px;overflow-wrap:anywhere}
+.room-code.long{font-size:clamp(28px,9vw,54px);letter-spacing:.1em}
 .code-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .invite-tip{text-align:center;color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 0}
 .host-warn{background:rgba(255,210,63,.13);border:1px solid rgba(255,210,63,.5);color:#ffe9a8;border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.65;margin-bottom:16px;font-weight:700}
@@ -286,14 +293,19 @@ input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:10px 0}
     <div class="entry">
       <section class="card">
         <h2>🎤 開房主持</h2>
+        <div class="field">
+          <label class="f" for="host-custom-code">自訂房號（可留空，留空隨機產生）</label>
+          <input type="text" id="host-custom-code" class="code-in room-in" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DH8888">
+          <p class="field-hint">知道房號的人就能加入，建議用不容易猜的房號。</p>
+        </div>
         <button class="btn btn-yellow btn-block" id="btn-host">開房主持</button>
       </section>
 
       <section class="card">
         <h2>🙋 加入房間</h2>
         <div class="field">
-          <label class="f" for="join-code">房間代碼（6 碼）</label>
-          <input type="text" id="join-code" class="code-in" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABC123">
+          <label class="f" for="join-code">房號（4–10 碼）</label>
+          <input type="text" id="join-code" class="code-in room-in" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DH8888">
         </div>
         <div class="field">
           <label class="f" for="join-name">你的暱稱</label>
@@ -319,13 +331,14 @@ input[type=file]{width:100%;color:var(--muted);font-size:14px;padding:10px 0}
     <div class="host-warn">⚠️ 你是房間的中心：遊戲進行中請保持這個頁面開啟（不要關閉或重新整理），好友的連線和計分都在你這邊。</div>
 
     <section class="section" id="host-room-card">
-      <h2>房間代碼<span class="sub">把公開連結＋這組代碼傳給好友</span></h2>
+      <h2>房號<span class="sub">把公開連結＋這組房號傳給好友</span></h2>
       <div class="room-code" id="host-code">------</div>
       <div class="code-actions">
-        <button class="btn btn-yellow btn-sm" id="btn-copy-code">📋 複製代碼</button>
+        <button class="btn btn-yellow btn-sm" id="btn-copy-code">📋 複製房號</button>
         <button class="btn btn-ghost btn-sm" id="btn-copy-invite">📋 複製邀請文字</button>
       </div>
-      <p class="invite-tip">好友打開公開連結後，點「加入房間」、輸入代碼和暱稱即可（上限 30 人）。</p>
+      <p class="invite-tip">好友打開公開連結後，點「加入房間」、輸入房號和暱稱即可（上限 30 人）。</p>
+      <div id="host-room-error"></div>
     </section>
 
     <section class="section" id="host-settings">
@@ -503,7 +516,7 @@ function copyText(text, okMsg){
   function fallback(){
     var ta=document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
     document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }catch(e){ toast("複製失敗，請手動抄下代碼"); }
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("複製失敗，請手動抄下房號"); }
     document.body.removeChild(ta);
   }
 }
@@ -511,6 +524,21 @@ function makeCode(){
   var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789", s="";
   for(var i=0;i<6;i++) s+=chars[Math.floor(Math.random()*chars.length)];
   return s;
+}
+/* 自訂房號：4–10 碼英文字母與數字（可含連字號，不在開頭／結尾），不分大小寫、顯示大寫 */
+var LS_ROOM_KEY="dh-custom-room-code-v1";
+var ROOM_CODE_RULE="房號需為 4–10 碼英文字母、數字或連字號（連字號不能放在開頭或結尾）。";
+function normalizeRoomCode(raw){
+  return String(raw==null?"":raw).replace(/\s+/g,"").toUpperCase();
+}
+function isValidRoomCode(code){
+  return /^(?=.{4,10}$)[A-Z0-9]+(?:-[A-Z0-9]+)*$/.test(code);
+}
+function rememberRoomCode(code){
+  try{
+    if(code) localStorage.setItem(LS_ROOM_KEY,code);
+    else localStorage.removeItem(LS_ROOM_KEY);
+  }catch(e){}
 }
 function scoreFor(elapsedMs, durationMs){
   var ratio=Math.max(0,Math.min(1,elapsedMs/durationMs));
@@ -1014,7 +1042,7 @@ function applySourceUI(){
 var host=null;
 function newHostState(){
   return {
-    peer:null, code:"", players:new Map(), /* token -> player */
+    peer:null, code:"", requestedCode:"", players:new Map(), /* token -> player */
     phase:"lobby", deck:[], qIndex:-1, current:null,
     qStartAt:0, durationMs:20000, answers:new Map(), revealData:null,
     readyEndsAt:0, readyDurationMs:0, bankLabel:"", shuffleOptions:true,
@@ -1075,40 +1103,112 @@ function hostBroadcastProgress(){
 
 function startHosting(){
   clearHomeError();
+  var code=normalizeRoomCode($("host-custom-code").value);
+  $("host-custom-code").value=code;
+  if(code && !isValidRoomCode(code)){
+    homeError("⚠️ 自訂房號格式不符："+ROOM_CODE_RULE+"留空則隨機產生 6 碼房號。");
+    $("host-custom-code").focus();
+    return;
+  }
+  openHostRoom(code);
+}
+function openHostRoom(requestedCode){
+  clearHomeError();
   if(typeof Peer==="undefined"){
     homeError("⚠️ 連線元件載入失敗。請檢查網路後重新整理頁面再試。");
     return;
   }
   host=newHostState();
+  host.requestedCode=requestedCode||"";
   showScreen("host");
   applySourceUI(); renderSavedBanks();
-  setHostConn("warn","建立房間中…");
-  $("host-code").textContent="------";
+  beginHostPeer();
   renderHost(hostPublicState());
+}
+function retryHostRoom(requestedCode){
+  if(!host){ openHostRoom(requestedCode); return; }
+  if(typeof Peer==="undefined"){
+    showHostRoomError('<div class="err">⚠️ 連線元件載入失敗。請檢查網路後重新整理頁面再試。</div>');
+    return;
+  }
+  if(host.peer){ var old=host.peer; host.peer=null; try{old.destroy();}catch(e){} }
+  host.requestedCode=requestedCode||"";
+  beginHostPeer();
+}
+function beginHostPeer(){
+  clearHostRoomError();
+  setHostConn("warn",host.requestedCode?("建立房間 "+host.requestedCode+" 中…"):"建立房間中…");
+  var codeEl=$("host-code");
+  codeEl.textContent="------";
+  codeEl.classList.remove("long");
   tryCreateHostPeer(0);
 }
+function showHostRoomError(html){ $("host-room-error").innerHTML=html; }
+function clearHostRoomError(){ $("host-room-error").innerHTML=""; }
+function showRoomConflict(code){
+  setHostConn("bad","此房號已被使用");
+  $("host-custom-code").value=code;
+  showHostRoomError(
+    '<div class="err">⚠️ <b>此房號已被使用，請換一個。</b><br>「'+esc(code)+'」目前有其他主持人使用中，改一個房號再開房（留空則隨機產生 6 碼）。'
+    +'<div class="retry-room">'
+    +'<input type="text" id="retry-room-code" class="code-in room-in" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="留空隨機" value="'+esc(code)+'" aria-label="新的自訂房號">'
+    +'<button class="btn btn-yellow btn-sm" id="btn-retry-room">用這個房號開房</button>'
+    +'</div><p class="retry-room-msg" id="retry-room-msg"></p></div>'
+  );
+  var input=$("retry-room-code");
+  input.addEventListener("input",function(){ this.value=normalizeRoomCode(this.value).replace(/[^A-Z0-9-]/g,""); });
+  input.addEventListener("keydown",function(e){ if(e.key==="Enter") $("btn-retry-room").click(); });
+  $("btn-retry-room").addEventListener("click",function(){
+    var next=normalizeRoomCode(input.value);
+    input.value=next;
+    if(next && !isValidRoomCode(next)){
+      $("retry-room-msg").textContent="⚠️ 格式不符："+ROOM_CODE_RULE;
+      input.focus();
+      return;
+    }
+    retryHostRoom(next);
+  });
+  input.focus(); input.select();
+}
 function tryCreateHostPeer(attempt){
-  var code=makeCode();
+  var requested=host.requestedCode;
+  var code=requested||makeCode();
   var peer=new Peer(PEER_PREFIX+code.toLowerCase(),{debug:0});
   host.peer=peer; host.code=code;
   var settled=false;
   peer.on("open",function(){
+    if(!host||host.peer!==peer) return;
     settled=true;
-    $("host-code").textContent=code;
+    var codeEl=$("host-code");
+    codeEl.textContent=code;
+    codeEl.classList.toggle("long",code.length>6);
+    clearHostRoomError();
     setHostConn("ok","房間已開啟，等待好友加入");
-    toast("房間已開啟，代碼 "+code);
+    toast("房間已開啟，房號 "+code);
+    /* 記住這次用的自訂房號；改用隨機則清掉，下次開房自動帶入 */
+    rememberRoomCode(requested);
+    $("host-custom-code").value=requested;
     startHostPing();
   });
   peer.on("connection",function(conn){ hostOnConnection(conn); });
   peer.on("disconnected",function(){
+    if(!host||host.peer!==peer) return;
     setHostConn("warn","與連線伺服器中斷，嘗試重連…");
     setTimeout(function(){ if(host&&host.peer===peer&&peer.disconnected){ try{ peer.reconnect(); }catch(e){} } },4000);
   });
   peer.on("error",function(err){
-    if(err.type==="unavailable-id" && attempt<8){ try{peer.destroy();}catch(e){} tryCreateHostPeer(attempt+1); return; }
-    if(!settled && host && host.phase==="lobby"){
+    if(!host||host.peer!==peer) return;
+    if(err.type==="unavailable-id"){
+      host.peer=null;
+      try{peer.destroy();}catch(e){}
+      if(requested){ showRoomConflict(requested); return; }
+      if(attempt<8){ tryCreateHostPeer(attempt+1); return; }
+    }
+    if(!settled && host.phase==="lobby"){
       setHostConn("bad","房間建立失敗");
-      $("host-game").innerHTML='<div class="err">⚠️ 無法建立房間（連線伺服器連不上，錯誤：'+esc(err.type||"unknown")+'）。<br>請檢查網路後重試。<br><button class="btn btn-yellow btn-sm" onclick="startHosting()">重新開房</button></div>';
+      showHostRoomError('<div class="err">⚠️ 無法建立房間（連線伺服器連不上，錯誤：'+esc(err.type||"unknown")+'）。<br>請檢查網路後重試。'
+        +'<div class="retry-room"><button class="btn btn-yellow btn-sm" id="btn-retry-host">重新開房'+(requested?"（房號 "+esc(requested)+"）":"")+'</button></div></div>');
+      $("btn-retry-host").addEventListener("click",function(){ retryHostRoom(host?host.requestedCode:""); });
     } else if(!settled){
       setHostConn("bad","房間建立失敗（"+(err.type||"unknown")+"），請結束房間後重新開房");
     } else {
@@ -1132,12 +1232,13 @@ function startHostPing(){
 
 function hostOnConnection(conn){
   conn.on("data",function(msg){
-    if(!msg || typeof msg!=="object") return;
+    if(!host || !msg || typeof msg!=="object") return;
     if(msg.type==="join") hostHandleJoin(conn,msg);
     else if(msg.type==="answer") hostHandleAnswer(conn,msg);
     else if(msg.type==="pong"){ var p=playerByConn(conn); if(p) p.lastSeen=Date.now(); }
   });
   conn.on("close",function(){
+    if(!host) return;
     var p=playerByConn(conn);
     if(p && p.conn===conn){
       p.connected=false; p.conn=null;
@@ -1428,7 +1529,7 @@ function renderHost(st){
   if(st.phase==="lobby"){
     g.innerHTML='<section class="section"><div class="waiting"><span class="big bounce">🎤</span>'
       +'<h2>'+(st.players.length?"玩家到齊就可以開始！":"等待好友加入…")+'</h2>'
-      +'<p>目前 '+st.players.length+' / 30 人。把房間代碼 <b>'+esc(host.code)+'</b> 傳給好友，<br>選好題庫和題數後按「開始遊戲」。</p></div></section>';
+      +'<p>目前 '+st.players.length+' / 30 人。把房號 <b>'+esc(host.code)+'</b> 傳給好友，<br>選好題庫和題數後按「開始遊戲」。</p></div></section>';
     stopCountdown();
   } else if(st.phase==="ready"){
     g.innerHTML=readyHTML(st,null,true);
@@ -1494,7 +1595,7 @@ function renderHostRoster(st){
   $("host-player-count").textContent=st.players.length+" / 30 人";
   var box=$("host-roster");
   if(!st.players.length){
-    box.innerHTML='<div class="empty">還沒有玩家加入<br>把公開連結＋房間代碼傳給好友吧</div>';
+    box.innerHTML='<div class="empty">還沒有玩家加入<br>把公開連結＋房號傳給好友吧</div>';
     return;
   }
   var tokenById={};
@@ -1543,9 +1644,10 @@ function startJoin(code,name){
     homeError("⚠️ 連線元件載入失敗。請檢查網路後重新整理頁面再試。");
     return;
   }
-  code=String(code||"").trim().toUpperCase();
+  code=normalizeRoomCode(code);
+  $("join-code").value=code;
   name=String(name||"").trim().slice(0,12);
-  if(code.length!==6){ homeError("⚠️ 請輸入 6 碼房間代碼（跟主持人確認代碼）。"); $("join-code").focus(); return; }
+  if(!isValidRoomCode(code)){ homeError("⚠️ 請輸入 4–10 碼房號（英文字母、數字或連字號，跟主持人確認房號）。"); $("join-code").focus(); return; }
   if(!name){ homeError("⚠️ 請輸入你的暱稱。"); $("join-name").focus(); return; }
   player=newPlayerState(code,name);
   showScreen("player");
@@ -1561,7 +1663,7 @@ function playerConnect(){
   player.peer=peer;
   clearTimeout(player.joinTimer);
   player.joinTimer=setTimeout(function(){
-    if(player && !player.joined) playerFail("連線逾時：找不到房間 "+player.code+"。請確認代碼正確、主持人頁面有開啟，再重試。");
+    if(player && !player.joined) playerFail("連線逾時：找不到房間 "+player.code+"。請確認房號正確、主持人頁面有開啟，再重試。");
   },15000);
   peer.on("open",function(){
     var conn=peer.connect(PEER_PREFIX+player.code.toLowerCase(),{reliable:true});
@@ -1580,7 +1682,7 @@ function playerConnect(){
     if(!player||player.dead) return;
     if(err.type==="peer-unavailable"){
       if(player.joined) playerScheduleReconnect();
-      else playerFail("找不到房間 "+player.code+"：代碼可能打錯，或主持人還沒開房／已經離線。請跟主持人確認後重試。");
+      else playerFail("找不到房間 "+player.code+"：房號可能打錯，或主持人還沒開房／已經離線。請跟主持人確認後重試。");
     } else if(err.type==="network"||err.type==="server-error"||err.type==="socket-error"||err.type==="socket-closed"){
       if(player.joined) playerScheduleReconnect();
       else playerFail("連不上連線伺服器（網路問題）。請檢查網路後重試。");
@@ -1757,13 +1859,15 @@ function renderPlayer(){
 
 /* ═══════════ 首頁綁定 ═══════════ */
 $("btn-host").addEventListener("click",startHosting);
+$("host-custom-code").addEventListener("input",function(){ this.value=normalizeRoomCode(this.value).replace(/[^A-Z0-9-]/g,""); });
+$("host-custom-code").addEventListener("keydown",function(e){ if(e.key==="Enter") startHosting(); });
 $("btn-join").addEventListener("click",function(){ startJoin($("join-code").value,$("join-name").value); });
-$("join-code").addEventListener("input",function(){ this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,""); });
+$("join-code").addEventListener("input",function(){ this.value=normalizeRoomCode(this.value).replace(/[^A-Z0-9-]/g,""); });
 $("join-name").addEventListener("keydown",function(e){ if(e.key==="Enter") startJoin($("join-code").value,$("join-name").value); });
 $("join-code").addEventListener("keydown",function(e){ if(e.key==="Enter") $("join-name").focus(); });
-$("btn-copy-code").addEventListener("click",function(){ if(host) copyText(host.code,"代碼 "+host.code+" 已複製"); });
+$("btn-copy-code").addEventListener("click",function(){ if(host) copyText(host.code,"房號 "+host.code+" 已複製"); });
 $("btn-copy-invite").addEventListener("click",function(){
-  if(host) copyText("來玩 DH 搶答！打開我傳的公開連結，點「加入房間」，輸入房間代碼 "+host.code+" 和你的暱稱就可以加入。","邀請文字已複製，貼給好友吧");
+  if(host) copyText("來玩 DH 搶答！打開我傳的公開連結，點「加入房間」，輸入房號 "+host.code+" 和你的暱稱就可以加入。","邀請文字已複製，貼給好友吧");
 });
 $("btn-sim").addEventListener("click",function(){ addSimPlayers(5); });
 $("btn-reset-scores").addEventListener("click",function(){ if(host) hostResetScores(true); });
@@ -1819,10 +1923,16 @@ $("btn-save-bank").addEventListener("click",saveCurrentBank);
 applySourceUI();
 renderSavedBanks();
 
-/* 公開連結可帶 ?room=ABC123 預填代碼 */
+/* 帶入主持人上次用的自訂房號（清空後以隨機房號開房即會忘記） */
+try{
+  var savedRoom=normalizeRoomCode(localStorage.getItem(LS_ROOM_KEY)||"");
+  if(savedRoom && isValidRoomCode(savedRoom)) $("host-custom-code").value=savedRoom;
+}catch(e){}
+
+/* 公開連結可帶 ?room=DH8888 預填房號 */
 try{
   var params=new URLSearchParams(window.location.search);
-  var roomParam=(params.get("room")||params.get("code")||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+  var roomParam=normalizeRoomCode(params.get("room")||params.get("code")||"").replace(/[^A-Z0-9-]/g,"").slice(0,10);
   if(roomParam) $("join-code").value=roomParam;
 }catch(e){}
 
