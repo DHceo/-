@@ -463,10 +463,10 @@ function checkAchievements(){if(!state)return;
  if(!ui.achSeen){ui.achSeen=done;return}
  done.forEach(function(n){if(ui.achSeen.indexOf(n)<0){toast("成就解鎖："+n);sfx("unlock");buzz(20)}});
  ui.achSeen=done}
-function charImg(c,cls){return '<img class="'+(cls||"")+'" src="'+__IMG['char-'+c.id+'.webp']+" alt="'+esc(c.name)+'素描">'}
-function monImg(id,cls){return '<img class="'+(cls||"")+'" src="'+__IMG['mon-'+id+'.webp']+" alt="'+esc(MONSTERS[id]?MONSTERS[id].n:id)+'素描">'}
+function charImg(c,cls){return '<img class="'+(cls||"")+'" src="'+__IMG['char-'+c.id+'.webp']+'\" alt="'+esc(c.name)+'素描">'}
+function monImg(id,cls){return '<img class="'+(cls||"")+'" src="'+__IMG['mon-'+id+'.webp']+'\" alt="'+esc(MONSTERS[id]?MONSTERS[id].n:id)+'素描">'}
 function itemImg(id,cls){var f=ITEMS[id]&&ITEMS[id].img?ITEMS[id].img:id;
-  return '<img class="'+(cls||"")+'" src="'+__IMG['item-'+f+'.webp']+" alt="'+esc(itemName(id))+'">'}
+  return '<img class="'+(cls||"")+'" src="'+__IMG['item-'+f+'.webp']+'\" alt="'+esc(itemName(id))+'">'}
 function dangerGrade(d){return d<=2?"不值一提":d<=4?"略有威脅":d<=6?"有些危險":d<=9?"相當危險":d<=12?"非常危險":"極度危險"}
 function richness(ns,n){if(!n.pool)return"";var ks=Object.keys(n.pool);if(!ks.length)return"";
  var r=0;ks.forEach(function(k){r+=Math.min(1,(ns.stock[k]||0)/n.pool[k])});r/=ks.length;
@@ -493,7 +493,7 @@ chief:"食人族首領戴著羽冠，一步步走來。",ape:"巨猿捶著胸口
 bat:"吸血蝠尖叫著俯衝下來。",scorpion:"毒蠍翹起尾巴，螯鉗咔咔作響。",
 statue:"石像緩緩轉過頭，石劍指向你。",tiger:"老虎壓低身子，喉嚨裡滾著低吼。",
 monkey:"猴群在樹上尖叫，抓起椰子就要砸。"};
-function nodeIcon(id){return '<img src="'+__IMG['node-'+id+'.webp']+" alt="">'}
+function nodeIcon(id){return '<img src="'+__IMG['node-'+id+'.webp']+'\" alt="">'}
 function itemDesc(id){var d=ITEMS[id];if(!d)return"";
  if(d.desc)return d.desc;
  return {mat:"材料",treasure:"珍貴物品",ammo:"彈藥",tool:"工具",pet:"寵物用品",food:"食物",drink:"飲品",med:"藥品"}[d.k]||"物品"}
@@ -695,7 +695,7 @@ function buildingImgFile(id){var st=state.bld[id],lv=Math.max(1,st.lv);
   if(id==="fence")return lv>=3?"bld-wall":"bld-fence"+lv;
   if(id==="petHouse")return "bld-pethouse";
   return {roland:"bld-brewery",bei:"bld-zipline",xiao:"bld-cookrack",julie:"bld-smelter",kid:"bld-captain"}[state.charId]||"bld-tool1";}
-function buildingImg(id,cls){return '<img class="'+(cls||"")+'" src="'+__IMG[buildingImgFile(id)+'.webp']+" alt="'+esc(buildingName(id))+'素描">'}
+function buildingImg(id,cls){return '<img class="'+(cls||"")+'" src="'+__IMG[buildingImgFile(id)+'.webp']+'\" alt="'+esc(buildingName(id))+'素描">'}
 function buildOrUpgrade(id){
   var b=buildingDef(id),st=state.bld[id];
   if(state.loc!=="camp"){setFeed("要回營地才能建造。");toast("要回營地才能建造");return}
@@ -916,7 +916,7 @@ function startTravel(toId){
   if(!nodeUnlocked(toId)){setFeed("那裡還被雲霧遮住，先探索周邊地區。");return}
   var mins=travelMinutes(toId),v=$("#travelVeil");
   v.innerHTML='<div class="travelbox"><div class="travelpath"><span class="tdot left"></span><span class="tdot right"></span>'
-   +'<img src="'+__IMG['char-'+state.charId+'.webp']+" alt=""></div>'
+   +'<img src="'+__IMG['char-'+state.charId+'.webp']+'\" alt=""></div>'
    +'<div class="traveltext">前往'+esc(nodeDef(toId).n)+'……約'+mins+'分鐘</div>'
    +'<button class="btn" id="travelCancel">取消</button></div>';
   v.classList.add("show");
@@ -1812,7 +1812,7 @@ var SHOP=[
 function shopEntry(key){for(var i=0;i<SHOP.length;i++)if(SHOP[i].id===key)return SHOP[i];return null}
 function shopName(e){return e.name||itemName(e.id)}
 function shopDesc(e){return e.desc||itemDesc(e.id)}
-function shopImg(e){return e.grant?'<img src="'+__IMG['item-'+e.img+'.webp']+" alt="'+esc(shopName(e))+'">':itemImg(e.id)}
+function shopImg(e){return e.grant?'<img src="'+__IMG['item-'+e.img+'.webp']+'\" alt="'+esc(shopName(e))+'">':itemImg(e.id)}
 function coinHTML(n){return '<span class="coin">金</span>'+n}
 function shopHTML(){
   var cats=["武器","防具","道具","材料包","金幣"];
